@@ -1,13 +1,13 @@
 {
   "id": "minimax-h3-image-open-pack",
   "name": "Community — MiniMax H3-Image (open weights)",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "addedAt": "2026-11-11",
   "author": "michaeldune",
   "nsfw": false,
   "editCapable": true,
   "minComfyuiVersion": "v0.45.0",
-  "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nMiniMax's open-weight H3-Image model: text to image at 4 or 16 megapixels and editing with up to four pictures at 4 or 16 megapixels, through a built-in prompt writer, plus a five-view character sheet from one picture. Runs on a 12 GB card. Reuses the H3 text encoder the H3 video packs already download, plus about 29 GB of its own files. Needs SimpliGen's engine at ComfyUI v0.45.0 or newer.",
+  "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nMiniMax's open-weight H3-Image model: text to image at 4 or 16 megapixels and editing with up to four pictures at 4 or 16 megapixels, through a built-in prompt writer, plus a five-view character sheet from one picture and a character swap that puts your character in place of one person in a picture. Runs on a 12 GB card. Reuses the H3 text encoder the H3 video packs already download, plus about 29 GB of its own files. Needs SimpliGen's engine at ComfyUI v0.45.0 or newer.",
   "tags": [
     "Local",
     "H3",
@@ -17,7 +17,8 @@
     "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors": "83eb140f1ff95c068f8a6886e6d3f3d0d4ab2e07bb2fe6d2ef992a51146ee622",
     "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/vae/minimax_h3_image_vae_fp16.safetensors": "d80e9c2e5cfc9844869961ff5a58c9a9e52182df6bfb30b26018dd7f348721af",
     "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
-    "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c"
+    "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
+    "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors": "8f2c3c3eba161df8d0c6099598b4730f641f5ce01e04cd16d2427cff8a35218f"
   },
   "presets": [
     {
@@ -468,6 +469,85 @@
             "height": 2688
           }
         }
+      }
+    },
+    {
+      "id": "minimax-h3-image-open-character-swap",
+      "name": "MiniMax H3-Image Character Swap",
+      "icon": "🔁",
+      "enabled": true,
+      "tagline": "Swap one person in a picture for your own character",
+      "description": "Put your own character in place of one person in a picture and leave everyone else alone. The background, lighting, camera and the other people stay, and the character takes the old person's pose, place and gaze.\n\nPicture 1 is the scene, Picture 2 the character: a full-body picture or a character sheet carries the whole outfit. The result keeps Picture 1's shape at about 4 megapixels, in about a minute on a 12 GB card. Works across styles, for example an anime character into a photo.\n\nBuilt in: akatz's Character Swap LoRA, which makes the whole outfit change, not only the face and hair. About one swap in three still keeps part of the old clothes, such as an apron or a shirt over the new top, so try another seed. Very small faces stay soft, and a person seen from the side may come back turned toward the camera.\n\nWhat to type: on the first line, who to replace, by their clothes, where they are in Picture 1 or what they hold, for example: the woman in the black blazer on the right. Leave out their hair colour: naming it can keep the old hair. If anyone else is in the picture, name them on the next lines the same way, one per line, for example: the man in the mustard jacket; in a crowd, a line such as the shoppers behind her is enough. Without those lines a person next to the one you replace can take the character's clothes, or be swapped instead. The card writes the rest of the instruction, so do not describe the character or the scene.\n\nModel format: int8 ConvRot.",
+      "promptStyle": "natural",
+      "tags": [
+        "H3",
+        "Edit",
+        "Character",
+        "Local"
+      ],
+      "previewImage": "previews/minimax-h3-image-open-character-swap.jpg",
+      "image": {
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "minimax-h3-image"
+        ],
+        "displayModel": "MiniMax H3-Image (int8) + akatz Character Swap LoRA",
+        "workflow": "workflows/image_minimax_h3_image_open_character_swap.json",
+        "values": {
+          "quality": ""
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "unet": "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+        "vae": "minimax_h3_image_vae_fp16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/vae/minimax_h3_image_vae_fp16.safetensors",
+        "clips": [
+          {
+            "filename": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+          }
+        ],
+        "steps": 6,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 38.0,
+          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB) and its single-frame VAE (1.2 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use; plus akatz-ai/MiniMax-H3-Character-Swap-LoRA V1.5 (155 MB, trained on H3 Ref2VA video, MiniMax H3 Community License) at a fixed 1.0 ahead of the user-LoRA slot. akhaliq/MiniMax-H3-Image-Character-Swap fuses the same file (same SHA256) into a 40 GB bf16 DiT; this card applies it to the int8 DiT instead. No prompt writer: the user's text (leading swap/replace and trailing punctuation removed) goes into a fixed instruction, scene as <Picture 1>, character as <Picture 2>, straight into MiniMaxH3ImageConditioning. Both pictures scaled to 4 MP (multiple of 32); picture 1 sets the output size. 6 steps, cfg 1, euler/simple, zeroed negative. Tested 2026-11-28 engine-direct (4070 Ti 12 GB): through the Edit card's prompt writer the swap failed 4 of 4, LoRA or not (the writer misdescribed the reference or returned an empty caption); with the fixed instruction the face and hair changed 14 of 14 with or without the LoRA, and the whole outfit 11 of 14 with the LoRA against 6 of 14 without (café two-shot, near side profile, ~40 px face; photo sheet and anime character; 3 seeds on the harder scenes). 39-60 s per run with or without the LoRA. Wording: the first test text added 'including its art style', which drew a photo character as an illustration on the profile scene 6 of 6; without it the photo stays a photo and the anime character still stays anime. Naming the replaced person's hair colour (the red-haired woman) kept her hair in 2 of 4 café runs, against 4 of 4 swaps when described by place only; an extra 'nothing of the replaced person's face or hair remains' sentence gave 3 of 4 and dropped the backpack, so it is not used. Other people: with only 'every other person' in the instruction, the café two-shot came back clean (target swapped, the man untouched) in 0 of 4 runs inside the app and 2 of 8 overall: the man took the sweater and backpack, became the character, or was swapped instead of her; a stronger generic sentence gave 1 of 4. Naming him ('including the man in the mustard jacket', from the prompt's second line) gave 4 of 4 on the same seeds, so lines after the first are added as that clause. Further scenes in the app, 4 seeds with the who-stays lines and 2 without: three on a bench (target in the middle), a market crowd (target in front), two waitresses in identical uniforms (target named by side and what she holds): the target swapped 18 of 18 and every other person stayed 18 of 18, with or without the lines, so the leak is so far seen only on the café two-shot. The whole outfit changed in 10 of 18 (crowd 6 of 6; the flannel shirt stayed in 4 of 6 and the apron in 4 of 6). About 65 s per run in the app."
+        },
+        "acceptsReferenceImages": {
+          "min": 2,
+          "max": 2,
+          "imagePlaceholder": "ref_image_{n}",
+          "enabledPlaceholder": "ref_{n}_enabled",
+          "promptPrefixTemplate": "",
+          "slotLabels": [
+            "Picture 1 (the scene)",
+            "Picture 2 (the character)"
+          ]
+        },
+        "promptFamily": "minimax-h3-swap",
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "h3_character_swap_v1.5.safetensors",
+            "url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors",
+            "description": "akatz-ai H3 Character Swap V1.5 LoRA (MiniMax H3 Community License), 155 MB"
+          }
+        ]
       }
     }
   ]

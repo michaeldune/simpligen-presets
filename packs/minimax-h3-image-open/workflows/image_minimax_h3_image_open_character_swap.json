@@ -1,0 +1,402 @@
+{
+  "sg_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load MiniMax H3-Image"
+    }
+  },
+  "simpligen_lora_1": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "sg_swap_lora",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    }
+  },
+  "sg_te": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load H3 text encoder (32B nvfp4)"
+    }
+  },
+  "sg_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load H3-Image VAE"
+    }
+  },
+  "sg_neg": {
+    "inputs": {
+      "conditioning": [
+        "sg_cond",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative (zeroed)"
+    }
+  },
+  "sg_ksampler": {
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "positive": [
+        "sg_cond",
+        0
+      ],
+      "negative": [
+        "sg_neg",
+        0
+      ],
+      "latent_image": [
+        "sg_cond",
+        1
+      ],
+      "seed": {{seed}},
+      "steps": 6,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (6 steps, cfg 1)"
+    }
+  },
+  "sg_decode": {
+    "inputs": {
+      "samples": [
+        "sg_ksampler",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "sg_save": {
+    "inputs": {
+      "images": [
+        "sg_decode",
+        0
+      ],
+      "filename_prefix": "minimax_h3_image_character_swap"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save"
+    }
+  },
+  "sgopt_ref_image_1__load": {
+    "inputs": {
+      "image": "{{ref_image_1}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 1 (the scene)"
+    }
+  },
+  "sgopt_ref_image_1__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 4.0,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 at 4 MP"
+    }
+  },
+  "sgopt_ref_image_1__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__scale",
+        0
+      ],
+      "resize_type": "scale to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 to a multiple of 32"
+    }
+  },
+  "sgopt_ref_image_2__load": {
+    "inputs": {
+      "image": "{{ref_image_2}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 2 (the character)"
+    }
+  },
+  "sgopt_ref_image_2__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 4.0,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 at 4 MP"
+    }
+  },
+  "sgopt_ref_image_2__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__scale",
+        0
+      ],
+      "resize_type": "scale to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 to a multiple of 32"
+    }
+  },
+  "sg_size": {
+    "inputs": {
+      "image": [
+        "sgopt_ref_image_1__fit",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Picture 1 size (sets the output)"
+    }
+  },
+  "sg_cond": {
+    "inputs": {
+      "clip": [
+        "sg_te",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ],
+      "prompt": [
+        "sg_swap_prompt",
+        0
+      ],
+      "width": [
+        "sg_size",
+        0
+      ],
+      "height": [
+        "sg_size",
+        1
+      ],
+      "images.image_1": [
+        "sgopt_ref_image_1__fit",
+        0
+      ],
+      "images.image_2": [
+        "sgopt_ref_image_2__fit",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageConditioning",
+    "_meta": {
+      "title": "MiniMax H3 Image Conditioning"
+    }
+  },
+  "sg_swap_lora": {
+    "inputs": {
+      "model": [
+        "sg_unet",
+        0
+      ],
+      "lora_name": "h3_character_swap_v1.5.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "akatz Character Swap V1.5 (fixed, 1.0)"
+    }
+  },
+  "sg_target": {
+    "inputs": {
+      "string": "{{prompt}}",
+      "regex_pattern": "^\\s*(?:swap|replace)\\s+|[\\s.!?;,]*\\n[\\s\\S]*$|[\\s.!?;,]+$",
+      "replace": "",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": false,
+      "count": 0
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "Who to replace (line 1 of your prompt, cleaned)"
+    }
+  },
+  "sg_keep_rest": {
+    "inputs": {
+      "string": "{{prompt}}",
+      "regex_pattern": "^[^\\n]*\\n?",
+      "replace": "",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": false,
+      "count": 1
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "Who stays (lines 2+ of your prompt)"
+    }
+  },
+  "sg_keep_trim": {
+    "inputs": {
+      "string": [
+        "sg_keep_rest",
+        0
+      ],
+      "regex_pattern": "^[\\s.!?;,]+|[\\s.!?;,]+$",
+      "replace": "",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": false,
+      "count": 0
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "Who stays, trimmed"
+    }
+  },
+  "sg_keep_join": {
+    "inputs": {
+      "string": [
+        "sg_keep_trim",
+        0
+      ],
+      "regex_pattern": "[\\s.!?;,]*\\n\\s*",
+      "replace": ", ",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": false,
+      "count": 0
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "Who stays, one per line joined"
+    }
+  },
+  "sg_keep": {
+    "inputs": {
+      "string": [
+        "sg_keep_join",
+        0
+      ],
+      "regex_pattern": "^(?:keep\\s+)?(.+)$",
+      "replace": ", including \\1",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": false,
+      "count": 1
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "Who stays, as a clause (empty when not given)"
+    }
+  },
+  "sg_swap_head": {
+    "inputs": {
+      "string_a": "Swap",
+      "string_b": [
+        "sg_target",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Swap + who"
+    }
+  },
+  "sg_swap_body": {
+    "inputs": {
+      "string_a": [
+        "sg_swap_head",
+        0
+      ],
+      "string_b": "in <Picture 1> with the character in <Picture 2>. Keep the reference character's face, hair, identity and outfit exactly as in <Picture 2>. The replacement must hold the same pose, position, scale and gaze. Preserve everything else in <Picture 1> unchanged: the background, the lighting, the camera and every other person",
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Swap instruction"
+    }
+  },
+  "sg_swap_keep": {
+    "inputs": {
+      "string_a": [
+        "sg_swap_body",
+        0
+      ],
+      "string_b": [
+        "sg_keep",
+        0
+      ],
+      "delimiter": ""
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Swap instruction + who stays"
+    }
+  },
+  "sg_swap_prompt": {
+    "inputs": {
+      "string_a": [
+        "sg_swap_keep",
+        0
+      ],
+      "string_b": ".",
+      "delimiter": ""
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Swap instruction, closed"
+    }
+  }
+}
