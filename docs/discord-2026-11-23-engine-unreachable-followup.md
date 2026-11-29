@@ -1,0 +1,1 @@
+Good news: SimpliGen 1.92.2 fixes this in the app, so you can skip the SQLite steps. Update, then open Settings > Storage. It now says the engine folder is missing and has a "Use the default folder" button. Click that and the engine installs in the default place on C:. Reset in that screen clears it too now. Your H:\simpligen data and models folder isn't touched.
