@@ -3,6 +3,53 @@
 Running backlog. Each entry: what to try, why, rough cost, source. Move an entry to "Done / dropped" with the
 result when it is settled.
 
+## Priority order (2026-11-30)
+
+Ranked first to last. Numbers are the item numbers below; unnumbered sections are named. Ranking weighs what it does
+for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine.
+
+**Do next (cheap, unblocked, or already half built)**
+1. **FLUX 3 Klein Outpaint card (39).** Built and tested 2026-10-16, never released; Michael flagged it 2026-11-06.
+   Start from `F:\Claude-Work\flux3-outpaint-card-20261016\sharmystic-anchor-grid-control.md`: release, or say
+   what it waits on.
+2. **H3 text-encoder swap (40).** RAM is what limits every H3 card here; one vanilla A/B (peak RAM/VRAM, lip sync)
+   decides whether all H3 packs gain.
+3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards.
+4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph.
+5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first.
+
+**New cards (a day or so each)**
+6. **Person-Remover LoRA (43)**, beside Character Swap (same author, same Ref2VA setup).
+7. **H3 Style Transfer LoRA (44).**
+8. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
+   Micro, PH3-Manga, H3-Remix.
+9. **MOSS add-ons (46):** 4-step distill and CharRef.
+10. **Qwen 2.1 camera and storyboard LoRAs (47).**
+11. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
+
+**Long clips (one session, they overlap)**
+12. **TimelineDirector card design (24, step d)**, with the Context-Loop check (35). Tested working 2026-09-26;
+    weigh it against the MV Chain and Continue Clip cards shipped since.
+13. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
+14. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
+    about a third.
+
+**Small tests and reading (fit between bigger jobs)**
+15. SatoDive prompt tips (3, 5, 6, 7, 8) and H3 prompting reading (33), into the minimax-h3-prompt skill.
+16. Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen and H3 add-on lists (31, 32), unread saves (34).
+17. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23).
+
+**Parked until something changes**
+18. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
+    only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes design, app side).
+19. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+
+**Settled since written, moved to "Done / dropped" 2026-11-30:** Ray Krea2 (shipped in krea2-art-styles, 2026-11-06),
+Singularity v2 (pack `minimax-h3-singularity-v2`), DaSiWa v4 (pack shipped, v5 since), HyperFlow (25, pack
+`minimax-h3-hyperflow`), MOSS-Image SFT (pack `moss-image`), motion speed sliders (tested, not a card), face-only
+swap (tested; Head Swap shipped in Character Swap 1.2.0), Qwen GGUF card (19, verdict no), MV Chain push-in (22:
+the re-roll text and anchored regex are in 1.1.4), Frame-Lock and Realign (26, 28), music-video tools (21).
+
 ## Open
 
 ### MiniMax H3 video pixel head (2026-11-23)
@@ -12,99 +59,6 @@ image, visibly softer, worst on Turbo (`F:\Claude-Work\pixelhead-qwen21-20261123
 is a much bigger share of each render, so the speed case may be different. To try: read its node and training range
 first (check the last sigma of our 8-step H3 graphs against it), then run an A/B on vanilla ComfyUI the same way.
 Michael said "not now" on 2026-11-23.
-
-### Ray Krea2 x Mid Aesthetic card, after 2026-11-03 (2026-10-24)
-Source: RHR's Nov/Dec Discord wishlist, https://civitai.com/models/3009760/ray-krea2-x-mid-aesthetic?modelVersionId=3415465.
-Ray3780's Krea 2 checkpoint rebuilt from several of OnlyLemon's LoRAs (a moody, Niji / Midjourney-style gothic look).
-Only build: version 3415465 'turbo v1 INT8ConvRot', file 3308391 `rayKrea2XMid_turboV1Int8convrot.safetensors`,
-12,821,825,036 B, SHA256 554b9d48b93c7d4db698ba7f35cee3dc79e34b521557cbfea1f03ddbe84bd999. Author settings: er_sde /
-simple, 8-12 steps (version page: 12), CFG 1. Not run: the download is Civitai Early Access (403 "Early Access",
-paid with Buzz) until **2026-11-03 10:02 UTC**; Michael has told the user. Then: add an arm to
-`F:\Claude-Work\krea2-wishlist-20261024\run.py` (same prompts, seeds and controls, so the stock-Turbo, FinalCut, Moody,
-CyberRealistic and Nippon images there are reusable), compare against Moody especially, and if it earns a card it likely
-goes in Krea 2 Art & Styles. Licence flags: Image, RentCivit, Rent.
-
-### Motion speed slider LoRAs for H3 (2026-10-22)
-Source: Beyond Frame AI, https://www.youtube.com/watch?v=hHoMM2NSF1Y (0:12-1:30; transcript at
-`F:\Claude-Work\watch-hHoMM2NSF1Y-20261022\transcript-clean.txt`). Three LoRAs, all from the video description:
-https://civitai.com/models/2951265/motion-speed-slider-for-h3-minimax-by-fos,
-https://civitai.com/models/2985458/motion-speed-mmh3-slider (a second slider), and
-https://civitai.com/models/2994324/progressive-acceleration-mmh3-slider-smoothly-accelerates-the-speed-of-any-action-or-motion-over-time.
-Claim: the strength value is signed, so it reads as a direction rather than an amount - positive speeds motion up,
-negative (he shows -4) slows it to full slow-mo on the same prompt and seed; the acceleration one ramps over the clip
-instead of holding one speed (car launching, sprint, a punch that lands harder). Plain LoRA loader, stackable, toggled
-per shot. Also claimed to clean up smearing on fast action. Not run. Why: a signed strength maps straight onto a card
-slider, we ship nothing that controls motion speed, and it would give MV Chain shots a speed ramp without an editor.
-
-Corrections after reading the Civitai metadata (2026-10-22, same day):
-- **The usable range is +/-8, not +/-4.** The v1.1 author's note says min -8, max 8, default 4, and that a strength
-  **below 4 largely keeps the no-LoRA content** - so the -4/-2/0/+2/+4 sweep this entry first proposed would have
-  measured almost nothing. Sweep 0 / +/-4 / +/-8 instead.
-- **It is two different sliders, not one.** Under the same model page, `motion_speed_slider_mmh3_v1.1` (0.18 MB) is
-  *spatial displacement* (sprinting, dashing across the scene), and a newer `action_speed_slider_mmh3_v1` (4.11 MB,
-  2026-10-16, not in the video's links) is *limb cadence* (punch flurries, sword swings, instrument playing, fast
-  chopping) and claims to hold face, clothing and background stable. The author recommends stacking both at +1.5 for
-  rapid strikes while sprinting. Two axes, so a single "motion speed" card slider may be the wrong shape.
-- **The fos slider is paywalled.** `civitai.com/models/2951265` (the one the video demos first, and the only one with
-  trigger words - `slow` / `fast`) returns `403 {"error":"Early Access"}` and needs Buzz. Not a token problem; the
-  other three download fine with `CIVITAI_TOKEN`.
-- Downloaded to `D:\SimpliGen-Models\loras\`: `motion_speed_slider_mmh3_v1.1` (8 tensors),
-  `action_speed_slider_mmh3_v1` (184), `progressive_acceleration_slider_v1.0` (416).
-
-**TESTED 2026-10-22, stage 1** (`F:\Claude-Work\h3-speed-loras-20261022\VERDICT.md`, 10 renders on vanilla 8188:
-official ref2va pruned int8, 864x480, 124 frames, 20 steps, seed 101, one locked-camera prompt of a sprinter crossing
-frame; control run twice). **The dial direction is real but these are not retiming controls - not a card slider.**
-
-- **Every arm regenerated the scene.** Mean abs difference of frame 0 against the control's frame 0, before the runner
-  enters: the second control scores 2.4 (same-seed rerun noise), every LoRA arm 11.5-35.4 - different stadium, trees,
-  floodlights and lane geometry, confirmed on the contact sheet. The v1.1 note claims it "minimized the LoRA's impact
-  on the overall framing and composition"; at the author's own recommended strengths it does not hold. A user nudging
-  this slider gets a different shot, not a faster one. That alone rules out the card.
-- **Signed direction holds, strongly.** Both controls crossed the frame in exactly 60 frames (noise floor 0), against
-  Motion Speed -4 = 87 (1.45x slower), -8 = 79, +4 = 43 (1.4x faster); Action Speed -4 = 73, +4 = 37 (1.6x faster).
-  Magnitude is NOT monotonic (-8 less slow than -4) and cannot be separated from scene geometry on one seed.
-- **Motion Speed +8 overrode an explicit camera instruction**: the prompt said the frame never moves, no pan, no
-  reframing; frames 0-40 are a locked wide and from frame 60 the camera tracks her with the background sweeping
-  (`dense_ms_p8.jpg`). Picture quality fine - a direction failure, not corruption.
-- **Progressive Acceleration did the opposite of its claim.** The plain shot already accelerates (2nd-half speed
-  2.63x the 1st, identical on both controls); with the LoRA that drops to 1.14 at +4 and 1.08 at +8, i.e. it flattened
-  the acceleration and made her slower overall. Caveat: apparent acceleration is perspective-driven and every arm has
-  different perspective, so direction-opposite-to-claim is suggestive, not proven.
-- Costs at the extremes: -8 is 19% darker with 26% less contrast; Progressive +8 picks up a green cast (green-minus-red
-  +1.3 vs the control's -11.3).
-
-Untested, so the verdict covers only the above: one prompt, one seed, 20 steps, 480p, no dialogue. Not covered -
-whether any of this survives a 4-step distill; whether they cost dialogue or lip sync (the real card blocker); Action
-Speed on a strike-in-place prompt, which is its actual use case and which a running prompt cannot separate from
-displacement; stacking Motion + Action at +1.5 each as the author suggests; and the paywalled fos slider. Worth
-keeping as a hand tool for ComfyUI iteration where re-rolling the scene is acceptable. Unrelated tip from the same
-video section, worth keeping: the info icon beside a LoRA in ComfyUI's loader shows the author's own example clips, so
-a strength can be picked without burning test renders.
-
-### MiniMax H3 Singularity v2 vs the v1.3 we ship (2026-10-22)
-Source: same video (5:43-end), weights https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/tree/main.
-**Not a new model to us.** We already ship `minimax-h3-singularity-pack` 1.1.1 (t2v/i2v/r2v) on
-`Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8` (19.53 GB), and the README row already carries a three-seed verdict
-against the official checkpoint: close-up faces ~30% sharper and distant faces readable in action, but ~20 points
-darker, lower contrast and a quarter to a third less motion - "a look, not a free upgrade". The video is a tutorial
-for the pack we have; the only new thing is **v2** (repo last modified 2026-10-21).
-
-So the question is v2 vs v1.3, and it is a narrow one. V2's release notes claim expanded action coverage and "more
-varied motion sequences", stronger prompt adherence (recommends prompts under ~5,000 characters), an audio-reference
-conditioning fix, and stronger style rendering with explicit style keywords (photorealistic / East Asian realism /
-3D CG / cinematic CG). The claimed motion gain is exactly the fault we measured in v1.3. It claims **nothing** about
-the darkness or the contrast, which were the other two.
-
-Blocker on shipping it, independent of quality: **v2 is 31.67 GB unpruned int8 and there is no pruned v2.** Our pack
-ships the pruned v1.3 for exactly that reason. 31.67 GB exceeds this machine's total 31.2 GB of RAM, so it may not
-load here at all, and it would be out of reach for the 12 GB users the pack is for even if it wins. Downloaded and
-verified anyway (1,035 tensors, I8/U8/BF16/F32, header consistent with the byte count) at
-`D:\SimpliGen-Models\diffusion_models\Minimax-h3_Singularity_ref2va_v2_int8.safetensors`.
-
-Cost: first one prompt, one seed, just to see whether it loads and how long a step takes. Only if that is viable,
-3 prompts x 3 seeds x {v2, v1.3 pruned, Midnight} scored on the same axes as the original verdict - mean brightness,
-contrast, optical-flow magnitude, and face sharpness on native-pixel crops. Note the comparison confounds version
-with pruning (v2 full vs v1.3 pruned); HF has a full v1.3 int8 if that needs isolating later.
 
 ### Three conventions worth stealing from Pixelle-Video (2026-10-22)
 Source: https://github.com/ATH-MaaS/Pixelle-Video (Apache-2.0, Pixelle.AI / AIDC-AI, read at `848b054e`; 29.3k stars
@@ -137,33 +91,6 @@ for. Mentioned here only because it is the design you would pick if workflow imp
 deliberately does not support. Their renderer is also strictly worse than HyperFrames (screenshot per frame,
 moviepy 1.0.3, no audio-accurate timing) — it is the thirty-layout style shelf organised by aspect ratio that is
 interesting, not the renderer.
-
-### H3 face-only swap LoRA (2026-10-19)
-Source: AI Late to Class, https://www.youtube.com/watch?v=SzqMV4S1908 (0:30-4:15). LoRA:
-https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA (from the video description; the CRT-Nodes author, Apache-2.0,
-Ref2VA base, trigger word "Faceswap" at strength 1, pruned, 187 likes on 2026-10-19). He ran it on Ref2VA + Ref2V
-turbo LoRA, 8 steps, prompt just "face swap". Why: our Character Swap card (akatz V1.5) replaces the whole person (face,
-hair, clothes); a face-only swap would keep hair, outfit and accessories, which suits continuity across shots and
-putting a recurring character's face on stock footage. His caveat: it still swapped the hair and added earrings, so
-"face only" is the claim to test. **TESTED 2026-10-19** (`F:\Claude-Work\h3-faceonly-swap-20261019\VERDICT.md`,
-14 renders): with our four-view sheet as reference it did not swap at all (talk/sea/geisha), went for the man on the
-cafe shot and broke one seed (white patch + glasses); with a head-and-shoulders crop it swapped and picked the right
-person, but copied hair and the sweater visible in the crop, so "keeps the original hair and outfit" did not hold.
-Not worth a card now. If revisited: a tight face crop (little hair, no clothes), and the author's CRT sampler.
-Also from the video, for a Discord example with our
-existing card: edit the clip's first frame (e.g. blood on the face with Qwen Image) and use it as the Character
-picture to carry an effect through the whole clip.
-
-### DaSiWa H3 v4 + the smaller quants (2026-10-17)
-Source: https://civitai.com/models/2877206 (Hybrid v4 3391862, Hybrid v4 Turbo 3392061, published 2026-10-09).
-v4 Turbo is a 4-step distill (our v3 pack is 8-step). Its int8 file is structurally identical to v3's (drop-in). New:
-engine 0.41.1 reads DaSiWa's W4A8 (12.5 GB) and W6A8 (16.8 GB) layouts natively (`comfy/ops.py` loads `weight_s_rel`
-/ `weight_s_channel` / `weight_codebook`), so the earlier "engine cannot read W4A8" note is stale - not yet run.
-**BAKED 2026-10-17** (`F:\Claude-Work\dasiwa-v4-20261017\VERDICT.md`, 48 clips): v4 Turbo at 4 steps is ~40%
-faster than v3 at 8 (42-54 s vs 63-81 s), dialogue 11/12 word-exact, identity held. More contrast; lit a "dim studio"
-backdrop. Defect: 1 of 3 seeds opened r2v set C with 1.7 s of the person reference photo, then hard-cut (v3 0/3).
-w6a8 = int8 pictures, 4 GB smaller; w4a8 drifts. Michael watched all 48 clips: "everythings good". Next: a v4 pack
-if he wants one.
 
 ### From SatoDive's H3 Latent Continuation (2026-09-19)
 Source: https://github.com/SatoDive/Minimax-H3-Latent-Continuation, tutorial https://www.youtube.com/watch?v=KkugNjrpXAc
@@ -287,38 +214,6 @@ hosted account). Ideas worth borrowing for our own bridge:
     (c) cheapest first step needs no VGGT: their `meridian_workflow.json` + a `cond_source.mp4`/`cond_render.mp4`
     pair, if one can be had from their examples. Use: music-video orbit around a frozen beat of an existing shot,
     or a camera move from one still. Input must be one continuous take at constant 24 fps.
-19. **Low-VRAM GGUF card for the Qwen Image 2.1 pack (8 GB cards).** https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF,
-    read 2026-09-20 (card + file list only, nothing downloaded). NOT a different model: GGUF quants (Q4_0 4.05 GB ...
-    Q8_0 7.59 GB, Q4_K_M 4.6 GB recommended) of the SAME base weights as Comfy-Org's int8; "Uncensored" = no safety
-    checker in the release, which is true of our int8 pack too (no abliteration, LoRA or retraining claimed). Its text
-    encoder and VAE are byte-identical to Comfy-Org's (same sha256 as our manifest pins). Same Qwen Research licence
-    (non-commercial). Only gain: VRAM, so a card for 8 GB GPUs with the encoder in system RAM; nothing for 12 GB (int8
-    already runs in ~9.4 GB at 16 s). Blockers: (a) the card says it needs **leejet/ComfyUI-GGUF** (7-star fork, pushed
-    the same day) while SimpliGen's engine has **city96/ComfyUI-GGUF** @6ea2651 (Jan 2026) - same node names, cannot
-    coexist, and our shipped H3 GGUF pack depends on city96's; city96's loader does list a `qwen_image` arch, so the
-    files MIGHT load unpatched - unknown until one is downloaded; (b) needs the 0.37 engine like the rest of 2.1;
-    (c) a day-old personal upload (Comfy-Org-first rule). WHEN: after a 0.37 engine exists. Test in vanilla: download
-    Q4_K_M, does city96's loader take it, speed vs the 16 s int8, quality at Q4 on the text-sign and edit prompts from
-    `F:\Claude-Work\qwen-image-21-test-20260920\`. If it loads on city96, add ONE low-VRAM card to the held
-    `feat/qwen-image-21` pack (new card, not a change to the others). Note H3 GGUF presets ran 3-10x slower in our bake-off.
-    **Four sources compared 2026-09-21 (metadata + hashes only, nothing downloaded or run):**
-    (1) `realrebelai/Qwen-Image-2.1_GGUFs` - Q2..Q8 "HQv3" MIXED precision (attention + img_mlp.out kept at Q8, so Q4 is
-    5.96 GB), converted from the Comfy-Org BF16 with native Comfy tensor names, author A/B'd against Comfy INT8; model only;
-    no licence field on the card. FIRST CHOICE to test. (2) `abenzerps/Qwen-Image-2.1-GGUF` - plain Q4_0..Q8_0 (Q4_K_M
-    4.60 GB), 33k downloads; ALSO hosts the encoder + VAE, byte-identical (sha256) to the Comfy-Org files we already pin.
-    It is the SAME repo as yesterday's `...-Uncensored-GGUF` link (renamed; both URLs resolve to it) and its card says
-    "original upstream base weights ... uncensored version in development": nothing about it is uncensored. Its card now
-    links `leejet/ComfyUI-GGUF`, a 3-week-old 22-star fork. (3) `0xSojalSec/Qwen-Image-2.1-Uncensored-GGUF` - a day-old
-    COPY of (2) under the old name: 4 of 5 files same sha256, the Q8_0 is the pre-re-upload one, card still points at
-    abenzerps. Skip. (4) Civitai 2952547 (molbal) - Q4_0 4.10 GB, Q8_0 7.51 GB and an "int8" GGUF 7.09 GB + two workflows;
-    recommends his own loader fork `molbal/ComfyUI-GGUF` ("reboot"). Open question for ALL of them: SimpliGen's engine has
-    city96/ComfyUI-GGUF @6ea2651 (2026-01-12, lists arch `qwen_image`); two of four authors point at forks, which hints the
-    stock loader may not take 2.1. Test the loader first. Saving is small: our INT8 is 7.26 GB, the 9.35 GB encoder dominates.
-    **RUN 2026-09-21 17:10 in SimpliGen's engine (0.37.0), same graph/prompts/seeds, files sha256-verified then deleted:**
-    realrebelai Q4 LOADS on the stock loader and matches INT8 on composition, lettering and a nude prompt, but takes
-    35-38 s vs 12-13 s warm at the same ~10.5-11 GB peak VRAM. abenzerps Q4_K_M does NOT load ("Unknown model
-    architecture", 7 of 7). Verdict: no GGUF card on a 12 GB card's account; only an 8 GB-GPU request would justify one, with
-    realrebelai's file, after an edit-with-references test. Write-up: `F:\Claude-Work\qwen-image-21-test-20260920\gguf_ab\VERDICT.md`.
 20. **Calliope (story-to-video studio) - LOW PRIORITY, no follow-up planned** (Michael 2026-09-20: "I don't know that we
     will follow up anytime soon"). https://github.com/benjiyaya/Calliope, MIT, 178 stars, 1.5.4 on 2026-09-18; read the
     README + example workflows only, nothing run. A standalone app (FastAPI + SvelteKit + an OpenAI-compatible LLM) that
@@ -332,38 +227,6 @@ hosted account). Ideas worth borrowing for our own bridge:
     SimpliGen's engine (bypasses the app, second client on one 31 GB machine); vanilla only if ever. Worth borrowing if
     we come back: its role-tag convention for discovering workflow inputs (`(Input:prompt)`, `(Output:video)`) and its
     LLM rewrite of a scene into the H3 six-section format with `<Subject N>` numbering tied to reference order.
-21. **Music-video direction tools found on GitHub (Michael's search, checked 2026-09-20).** All six exist; three are live.
-    - `guigulaoshi/music-video-director-skill` (53 stars, MIT, last push 2026-07): agent skill + `mvd` CLI that CUTS EXISTING
-      FOOTAGE to a song (whisper/librosa/scenedetect -> edit decision list -> ffmpeg). Not installed: its setup edits the
-      shell profile, pip-installs --user, assumes macOS/Linux paths, works in /tmp and burns a watermark into every
-      render. Its ~220-line editorial knowledge base was the useful part: **DONE - adapted to generated shots in
-      `C:\Users\micha\.agents\references\music-video-direction.md`** (section strategy, arc, lyric-to-image matching,
-      shot grammar, beat-snapped cuts, colour, plus our own model/shot rules and a shot-list template).
-    - `Blizaine/Maestro` (570 stars, active, **WanGP Non-Commercial licence**, installs via Pinokio): a full local studio
-      on WanGP with a Director mode whose "Music Video" path analyses BPM/sections/energy, transcribes and diarises the
-      vocal, plans shots on downbeats, makes consistent start frames and renders natively on MiniMax H3 (clips to 14.4 s),
-      also LTX 2.5, Wan, YuE2. The closest existing thing to aurangcool's "Music Video Studio" request. Not installed: a
-      second whole generation stack on a 12 GB / 31 GB machine. TRY LATER, only if we want to see how its planner
-      decides shots; worth mentioning to people who ask for an automated studio.
-    - `nebrass/hve-video-director` (105 stars, MIT, active): product/explainer videos as HyperFrames motion graphics for
-      Claude Code, six human-approved phases. Not music video; overlaps the HyperFrames skills already installed.
-    - Skip: `seme-org/open-director` (quiet since 2026-05), `sheagryphon/Gemini-Music-Video-Director-AI` (no licence,
-      two days in 2025), `fresh-creations/tammy` (dead since 2023).
-    NEXT, if we make another music video: fill the reference's shot-list template BEFORE rendering, and try the 2-second
-    energy map (librosa) alongside the existing demucs + whisperx lyric timing.
-22. **Music Video Chain: how often does a SEED push in?** (Michael 2026-09-21: "a little later".) On 2026-09-20 one of three
-    same-seed 4-clip renders drifted into an extreme face close-up; on 2026-09-21 (engine 0.37.0, Reduce system RAM usage
-    on) two same-seed renders were bit-identical and held their framing, so repeats are now pointless. Run 3-5 DIFFERENT
-    seeds of the 4-clip card (13 min each, `pushin-check-20260921/run3.py` with the clip seeds changed), judge framing from
-    a frame strip (the head-width proxy misreads the bobbed-hair singer). If some seeds drift: test a framing lock in the
-    prompt, and say "re-roll the seed" in the card text. Also unresolved: which change made renders reproducible.
-    **RUN 2026-09-21 22:20:** seeds 101/202/303/404 on the original 4-clip graph (`seed-test-20260921/seeds.py`,
-    `strips_all.jpg`): seed 101 pushes in (head-and-shoulders -> face fills the frame by 26.5 s, gradual over clips
-    3-4); 202, 303 and 404 hold. Counting yesterday's drifting control, 2 of 6 distinct seeds drift: about one in three.
-    DONE (a) 22:42: a camera_lock paragraph in the header did NOT stop seed 101 - same creep, frame for frame. The drift is in
-    the seed, not the wording. Remaining: (b) card text "if the shot creeps in, generate again with a new seed", and fix the
-    prompt-split regex that cuts the header at any "[Shot 1]" mention (see memory), both in a 1.0.2. Was: (a) test a framing lock ("the camera does not move; the framing stays exactly as in the first
-    second") on seed 101; (b) add "if the shot creeps in, re-roll the seed" to the three cards' text (1.0.2, text only).
 23. **H3 Planner node suite (AI Jigyasa, YouTube PwV9Hvtr7EA, watched as transcript 2026-09-26).** 12 nodes on the Comfy
     registry ("H3 Planner", free; the ready workflow is a paid $4 extra). For LONG MULTI-CUT music videos on 8-12 GB cards:
     an LLM (Ollama Qwen3-VL 8B or an API) or a no-LLM slicer splits one long H3 prompt / an idea into ~6 s segments that all
@@ -410,35 +273,10 @@ Source: app.recall.it/items, read through webcmd. Only H3 / Qwen-Image 2.1 / cur
 already in TOOLING-STATE, memory or this file; older or off-topic saves (TTS lists, Wan 1.3B, FLUX/SDXL LoRAs) left out.
 Titles are as saved; open the Recall item for the link.
 
-25. **HyperFlow 8-step H3 LoRA (Video Rebirth).** GitHub `Video-Rebirth/hyperflow`, HF `videorebirth/hyperflow`; built
-    for the diffusers Modular Pipeline, so first check whether the LoRA loads in ComfyUI core. If it does, bake it against
-    DaSiWa and TaoMate on 3 seeds x 2 prompts (sampler time, not wall clock). Highest-value H3 item here.
-    **TESTED 2026-10-02 (vanilla, t2v, pruned fl2va int8, 480p 5 s, seeds 4242/5151/6262 x bake prompts).** Not a plain
-    LoRA (two-time embedder our pruned bases lack); tried the plain-LoRA conversion (core nodes + ManualSigmas) and the
-    Adudeguyman node with curve refit. Same cost as PDD Acc (~102-106 s vs 107 s; TaoMate 51 s), so no speed win. On
-    frames, both held "camera locked off" 3/3 and tracked coherently 3/3, where PDD pushed in 3/3 and jumped 2/3. The node
-    route crashes when run right after a PDD render (PDD's leftover final-layer patch); the plain-LoRA route does not.
-    Michael watched pdd vs hfA (p2motion 5151): "pretty much the same except the pdd one had the turn in the middle".
-    IN THE APP (test pack hyperflow-test-pack, same day): t2v 3 seeds 90-96 s (PDD Acc in-app 91 s), all coherent;
-    i2v works (picture via referenceImages). Audio not listened to. Next: decide the card's home (new card beside PDD
-    Acc), r2v on the ref2va base, then remove the test pack.
-    Possible outcome: a core-nodes-only "HyperFlow 8-Step" card as a steadier alternative to PDD Acc.
-    `F:\Claude-Work\hyperflow-test-20261002\VERDICT.md`.
-26. **Qwen 2.1 Frame-Lock LoRA** (Wildminder tweet): pins edits to the original frame so nothing shifts. Directly targets
-    the edit drift we fought on Ming mask-back; A/B on our Edit / Fast Edit cards with the same inputs.
-    **TESTED 2026-10-02:** it is ausboss/Qwen-Image-2.1-Consistency-LoRA (step 1500, 159 MB, Qwen Research License).
-    Shipped Edit card, 3 sources x 7 edits x 2 seeds: restyle drift median 44 px -> 5 px, local and head-turn edits
-    pixel-locked (0.1 px), look unchanged, +32% time; it still turned the head. 2- and 4-picture edits also passed
-    (all pictures placed, no extra time). SHIPPED as the "Qwen Image 2.1 Edit (Steady Frame)" card, Qwen pack 1.8.0.
-    `F:\Claude-Work\qwen-drift-test-20261002\VERDICT.md`.
 27. **AnyAngle LoRA for Qwen-Image 2.1** (R@aiaicreate tweet): changes the camera angle while keeping the style. Possible
     new Qwen card; compare with the Character Sheet card's head angles.
     **READ 2026-10-02, PARKED:** lilylilith/QI_2.1_AnyAngle needs a coarse render from the target angle as picture 2,
     made via a Gaussian splat / 3D model + Blender. Untested shortcut: an H3 orbit-clip frame as that render.
-28. **Qwen 2.1 pixel-drift fix nodes** (R@aiaicreate tweet): two ComfyUI nodes, a plain re-alignment and one with colour
-    correction + mask. Same problem as 26; check whether they are core-node-only or need a custom pack.
-    **TESTED 2026-10-02 (AusBoss Realign to Source, MIT, no deps):** lines a drifted edit back up, but big restyle drifts
-    leave stretched edge strips (up to 7%). The LoRA (26) avoids the drift instead; Realign stays a fallback.
 29. **Qwen-Image 2.1 PE "Pocket" 2B and 0.8B** (HF `ML-Intern-lab/Qwen-Image-2.1-PE-T2I-Pocket-2B` / `-0.8B`): small
     versions of the official prompt enhancer. Changes the 2026-10-02 verdict on the PE (9B was too slow at 12 GB); a 2B
     in core Generate Text might be fast enough for a "write the prompt for me" Qwen card. Needs a with/without-PE image A/B.
@@ -525,43 +363,6 @@ https://arxiv.org/abs/2512.13492 (ICML 2026). Read only on 2026-10-12; nothing d
     may not fit 12 GB; that is an estimate, not a measurement).
     Cost now: none. Cost to try the authors' script directly: a separate environment plus the Wan base weights, with
     a real chance of ending at out-of-memory.
-
-### MOSS-Image SFT (OpenMOSS text-to-image, TESTED in vanilla 2026-10-17)
-Sources Michael sent: https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT,
-https://huggingface.co/Abiray/MOSS-Image-SFT-INT8-convrot, https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd.
-- What it is: 5B DiT, Qwen3.5 9B text encoder, FLUX.2 VAE (same file as our `flux2-vae.safetensors`). Apache-2.0.
-  Strengths claimed: rendered text (English and Chinese), tag or prose prompts, and JSON layout prompts with bounding
-  boxes. Stock settings 50 steps, CFG 3, shift 5, Euler/sgm_uniform, SLG on the negative branch at layer 22.
-- Weights: use **Comfy-Org/MOSS-Image** (per the Comfy-Org-first rule): `moss_image_sft_int8_convrot` 5.41 GB +
-  `qwen3.5_9b_int8_convrot` 9.75 GB (or `w4a8_gptq` 7.34 GB). Abiray's int8 files are the same idea, third party.
-- ComfyUI: core support merged on master 2026-10-16 (Comfy-Org/ComfyUI#17095, e087d8f6, + #17099), NOT in any release
-  yet (v0.41.0 predates it; SimpliGen engine is 0.41.1). The `moss-image` registry node CANNOT load the Comfy-Org
-  files (it expects separate q/k/v, Comfy-Org fuses them), so a store card waits for a ComfyUI release with native
-  support, or Sharmystic may take the stock model as official (as with Klein).
-- 8-step DMD (lodestones): WIP, update 2600 of 12000, author says "probably overcooked, lower the lora weights". Also
-  new: toxicdog SFT-Turbo int8, darask0 4-step adapter LoRA, Kijai SFT-as-LoRA extracts (untested).
-- **Result 2026-10-17** (vanilla master 5cc4b870, 4 prompts x 3 seeds, 1024², judged by Claude only):
-  stock 50 steps 28.5 s; Kijai's 25-step graph (er_sde, CFG 2.5, SLG to 50%) 15.5 s with stock-level skin; DMD LoRA
-  1.0 at 8 steps 4.9 s and 0.7 at 12 steps 5.7 s, composition and text hold but skin is smoothed (matches REBEL AI's
-  video). Chinese handwriting exact on every MOSS arm incl. 8-step; Klein garbled it. Graph gotcha: no
-  ModelSamplingSD3 (multiplier 1000 gives pure noise). Untested: layout/bbox prompts, anime, other sizes, w4a8 TE.
-  Card idea when the engine supports it: a 25-step quality card plus a DMD fast card; text-heavy and Chinese text
-  are its edge over Klein. `F:\Claude-Work\moss-image-test-20261016\VERDICT.md`.
-- **ENGINE 2026-10-18**: the app's beta engine (ComfyUI master c06bf5f5) has native MOSS; the vanilla graphs give
-  pixel-identical images there (36/36). Engine adds ~5 s per changed prompt (9.3 GB TE and DiT evict each other on
-  12 GB; same prompt + new seed = 2.7 s): try the `qwen3.5_9b_w4a8_gptq` TE before building a card. lodestones' Base
-  8-step DMD LoRA (update 12000, also the Civitai "Moss Image Turbo LoRAs" Base file, same sha256) on MOSS Base int8
-  is WORSE than SFT + SFT LoRA (flat hazy light, red lighthouse came out white 3/3); on SFT it looks the same as the
-  2600 LoRA. Keep SFT + SFT LoRA. `F:\Claude-Work\moss-image-engine-20261018\VERDICT.md`.
-- **LOCAL TEST CARDS 2026-10-18** (`test-moss-image-pack`, not in the repo): Fast (DMD LoRA, 8 steps) and 25-step (Kijai
-  SLG graph), both on the w4a8 TE (cuts the changed-prompt reload from ~10 to ~6 s on the engine, text holds). App route
-  pixel-identical to the engine; ~9.5 s per new prompt in-app; Japanese menu text exact. Open: `supportsLoras` false,
-  3:2/2:3 sizes just added. Civitai has a burst of MOSS LoRAs (styles, DeBand banding fix, DaSkin skin) to try on it.
-  `F:\Claude-Work\moss-image-card-20261018\VERDICT.md`.
-- **DeBand / DaSkin 2026-10-18**: MatlowAI's DeBand Main (.diff, SFT layers 37-41 -> Base, core LoraLoaderModelOnly,
-  no time cost) only fades the faint vertical stripes on the 25-step card and does nothing visible on the Fast card;
-  on our prompts the stripes show only with colour x5, so not added. Retest with both fixes (Quality+) on wide sky
-  pictures. DaSkin is Civitai paid access (403), untested. `F:\Claude-Work\moss-deband-20261018\VERDICT.md`.
 
 ### FLUX 3 Image Klein variants (stock model goes official via Sharmystic; we wait for fine-tunes, 2026-10-15)
 Sources: https://blog.comfy.org/p/flux-3-image-klein-in-comfyui-56b, weights
@@ -753,7 +554,316 @@ https://github.com/black-forest-labs/flux-3-image-klein. Read only on 2026-10-15
     scan's rounded white corners are kept as part of the picture. Legs, feet and clothes below the frame are
     invented and change per seed (trousers on one seed, a skirt on another), so the card should say so.
 
+### From the Karakeep sweep (2026-11-30, bookmarks 2026-10-09 to 11-30)
+
+Descriptions come from Karakeep's summaries and the post text; none of these links was opened yet. Full list with
+the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.md`.
+
+40. **H3 text-encoder swap ("Plato's Key" adapters).** GitHub `alisson-anjos/ComfyUI-H3-Text-Encoders`, HF
+    `Alissonerdx/TE-PK-Minimax-H3` (bookmarked 11-30). Drop-in adapters that let Qwen 3.5/3.8, Gemma 4 or
+    Inkling-2-Mini stand in for H3's stock text encoder; posts say H3 memory use drops. We are RAM-bound (one H3
+    generation at a time), so measure peak RAM/VRAM and lip sync with the stock encoder vs an adapter, same seed.
+41. **Ming-Image 0.2 Design** (Ant Ling tweet, 11-27): open-sourced, adds layer separation. Our `ming-image` pack is
+    on 0.1 Design; check the weights, licence and engine support, then an update card or a second card.
+42. **H3-Image clean-up:** GitHub `PedroMarinhoDev/ComfyUI-H3-Image-EasyFix` (11-28, same author as the Kandinsky SR
+    node) fixes grain and mush in H3-Image text-to-image; plasm0's 5-step recipe (tweet, 11-29) and Ostris's new
+    H3-Image VAE HF `ostris/ostris_h3_image_vae` (PhotogenicWeekE tweet, 11-26) target the same fault. A/B against the
+    `minimax-h3-image-open` cards.
+43. **akatz MiniMax-H3 Person-Remover LoRA** (HF `akatz-ai/MiniMax-H3-Person-Remover-LoRA`, 10-09). Ref2VA, SAM 3.1
+    mask filled green, needs a clean person-free first frame; V1, showcase is cherry-picked. Same author as the
+    Character Swap LoRA that worked, so a "remove a person" card beside Character Swap.
+44. **H3 Style Transfer LoRA** (HF `Ashmotv/H3-Style-Transfer-LoRA`, 11-27): Ref2VA adapter that restyles a clip
+    from one reference picture. No card does this yet.
+45. **ComfyUI-H3-AudioRefine** (GitHub `Adudeguyman/ComfyUI-H3-AudioRefine`, 10-07): freezes the video latents and
+    keeps refining audio, aimed at weak dialogue from low-step turbo H3. Test on a turbo card's dialogue take.
+46. **MOSS add-ons:** `lvladikov/MOSS-SFT-Distill-4step-LoRA` (11-21, 4 steps from 50 on MOSS SFT) and DEXTUNE's
+    MOSS-Image CharRef LoRA (tweet, 11-08: same character in a new scene from one picture). Speed card and a
+    character card for the MOSS packs.
+47. **Qwen 2.1 camera and storyboard LoRAs:** QMA Camera Angles (R@aiaicreate tweet, 10-15; azimuth, elevation and
+    distance, ComfyUI drag node; LoRA 1.0, 30 steps, CFG 3), the Next-Scene LoRA (R@aiaicreate tweet, 10-09; chain
+    outputs into a storyboard) and `lightx2v/Qwen-Image-2.1-Lightning` (10-14). Unlike AnyAngle (27), QMA needs no
+    coarse render.
+48. **Updates for packs we ship:** 10Eros-Max "Orthfix" Ref2VA and the 12 GB "Micro" model (sep_is_heim tweets,
+    11-27/11-28); H3-Motion-Context v0.8 Chain Upscale (Reddit, 11-28); GitHub `sepiablue-ai/ComfyUI-PH3-Manga`
+    (manga pages on P-H3 Image, 11-14); GitHub `bbaudio-2025/Comfyui-MMH3-UltimateUpscale` (11-29; may be the node
+    item 36 uses); HF `FX-FeiHou/MiniMax-H3-Remix` (new dual-model H3 fine-tune, 11-24).
+49. **LTX2.5 Realism Remix v1.0** (Michael, 2026-11-30; not from Karakeep). Civitai model 3067918, version 3493636,
+    an "LTX Video Checkpoint": https://civitai.red/models/3067918/ltx25-realism-remix?modelVersionId=3493636 .
+    The page needs a Civitai login, so file name, size, settings and licence are still unread. Next: read the page
+    signed in, check the base from the safetensors header, then compare it with our LTX 2.5 cards
+    (`ltx-2-5-a2v`, `ltx-2-5-redgraft`, `ltx-2-5-stubelius`) on the same prompt and seed.
+
 ## Done / dropped
+
+### Moved from Open 2026-11-30 (shipped or settled)
+
+### Ray Krea2 x Mid Aesthetic card, after 2026-11-03 (2026-10-24)
+Source: RHR's Nov/Dec Discord wishlist, https://civitai.com/models/3009760/ray-krea2-x-mid-aesthetic?modelVersionId=3415465.
+Ray3780's Krea 2 checkpoint rebuilt from several of OnlyLemon's LoRAs (a moody, Niji / Midjourney-style gothic look).
+Only build: version 3415465 'turbo v1 INT8ConvRot', file 3308391 `rayKrea2XMid_turboV1Int8convrot.safetensors`,
+12,821,825,036 B, SHA256 554b9d48b93c7d4db698ba7f35cee3dc79e34b521557cbfea1f03ddbe84bd999. Author settings: er_sde /
+simple, 8-12 steps (version page: 12), CFG 1. Not run: the download is Civitai Early Access (403 "Early Access",
+paid with Buzz) until **2026-11-03 10:02 UTC**; Michael has told the user. Then: add an arm to
+`F:\Claude-Work\krea2-wishlist-20261024\run.py` (same prompts, seeds and controls, so the stock-Turbo, FinalCut, Moody,
+CyberRealistic and Nippon images there are reusable), compare against Moody especially, and if it earns a card it likely
+goes in Krea 2 Art & Styles. Licence flags: Image, RentCivit, Rent.
+SETTLED 2026-11-30: shipped as a card in krea2-art-styles 1.4.0 (2026-11-06).
+
+### Motion speed slider LoRAs for H3 (2026-10-22)
+Source: Beyond Frame AI, https://www.youtube.com/watch?v=hHoMM2NSF1Y (0:12-1:30; transcript at
+`F:\Claude-Work\watch-hHoMM2NSF1Y-20261022\transcript-clean.txt`). Three LoRAs, all from the video description:
+https://civitai.com/models/2951265/motion-speed-slider-for-h3-minimax-by-fos,
+https://civitai.com/models/2985458/motion-speed-mmh3-slider (a second slider), and
+https://civitai.com/models/2994324/progressive-acceleration-mmh3-slider-smoothly-accelerates-the-speed-of-any-action-or-motion-over-time.
+Claim: the strength value is signed, so it reads as a direction rather than an amount - positive speeds motion up,
+negative (he shows -4) slows it to full slow-mo on the same prompt and seed; the acceleration one ramps over the clip
+instead of holding one speed (car launching, sprint, a punch that lands harder). Plain LoRA loader, stackable, toggled
+per shot. Also claimed to clean up smearing on fast action. Not run. Why: a signed strength maps straight onto a card
+slider, we ship nothing that controls motion speed, and it would give MV Chain shots a speed ramp without an editor.
+
+Corrections after reading the Civitai metadata (2026-10-22, same day):
+- **The usable range is +/-8, not +/-4.** The v1.1 author's note says min -8, max 8, default 4, and that a strength
+  **below 4 largely keeps the no-LoRA content** - so the -4/-2/0/+2/+4 sweep this entry first proposed would have
+  measured almost nothing. Sweep 0 / +/-4 / +/-8 instead.
+- **It is two different sliders, not one.** Under the same model page, `motion_speed_slider_mmh3_v1.1` (0.18 MB) is
+  *spatial displacement* (sprinting, dashing across the scene), and a newer `action_speed_slider_mmh3_v1` (4.11 MB,
+  2026-10-16, not in the video's links) is *limb cadence* (punch flurries, sword swings, instrument playing, fast
+  chopping) and claims to hold face, clothing and background stable. The author recommends stacking both at +1.5 for
+  rapid strikes while sprinting. Two axes, so a single "motion speed" card slider may be the wrong shape.
+- **The fos slider is paywalled.** `civitai.com/models/2951265` (the one the video demos first, and the only one with
+  trigger words - `slow` / `fast`) returns `403 {"error":"Early Access"}` and needs Buzz. Not a token problem; the
+  other three download fine with `CIVITAI_TOKEN`.
+- Downloaded to `D:\SimpliGen-Models\loras\`: `motion_speed_slider_mmh3_v1.1` (8 tensors),
+  `action_speed_slider_mmh3_v1` (184), `progressive_acceleration_slider_v1.0` (416).
+
+**TESTED 2026-10-22, stage 1** (`F:\Claude-Work\h3-speed-loras-20261022\VERDICT.md`, 10 renders on vanilla 8188:
+official ref2va pruned int8, 864x480, 124 frames, 20 steps, seed 101, one locked-camera prompt of a sprinter crossing
+frame; control run twice). **The dial direction is real but these are not retiming controls - not a card slider.**
+
+- **Every arm regenerated the scene.** Mean abs difference of frame 0 against the control's frame 0, before the runner
+  enters: the second control scores 2.4 (same-seed rerun noise), every LoRA arm 11.5-35.4 - different stadium, trees,
+  floodlights and lane geometry, confirmed on the contact sheet. The v1.1 note claims it "minimized the LoRA's impact
+  on the overall framing and composition"; at the author's own recommended strengths it does not hold. A user nudging
+  this slider gets a different shot, not a faster one. That alone rules out the card.
+- **Signed direction holds, strongly.** Both controls crossed the frame in exactly 60 frames (noise floor 0), against
+  Motion Speed -4 = 87 (1.45x slower), -8 = 79, +4 = 43 (1.4x faster); Action Speed -4 = 73, +4 = 37 (1.6x faster).
+  Magnitude is NOT monotonic (-8 less slow than -4) and cannot be separated from scene geometry on one seed.
+- **Motion Speed +8 overrode an explicit camera instruction**: the prompt said the frame never moves, no pan, no
+  reframing; frames 0-40 are a locked wide and from frame 60 the camera tracks her with the background sweeping
+  (`dense_ms_p8.jpg`). Picture quality fine - a direction failure, not corruption.
+- **Progressive Acceleration did the opposite of its claim.** The plain shot already accelerates (2nd-half speed
+  2.63x the 1st, identical on both controls); with the LoRA that drops to 1.14 at +4 and 1.08 at +8, i.e. it flattened
+  the acceleration and made her slower overall. Caveat: apparent acceleration is perspective-driven and every arm has
+  different perspective, so direction-opposite-to-claim is suggestive, not proven.
+- Costs at the extremes: -8 is 19% darker with 26% less contrast; Progressive +8 picks up a green cast (green-minus-red
+  +1.3 vs the control's -11.3).
+
+Untested, so the verdict covers only the above: one prompt, one seed, 20 steps, 480p, no dialogue. Not covered -
+whether any of this survives a 4-step distill; whether they cost dialogue or lip sync (the real card blocker); Action
+Speed on a strike-in-place prompt, which is its actual use case and which a running prompt cannot separate from
+displacement; stacking Motion + Action at +1.5 each as the author suggests; and the paywalled fos slider. Worth
+keeping as a hand tool for ComfyUI iteration where re-rolling the scene is acceptable. Unrelated tip from the same
+video section, worth keeping: the info icon beside a LoRA in ComfyUI's loader shows the author's own example clips, so
+a strength can be picked without burning test renders.
+SETTLED 2026-11-30: tested, not a card.
+
+### MiniMax H3 Singularity v2 vs the v1.3 we ship (2026-10-22)
+Source: same video (5:43-end), weights https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity/tree/main.
+**Not a new model to us.** We already ship `minimax-h3-singularity-pack` 1.1.1 (t2v/i2v/r2v) on
+`Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8` (19.53 GB), and the README row already carries a three-seed verdict
+against the official checkpoint: close-up faces ~30% sharper and distant faces readable in action, but ~20 points
+darker, lower contrast and a quarter to a third less motion - "a look, not a free upgrade". The video is a tutorial
+for the pack we have; the only new thing is **v2** (repo last modified 2026-10-21).
+
+So the question is v2 vs v1.3, and it is a narrow one. V2's release notes claim expanded action coverage and "more
+varied motion sequences", stronger prompt adherence (recommends prompts under ~5,000 characters), an audio-reference
+conditioning fix, and stronger style rendering with explicit style keywords (photorealistic / East Asian realism /
+3D CG / cinematic CG). The claimed motion gain is exactly the fault we measured in v1.3. It claims **nothing** about
+the darkness or the contrast, which were the other two.
+
+Blocker on shipping it, independent of quality: **v2 is 31.67 GB unpruned int8 and there is no pruned v2.** Our pack
+ships the pruned v1.3 for exactly that reason. 31.67 GB exceeds this machine's total 31.2 GB of RAM, so it may not
+load here at all, and it would be out of reach for the 12 GB users the pack is for even if it wins. Downloaded and
+verified anyway (1,035 tensors, I8/U8/BF16/F32, header consistent with the byte count) at
+`D:\SimpliGen-Models\diffusion_models\Minimax-h3_Singularity_ref2va_v2_int8.safetensors`.
+
+Cost: first one prompt, one seed, just to see whether it loads and how long a step takes. Only if that is viable,
+3 prompts x 3 seeds x {v2, v1.3 pruned, Midnight} scored on the same axes as the original verdict - mean brightness,
+contrast, optical-flow magnitude, and face sharpness on native-pixel crops. Note the comparison confounds version
+with pruning (v2 full vs v1.3 pruned); HF has a full v1.3 int8 if that needs isolating later.
+SETTLED 2026-11-30: shipped as pack `minimax-h3-singularity-v2`.
+
+### H3 face-only swap LoRA (2026-10-19)
+Source: AI Late to Class, https://www.youtube.com/watch?v=SzqMV4S1908 (0:30-4:15). LoRA:
+https://huggingface.co/UntMods/FaceSwap_MiniMaxH3_REF2VA (from the video description; the CRT-Nodes author, Apache-2.0,
+Ref2VA base, trigger word "Faceswap" at strength 1, pruned, 187 likes on 2026-10-19). He ran it on Ref2VA + Ref2V
+turbo LoRA, 8 steps, prompt just "face swap". Why: our Character Swap card (akatz V1.5) replaces the whole person (face,
+hair, clothes); a face-only swap would keep hair, outfit and accessories, which suits continuity across shots and
+putting a recurring character's face on stock footage. His caveat: it still swapped the hair and added earrings, so
+"face only" is the claim to test. **TESTED 2026-10-19** (`F:\Claude-Work\h3-faceonly-swap-20261019\VERDICT.md`,
+14 renders): with our four-view sheet as reference it did not swap at all (talk/sea/geisha), went for the man on the
+cafe shot and broke one seed (white patch + glasses); with a head-and-shoulders crop it swapped and picked the right
+person, but copied hair and the sweater visible in the crop, so "keeps the original hair and outfit" did not hold.
+Not worth a card now. If revisited: a tight face crop (little hair, no clothes), and the author's CRT sampler.
+Also from the video, for a Discord example with our
+existing card: edit the clip's first frame (e.g. blood on the face with Qwen Image) and use it as the Character
+picture to carry an effect through the whole clip.
+SETTLED 2026-11-30: not a card; Head Swap shipped in Character Swap 1.2.0 instead.
+
+### DaSiWa H3 v4 + the smaller quants (2026-10-17)
+Source: https://civitai.com/models/2877206 (Hybrid v4 3391862, Hybrid v4 Turbo 3392061, published 2026-10-09).
+v4 Turbo is a 4-step distill (our v3 pack is 8-step). Its int8 file is structurally identical to v3's (drop-in). New:
+engine 0.41.1 reads DaSiWa's W4A8 (12.5 GB) and W6A8 (16.8 GB) layouts natively (`comfy/ops.py` loads `weight_s_rel`
+/ `weight_s_channel` / `weight_codebook`), so the earlier "engine cannot read W4A8" note is stale - not yet run.
+**BAKED 2026-10-17** (`F:\Claude-Work\dasiwa-v4-20261017\VERDICT.md`, 48 clips): v4 Turbo at 4 steps is ~40%
+faster than v3 at 8 (42-54 s vs 63-81 s), dialogue 11/12 word-exact, identity held. More contrast; lit a "dim studio"
+backdrop. Defect: 1 of 3 seeds opened r2v set C with 1.7 s of the person reference photo, then hard-cut (v3 0/3).
+w6a8 = int8 pictures, 4 GB smaller; w4a8 drifts. Michael watched all 48 clips: "everythings good". Next: a v4 pack
+if he wants one.
+SETTLED 2026-11-30: v4 pack shipped (`minimax-h3-dasiwa-v4`), v5 since.
+
+### Numbered items moved 2026-11-30
+
+19. **Low-VRAM GGUF card for the Qwen Image 2.1 pack (8 GB cards).** https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF,
+    read 2026-09-20 (card + file list only, nothing downloaded). NOT a different model: GGUF quants (Q4_0 4.05 GB ...
+    Q8_0 7.59 GB, Q4_K_M 4.6 GB recommended) of the SAME base weights as Comfy-Org's int8; "Uncensored" = no safety
+    checker in the release, which is true of our int8 pack too (no abliteration, LoRA or retraining claimed). Its text
+    encoder and VAE are byte-identical to Comfy-Org's (same sha256 as our manifest pins). Same Qwen Research licence
+    (non-commercial). Only gain: VRAM, so a card for 8 GB GPUs with the encoder in system RAM; nothing for 12 GB (int8
+    already runs in ~9.4 GB at 16 s). Blockers: (a) the card says it needs **leejet/ComfyUI-GGUF** (7-star fork, pushed
+    the same day) while SimpliGen's engine has **city96/ComfyUI-GGUF** @6ea2651 (Jan 2026) - same node names, cannot
+    coexist, and our shipped H3 GGUF pack depends on city96's; city96's loader does list a `qwen_image` arch, so the
+    files MIGHT load unpatched - unknown until one is downloaded; (b) needs the 0.37 engine like the rest of 2.1;
+    (c) a day-old personal upload (Comfy-Org-first rule). WHEN: after a 0.37 engine exists. Test in vanilla: download
+    Q4_K_M, does city96's loader take it, speed vs the 16 s int8, quality at Q4 on the text-sign and edit prompts from
+    `F:\Claude-Work\qwen-image-21-test-20260920\`. If it loads on city96, add ONE low-VRAM card to the held
+    `feat/qwen-image-21` pack (new card, not a change to the others). Note H3 GGUF presets ran 3-10x slower in our bake-off.
+    **Four sources compared 2026-09-21 (metadata + hashes only, nothing downloaded or run):**
+    (1) `realrebelai/Qwen-Image-2.1_GGUFs` - Q2..Q8 "HQv3" MIXED precision (attention + img_mlp.out kept at Q8, so Q4 is
+    5.96 GB), converted from the Comfy-Org BF16 with native Comfy tensor names, author A/B'd against Comfy INT8; model only;
+    no licence field on the card. FIRST CHOICE to test. (2) `abenzerps/Qwen-Image-2.1-GGUF` - plain Q4_0..Q8_0 (Q4_K_M
+    4.60 GB), 33k downloads; ALSO hosts the encoder + VAE, byte-identical (sha256) to the Comfy-Org files we already pin.
+    It is the SAME repo as yesterday's `...-Uncensored-GGUF` link (renamed; both URLs resolve to it) and its card says
+    "original upstream base weights ... uncensored version in development": nothing about it is uncensored. Its card now
+    links `leejet/ComfyUI-GGUF`, a 3-week-old 22-star fork. (3) `0xSojalSec/Qwen-Image-2.1-Uncensored-GGUF` - a day-old
+    COPY of (2) under the old name: 4 of 5 files same sha256, the Q8_0 is the pre-re-upload one, card still points at
+    abenzerps. Skip. (4) Civitai 2952547 (molbal) - Q4_0 4.10 GB, Q8_0 7.51 GB and an "int8" GGUF 7.09 GB + two workflows;
+    recommends his own loader fork `molbal/ComfyUI-GGUF` ("reboot"). Open question for ALL of them: SimpliGen's engine has
+    city96/ComfyUI-GGUF @6ea2651 (2026-01-12, lists arch `qwen_image`); two of four authors point at forks, which hints the
+    stock loader may not take 2.1. Test the loader first. Saving is small: our INT8 is 7.26 GB, the 9.35 GB encoder dominates.
+    **RUN 2026-09-21 17:10 in SimpliGen's engine (0.37.0), same graph/prompts/seeds, files sha256-verified then deleted:**
+    realrebelai Q4 LOADS on the stock loader and matches INT8 on composition, lettering and a nude prompt, but takes
+    35-38 s vs 12-13 s warm at the same ~10.5-11 GB peak VRAM. abenzerps Q4_K_M does NOT load ("Unknown model
+    architecture", 7 of 7). Verdict: no GGUF card on a 12 GB card's account; only an 8 GB-GPU request would justify one, with
+    realrebelai's file, after an edit-with-references test. Write-up: `F:\Claude-Work\qwen-image-21-test-20260920\gguf_ab\VERDICT.md`.
+    SETTLED 2026-11-30: verdict no GGUF card (see above).
+
+21. **Music-video direction tools found on GitHub (Michael's search, checked 2026-09-20).** All six exist; three are live.
+    - `guigulaoshi/music-video-director-skill` (53 stars, MIT, last push 2026-07): agent skill + `mvd` CLI that CUTS EXISTING
+      FOOTAGE to a song (whisper/librosa/scenedetect -> edit decision list -> ffmpeg). Not installed: its setup edits the
+      shell profile, pip-installs --user, assumes macOS/Linux paths, works in /tmp and burns a watermark into every
+      render. Its ~220-line editorial knowledge base was the useful part: **DONE - adapted to generated shots in
+      `C:\Users\micha\.agents\references\music-video-direction.md`** (section strategy, arc, lyric-to-image matching,
+      shot grammar, beat-snapped cuts, colour, plus our own model/shot rules and a shot-list template).
+    - `Blizaine/Maestro` (570 stars, active, **WanGP Non-Commercial licence**, installs via Pinokio): a full local studio
+      on WanGP with a Director mode whose "Music Video" path analyses BPM/sections/energy, transcribes and diarises the
+      vocal, plans shots on downbeats, makes consistent start frames and renders natively on MiniMax H3 (clips to 14.4 s),
+      also LTX 2.5, Wan, YuE2. The closest existing thing to aurangcool's "Music Video Studio" request. Not installed: a
+      second whole generation stack on a 12 GB / 31 GB machine. TRY LATER, only if we want to see how its planner
+      decides shots; worth mentioning to people who ask for an automated studio.
+    - `nebrass/hve-video-director` (105 stars, MIT, active): product/explainer videos as HyperFrames motion graphics for
+      Claude Code, six human-approved phases. Not music video; overlaps the HyperFrames skills already installed.
+    - Skip: `seme-org/open-director` (quiet since 2026-05), `sheagryphon/Gemini-Music-Video-Director-AI` (no licence,
+      two days in 2025), `fresh-creations/tammy` (dead since 2023).
+    NEXT, if we make another music video: fill the reference's shot-list template BEFORE rendering, and try the 2-second
+    energy map (librosa) alongside the existing demucs + whisperx lyric timing.
+    SETTLED 2026-11-30: reference written; nothing left to do.
+
+22. **Music Video Chain: how often does a SEED push in?** (Michael 2026-09-21: "a little later".) On 2026-09-20 one of three
+    same-seed 4-clip renders drifted into an extreme face close-up; on 2026-09-21 (engine 0.37.0, Reduce system RAM usage
+    on) two same-seed renders were bit-identical and held their framing, so repeats are now pointless. Run 3-5 DIFFERENT
+    seeds of the 4-clip card (13 min each, `pushin-check-20260921/run3.py` with the clip seeds changed), judge framing from
+    a frame strip (the head-width proxy misreads the bobbed-hair singer). If some seeds drift: test a framing lock in the
+    prompt, and say "re-roll the seed" in the card text. Also unresolved: which change made renders reproducible.
+    **RUN 2026-09-21 22:20:** seeds 101/202/303/404 on the original 4-clip graph (`seed-test-20260921/seeds.py`,
+    `strips_all.jpg`): seed 101 pushes in (head-and-shoulders -> face fills the frame by 26.5 s, gradual over clips
+    3-4); 202, 303 and 404 hold. Counting yesterday's drifting control, 2 of 6 distinct seeds drift: about one in three.
+    DONE (a) 22:42: a camera_lock paragraph in the header did NOT stop seed 101 - same creep, frame for frame. The drift is in
+    the seed, not the wording. Remaining: (b) card text "if the shot creeps in, generate again with a new seed", and fix the
+    prompt-split regex that cuts the header at any "[Shot 1]" mention (see memory), both in a 1.0.2. Was: (a) test a framing lock ("the camera does not move; the framing stays exactly as in the first
+    second") on seed 101; (b) add "if the shot creeps in, re-roll the seed" to the three cards' text (1.0.2, text only).
+    SETTLED 2026-11-30: re-roll text and anchored prompt-split regex are in MV Chain 1.1.4.
+
+25. **HyperFlow 8-step H3 LoRA (Video Rebirth).** GitHub `Video-Rebirth/hyperflow`, HF `videorebirth/hyperflow`; built
+    for the diffusers Modular Pipeline, so first check whether the LoRA loads in ComfyUI core. If it does, bake it against
+    DaSiWa and TaoMate on 3 seeds x 2 prompts (sampler time, not wall clock). Highest-value H3 item here.
+    **TESTED 2026-10-02 (vanilla, t2v, pruned fl2va int8, 480p 5 s, seeds 4242/5151/6262 x bake prompts).** Not a plain
+    LoRA (two-time embedder our pruned bases lack); tried the plain-LoRA conversion (core nodes + ManualSigmas) and the
+    Adudeguyman node with curve refit. Same cost as PDD Acc (~102-106 s vs 107 s; TaoMate 51 s), so no speed win. On
+    frames, both held "camera locked off" 3/3 and tracked coherently 3/3, where PDD pushed in 3/3 and jumped 2/3. The node
+    route crashes when run right after a PDD render (PDD's leftover final-layer patch); the plain-LoRA route does not.
+    Michael watched pdd vs hfA (p2motion 5151): "pretty much the same except the pdd one had the turn in the middle".
+    IN THE APP (test pack hyperflow-test-pack, same day): t2v 3 seeds 90-96 s (PDD Acc in-app 91 s), all coherent;
+    i2v works (picture via referenceImages). Audio not listened to. Next: decide the card's home (new card beside PDD
+    Acc), r2v on the ref2va base, then remove the test pack.
+    Possible outcome: a core-nodes-only "HyperFlow 8-Step" card as a steadier alternative to PDD Acc.
+    `F:\Claude-Work\hyperflow-test-20261002\VERDICT.md`.
+    SETTLED 2026-11-30: shipped as pack `minimax-h3-hyperflow`.
+
+26. **Qwen 2.1 Frame-Lock LoRA** (Wildminder tweet): pins edits to the original frame so nothing shifts. Directly targets
+    the edit drift we fought on Ming mask-back; A/B on our Edit / Fast Edit cards with the same inputs.
+    **TESTED 2026-10-02:** it is ausboss/Qwen-Image-2.1-Consistency-LoRA (step 1500, 159 MB, Qwen Research License).
+    Shipped Edit card, 3 sources x 7 edits x 2 seeds: restyle drift median 44 px -> 5 px, local and head-turn edits
+    pixel-locked (0.1 px), look unchanged, +32% time; it still turned the head. 2- and 4-picture edits also passed
+    (all pictures placed, no extra time). SHIPPED as the "Qwen Image 2.1 Edit (Steady Frame)" card, Qwen pack 1.8.0.
+    `F:\Claude-Work\qwen-drift-test-20261002\VERDICT.md`.
+    SETTLED 2026-11-30: shipped (see above).
+
+28. **Qwen 2.1 pixel-drift fix nodes** (R@aiaicreate tweet): two ComfyUI nodes, a plain re-alignment and one with colour
+    correction + mask. Same problem as 26; check whether they are core-node-only or need a custom pack.
+    **TESTED 2026-10-02 (AusBoss Realign to Source, MIT, no deps):** lines a drifted edit back up, but big restyle drifts
+    leave stretched edge strips (up to 7%). The LoRA (26) avoids the drift instead; Realign stays a fallback.
+    SETTLED 2026-11-30: tested, kept as a fallback (see above).
+
+### MOSS-Image SFT (OpenMOSS text-to-image, TESTED in vanilla 2026-10-17)
+Sources Michael sent: https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT,
+https://huggingface.co/Abiray/MOSS-Image-SFT-INT8-convrot, https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd.
+- What it is: 5B DiT, Qwen3.5 9B text encoder, FLUX.2 VAE (same file as our `flux2-vae.safetensors`). Apache-2.0.
+  Strengths claimed: rendered text (English and Chinese), tag or prose prompts, and JSON layout prompts with bounding
+  boxes. Stock settings 50 steps, CFG 3, shift 5, Euler/sgm_uniform, SLG on the negative branch at layer 22.
+- Weights: use **Comfy-Org/MOSS-Image** (per the Comfy-Org-first rule): `moss_image_sft_int8_convrot` 5.41 GB +
+  `qwen3.5_9b_int8_convrot` 9.75 GB (or `w4a8_gptq` 7.34 GB). Abiray's int8 files are the same idea, third party.
+- ComfyUI: core support merged on master 2026-10-16 (Comfy-Org/ComfyUI#17095, e087d8f6, + #17099), NOT in any release
+  yet (v0.41.0 predates it; SimpliGen engine is 0.41.1). The `moss-image` registry node CANNOT load the Comfy-Org
+  files (it expects separate q/k/v, Comfy-Org fuses them), so a store card waits for a ComfyUI release with native
+  support, or Sharmystic may take the stock model as official (as with Klein).
+- 8-step DMD (lodestones): WIP, update 2600 of 12000, author says "probably overcooked, lower the lora weights". Also
+  new: toxicdog SFT-Turbo int8, darask0 4-step adapter LoRA, Kijai SFT-as-LoRA extracts (untested).
+- **Result 2026-10-17** (vanilla master 5cc4b870, 4 prompts x 3 seeds, 1024², judged by Claude only):
+  stock 50 steps 28.5 s; Kijai's 25-step graph (er_sde, CFG 2.5, SLG to 50%) 15.5 s with stock-level skin; DMD LoRA
+  1.0 at 8 steps 4.9 s and 0.7 at 12 steps 5.7 s, composition and text hold but skin is smoothed (matches REBEL AI's
+  video). Chinese handwriting exact on every MOSS arm incl. 8-step; Klein garbled it. Graph gotcha: no
+  ModelSamplingSD3 (multiplier 1000 gives pure noise). Untested: layout/bbox prompts, anime, other sizes, w4a8 TE.
+  Card idea when the engine supports it: a 25-step quality card plus a DMD fast card; text-heavy and Chinese text
+  are its edge over Klein. `F:\Claude-Work\moss-image-test-20261016\VERDICT.md`.
+- **ENGINE 2026-10-18**: the app's beta engine (ComfyUI master c06bf5f5) has native MOSS; the vanilla graphs give
+  pixel-identical images there (36/36). Engine adds ~5 s per changed prompt (9.3 GB TE and DiT evict each other on
+  12 GB; same prompt + new seed = 2.7 s): try the `qwen3.5_9b_w4a8_gptq` TE before building a card. lodestones' Base
+  8-step DMD LoRA (update 12000, also the Civitai "Moss Image Turbo LoRAs" Base file, same sha256) on MOSS Base int8
+  is WORSE than SFT + SFT LoRA (flat hazy light, red lighthouse came out white 3/3); on SFT it looks the same as the
+  2600 LoRA. Keep SFT + SFT LoRA. `F:\Claude-Work\moss-image-engine-20261018\VERDICT.md`.
+- **LOCAL TEST CARDS 2026-10-18** (`test-moss-image-pack`, not in the repo): Fast (DMD LoRA, 8 steps) and 25-step (Kijai
+  SLG graph), both on the w4a8 TE (cuts the changed-prompt reload from ~10 to ~6 s on the engine, text holds). App route
+  pixel-identical to the engine; ~9.5 s per new prompt in-app; Japanese menu text exact. Open: `supportsLoras` false,
+  3:2/2:3 sizes just added. Civitai has a burst of MOSS LoRAs (styles, DeBand banding fix, DaSkin skin) to try on it.
+  `F:\Claude-Work\moss-image-card-20261018\VERDICT.md`.
+- **DeBand / DaSkin 2026-10-18**: MatlowAI's DeBand Main (.diff, SFT layers 37-41 -> Base, core LoraLoaderModelOnly,
+  no time cost) only fades the faint vertical stripes on the 25-step card and does nothing visible on the Fast card;
+  on our prompts the stripes show only with colour x5, so not added. Retest with both fixes (Quality+) on wide sky
+  pictures. DaSkin is Civitai paid access (403), untested. `F:\Claude-Work\moss-deband-20261018\VERDICT.md`.
+SETTLED 2026-11-30: shipped as pack `moss-image`.
+
+### Settled before 2026-11-30
 
 - **2026-10-01, LongLive-Plug 4-step LoRA for H3 (NVIDIA Efficient-Large-Model, Kijai conversion):** needs the lcm
   sampler (their scheduler re-noises with fresh noise each step) and sigmas 1.0, 0.973, 0.9231, 0.8, 0.0. Best of the
