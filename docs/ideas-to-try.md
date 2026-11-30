@@ -18,7 +18,9 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards. TESTED
    2026-11-30: EasyFix Steering + Re-Noise worth adding to the t2i cards, Ostris VAE to the 16 MP card. BUILT as
    pack 1.3.0 and passed the in-app test the same day (not pushed; test twin `h3imageeasyfix-test-pack` still installed).
-4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph.
+4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph. TESTED
+   2026-11-30: beats stock LTX 2.5 on faces and speed. BUILT as `packs/ltx-2-5-realism-remix/` 1.0.0 on the official
+   LTX 2.5 graphs and passed the in-app test; pushed 2026-11-30 with both cards in Video Studio preview.
 5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first.
 
 **New cards (a day or so each)**
@@ -617,9 +619,21 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     item 36 uses); HF `FX-FeiHou/MiniMax-H3-Remix` (new dual-model H3 fine-tune, 11-24).
 49. **LTX2.5 Realism Remix v1.0** (Michael, 2026-11-30; not from Karakeep). Civitai model 3067918, version 3493636,
     an "LTX Video Checkpoint": https://civitai.red/models/3067918/ltx25-realism-remix?modelVersionId=3493636 .
-    The page needs a Civitai login, so file name, size, settings and licence are still unread. Next: read the page
-    signed in, check the base from the safetensors header, then compare it with our LTX 2.5 cards
-    (`ltx-2-5-a2v`, `ltx-2-5-redgraft`, `ltx-2-5-stubelius`) on the same prompt and seed.
+    By KOVA Research Environment, LTX-2.x Community License. Int8 ConvRot file 3403970 (21,504,375,768 bytes;
+    a 39 GB bf16 also exists). The header shows the stock LTX 2.5 AV transformer layout (48 blocks, same 7,229
+    tensors as the stock distilled int8), built on ltx-2.5-22b-dev with the distilled LoRA, OmniNFT RL and a
+    Sulphur 2 task vector merged in. The creator's settings (stock Gemma encoder, VAEs, CFG 1, 8 steps, two-stage
+    upscale) are the official LTX 2.5 graph, so the A/B ran both transformers through that graph in the app
+    (480p, 5 s, seeds 11/12; a talking fisherman for t2v, a market portrait for i2v). Results: t2v faces sharper and
+    better lit on 2 of 2 seeds (stock gave a smeared face and wire-like hair on one); i2v identity as good or better
+    on 2 of 2; spoken line word-exact on 8 of 8 clips for both; 104-110 s per clip against 127-131 s for stock. On
+    1 of 2 i2v seeds it opened the cardigan into a bare neckline the prompt did not ask for, and a preview render
+    ignored "grey-haired". BUILT 2026-11-30 as `packs/ltx-2-5-realism-remix/` 1.0.0 (t2v + i2v, official graphs with
+    only the model swapped), validators pass (sizes: 10 "could not size", gated hosts), installed and rendered both
+    cards in the app. Michael said yes to the Video Studio: both cards declare `shotModes` (t2v / i2v) with
+    `studioPreview: true`; pushed 2026-11-30. Next: after the sync, film each card in the Studio, then drop
+    `studioPreview` with a version bump. Files and sheets:
+    `F:\Claude-Work\ltx25-realism-remix-20261130\`.
 
 ## Done / dropped
 

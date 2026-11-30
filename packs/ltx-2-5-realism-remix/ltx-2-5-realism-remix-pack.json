@@ -1,0 +1,445 @@
+{
+  "id": "ltx-2-5-realism-remix-pack",
+  "name": "LTX 2.5 Realism Remix",
+  "version": "1.0.0",
+  "author": "KOVA Research Environment (model) + michaeldune (pack)",
+  "nsfw": true,
+  "addedAt": "2026-11-30",
+  "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nKOVA Research Environment's LTX 2.5 Realism Remix v1.0 from Civitai, a 22B distilled merge for photographic people, on SimpliGen's official LTX 2.5 text-to-video and image-to-video graphs. Only the 21.5 GB model is new if you have the official LTX 2.5 pack. LTX-2.x Community License.",
+  "tags": [
+    "Local",
+    "Video",
+    "T2V",
+    "I2V",
+    "LTX",
+    "Audio",
+    "Realism",
+    "Mature"
+  ],
+  "minComfyuiVersion": "v0.37.0",
+  "minAppVersion": "1.67.0",
+  "checksums": {
+    "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors": "6ce688a0aa98a5fa36a9f1e6c3f42152a498cc2b53ee8c15674c64244f91487f",
+    "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-video-vae-conv-bf16.safetensors": "685b06ee3d9b2039647698fc4ea33175112462fc374e2777312c907897dfce8d",
+    "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors": "eb5a71fe4068ee87ccdb1c3aa635e547ca76bd2d30ae20ae889f2c325c0677e8",
+    "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-audio-vae-bf16.safetensors": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
+    "https://civitai.com/api/download/models/3493636?fileId=3403970": "c2826a917bcfb1569bd7613aa5001230d5af15449938723cdf7c2b97430d97de"
+  },
+  "presets": [
+    {
+      "id": "realism-remix-ltx-25-t2v",
+      "name": "LTX 2.5 Realism Remix (T2V, Mature)",
+      "icon": "🎥",
+      "enabled": true,
+      "tagline": "Photographic LTX 2.5 text-to-video with generated audio",
+      "description": "Text-to-video for photographic people, using KOVA's Realism Remix, an LTX 2.5 merge tuned for live-action faces. It runs SimpliGen's LTX 2.5 graph with only the model swapped, so sound and lip sync work the same. Against stock LTX 2.5 on the same seeds, faces came out sharper and better lit, and each clip rendered about 20 s faster. Say what people wear: the model leans toward showing skin.\n\nModel format: int8 ConvRot.",
+      "template": "wan-video",
+      "supportsDialogue": true,
+      "dialogueFormat": {
+        "placement": "inline-end",
+        "template": " The character says{delivery}: \"{dialogue}\""
+      },
+      "tags": [
+        "Video",
+        "T2V",
+        "Audio",
+        "Realism",
+        "Mature"
+      ],
+      "previewImage": "previews/realism-remix-ltx-25-t2v.jpg",
+      "video": {
+        "shotModes": [
+          "t2v"
+        ],
+        "studioPreview": true,
+        "supports": [
+          "local"
+        ],
+        "duration": {
+          "type": "slider",
+          "min": 3,
+          "max": 20,
+          "default": 5,
+          "step": 1,
+          "unit": "seconds",
+          "vramScalesWithDuration": true
+        },
+        "resolutionOptions": [
+          {
+            "label": "480p",
+            "minVramGB": 8,
+            "aspects": {
+              "1:1": {
+                "width": 640,
+                "height": 640
+              },
+              "16:9": {
+                "width": 832,
+                "height": 448
+              },
+              "9:16": {
+                "width": 448,
+                "height": 832
+              },
+              "4:3": {
+                "width": 768,
+                "height": 576
+              },
+              "3:4": {
+                "width": 576,
+                "height": 768
+              },
+              "21:9": {
+                "width": 960,
+                "height": 448
+              }
+            }
+          },
+          {
+            "label": "720p",
+            "minVramGB": 8,
+            "aspects": {
+              "1:1": {
+                "width": 960,
+                "height": 960
+              },
+              "16:9": {
+                "width": 1280,
+                "height": 704
+              },
+              "9:16": {
+                "width": 704,
+                "height": 1280
+              },
+              "4:3": {
+                "width": 1024,
+                "height": 768
+              },
+              "3:4": {
+                "width": 768,
+                "height": 1024
+              },
+              "21:9": {
+                "width": 1664,
+                "height": 704
+              }
+            }
+          },
+          {
+            "label": "1080p",
+            "minVramGB": 16,
+            "aspects": {
+              "1:1": {
+                "width": 1408,
+                "height": 1408
+              },
+              "16:9": {
+                "width": 1920,
+                "height": 1088
+              },
+              "9:16": {
+                "width": 1088,
+                "height": 1920
+              },
+              "4:3": {
+                "width": 1536,
+                "height": 1152
+              },
+              "3:4": {
+                "width": 1152,
+                "height": 1536
+              },
+              "21:9": {
+                "width": 2560,
+                "height": 1088
+              }
+            }
+          }
+        ],
+        "displayModel": "LTX 2.5 Realism Remix v1.0 (22B INT8 ConvRot)",
+        "baseModels": [
+          "ltxv-2.5-distilled"
+        ],
+        "extensions": [
+          {
+            "name": "ComfyUI-KJNodes",
+            "url": "https://github.com/kijai/ComfyUI-KJNodes.git",
+            "description": "VRAM_Debug: the reclaims between the two stages (TASK-995) and before the decode (TASK-516)",
+            "pinnedCommit": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18"
+          },
+          {
+            "name": "ComfyUI-LTXVideo",
+            "url": "https://github.com/Lightricks/ComfyUI-LTXVideo.git",
+            "description": "LTXVSetAudioRefTokens: the frozen audio latent a fed track becomes",
+            "pinnedCommit": "3b9c5cde4700917074823d45e25401d81049f8fc"
+          },
+          {
+            "name": "ComfyUI-PromptRelay",
+            "url": "https://github.com/kijai/ComfyUI-PromptRelay.git",
+            "description": "PromptRelayEncode: per-beat prompts inside one clip (the Video Studio's shots)",
+            "pinnedCommit": "ca5d4e3edb6abd9c2a4c68a3a6798eec1980f450"
+          },
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "acceptsAudio": "optional",
+        "fedAudio": "ltxv-frozen",
+        "lipSync": true,
+        "workflow": "workflows/realism-remix-ltx-25-t2v.json",
+        "unet": "ltx-2.5-KOVA-RealismRemix-TV-v2-unanimed-distilled-int8-convrot.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3493636?fileId=3403970",
+        "clip": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "vae": "ltx-2.5-video-vae-conv-bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-video-vae-conv-bf16.safetensors",
+        "spatialUpscaler": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "spatialUpscalerUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "audio_vae": "ltx-2.5-audio-vae-bf16.safetensors",
+        "extraModels": [
+          {
+            "dir": "vae",
+            "filename": "ltx-2.5-audio-vae-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-audio-vae-bf16.safetensors"
+          }
+        ],
+        "cfg": 1,
+        "steps": 8,
+        "negativePrompt": "",
+        "vramModel": {
+          "floorGB": 8,
+          "gbPerMpSecond": 0.38
+        },
+        "reclaimVramBeforeSampling": true,
+        "reclaimVramBeforeUpsample": true,
+        "reclaimVramBeforeDecode": true,
+        "sizes": {
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors": 15372969374,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-video-vae-conv-bf16.safetensors": 1452269922,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors": 995778752,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-audio-vae-bf16.safetensors": 364866540,
+          "https://civitai.com/api/download/models/3493636?fileId=3403970": 21504375768
+        },
+        "promptFamily": "ltx-2",
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 21.5,
+          "notes": "Realism Remix v1.0 int8 ConvRot (Civitai model 3067918, version 3493636, file 3403970, 21,504,375,768 bytes, sha256 pinned in the pack checksums). The header shows an LTX 2.5 AV transformer with the same 7,229 tensors and int8 ConvRot layout as the stock distilled int8 file, built on ltx-2.5-22b-dev with the distilled LoRA, OmniNFT RL and a Sulphur 2 task vector merged in, so add no distilled LoRA. The workflows are the official LTX 2.5 card graphs, identical apart from the save prefix. Tested 2026-11-30 on a 4070 Ti 12 GB (app 1.96.1): 480p, 5 s, seeds 11 and 12, against the stock int8 transformer in the same graph. Text-to-video faces sharper and better lit on 2 of 2 seeds (stock gave a smeared face and wire-like hair on one); image-to-video identity as good or better on 2 of 2; the spoken line was word-exact on 8 of 8 clips across both models. 104-110 s per clip against 127-131 s for stock. On 1 of 2 image-to-video seeds it opened the subject's cardigan into a bare neckline that the prompt did not ask for."
+        }
+      }
+    },
+    {
+      "id": "realism-remix-ltx-25-i2v",
+      "name": "LTX 2.5 Realism Remix (I2V, Mature)",
+      "icon": "🖼️",
+      "enabled": true,
+      "tagline": "Photographic LTX 2.5 image-to-video with generated audio",
+      "description": "Animates your picture with KOVA's Realism Remix, an LTX 2.5 merge tuned for live-action faces. It runs SimpliGen's LTX 2.5 graph with only the model swapped, so sound and lip sync work the same. Against stock LTX 2.5 on the same seeds, it kept the face as well or better. On one seed it opened a cardigan into a bare neckline, so say what the person wears.\n\nModel format: int8 ConvRot.",
+      "template": "wan-video",
+      "supportsDialogue": true,
+      "dialogueFormat": {
+        "placement": "inline-end",
+        "template": " The character says{delivery}: \"{dialogue}\""
+      },
+      "tags": [
+        "Video",
+        "I2V",
+        "Audio",
+        "Realism",
+        "Mature"
+      ],
+      "previewImage": "previews/realism-remix-ltx-25-i2v.jpg",
+      "video": {
+        "shotModes": [
+          "i2v"
+        ],
+        "studioPreview": true,
+        "supports": [
+          "local"
+        ],
+        "duration": {
+          "type": "slider",
+          "min": 3,
+          "max": 20,
+          "default": 5,
+          "step": 1,
+          "unit": "seconds",
+          "vramScalesWithDuration": true
+        },
+        "resolutionOptions": [
+          {
+            "label": "480p",
+            "minVramGB": 8,
+            "aspects": {
+              "1:1": {
+                "width": 640,
+                "height": 640
+              },
+              "16:9": {
+                "width": 832,
+                "height": 448
+              },
+              "9:16": {
+                "width": 448,
+                "height": 832
+              },
+              "4:3": {
+                "width": 768,
+                "height": 576
+              },
+              "3:4": {
+                "width": 576,
+                "height": 768
+              },
+              "21:9": {
+                "width": 960,
+                "height": 448
+              }
+            }
+          },
+          {
+            "label": "720p",
+            "minVramGB": 8,
+            "aspects": {
+              "1:1": {
+                "width": 960,
+                "height": 960
+              },
+              "16:9": {
+                "width": 1280,
+                "height": 704
+              },
+              "9:16": {
+                "width": 704,
+                "height": 1280
+              },
+              "4:3": {
+                "width": 1024,
+                "height": 768
+              },
+              "3:4": {
+                "width": 768,
+                "height": 1024
+              },
+              "21:9": {
+                "width": 1664,
+                "height": 704
+              }
+            }
+          },
+          {
+            "label": "1080p",
+            "minVramGB": 16,
+            "aspects": {
+              "1:1": {
+                "width": 1408,
+                "height": 1408
+              },
+              "16:9": {
+                "width": 1920,
+                "height": 1088
+              },
+              "9:16": {
+                "width": 1088,
+                "height": 1920
+              },
+              "4:3": {
+                "width": 1536,
+                "height": 1152
+              },
+              "3:4": {
+                "width": 1152,
+                "height": 1536
+              },
+              "21:9": {
+                "width": 2560,
+                "height": 1088
+              }
+            }
+          }
+        ],
+        "displayModel": "LTX 2.5 Realism Remix v1.0 (22B INT8 ConvRot)",
+        "baseModels": [
+          "ltxv-2.5-distilled"
+        ],
+        "extensions": [
+          {
+            "name": "ComfyUI-KJNodes",
+            "url": "https://github.com/kijai/ComfyUI-KJNodes.git",
+            "description": "VRAM_Debug: the reclaims between the two stages (TASK-995) and before the decode (TASK-516)",
+            "pinnedCommit": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18"
+          },
+          {
+            "name": "ComfyUI-LTXVideo",
+            "url": "https://github.com/Lightricks/ComfyUI-LTXVideo.git",
+            "description": "LTXVSetAudioRefTokens: the frozen audio latent a fed track becomes",
+            "pinnedCommit": "3b9c5cde4700917074823d45e25401d81049f8fc"
+          },
+          {
+            "name": "ComfyUI-PromptRelay",
+            "url": "https://github.com/kijai/ComfyUI-PromptRelay.git",
+            "description": "PromptRelayEncode: per-beat prompts inside one clip (the Video Studio's shots)",
+            "pinnedCommit": "ca5d4e3edb6abd9c2a4c68a3a6798eec1980f450"
+          },
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "acceptsAudio": "optional",
+        "fedAudio": "ltxv-frozen",
+        "lipSync": true,
+        "workflow": "workflows/realism-remix-ltx-25-i2v.json",
+        "requiresImage": true,
+        "unet": "ltx-2.5-KOVA-RealismRemix-TV-v2-unanimed-distilled-int8-convrot.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3493636?fileId=3403970",
+        "clip": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "vae": "ltx-2.5-video-vae-conv-bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-video-vae-conv-bf16.safetensors",
+        "spatialUpscaler": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "spatialUpscalerUrl": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "audio_vae": "ltx-2.5-audio-vae-bf16.safetensors",
+        "extraModels": [
+          {
+            "dir": "vae",
+            "filename": "ltx-2.5-audio-vae-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-audio-vae-bf16.safetensors"
+          }
+        ],
+        "cfg": 1,
+        "steps": 8,
+        "negativePrompt": "",
+        "vramModel": {
+          "floorGB": 8,
+          "gbPerMpSecond": 0.38
+        },
+        "reclaimVramBeforeSampling": true,
+        "reclaimVramBeforeUpsample": true,
+        "reclaimVramBeforeDecode": true,
+        "sizes": {
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors": 15372969374,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-video-vae-conv-bf16.safetensors": 1452269922,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors": 995778752,
+          "https://huggingface.co/Lightricks/LTX-2.5/resolve/e8dc69fd26150afbfa20351f6bc9ac384257f9fd/vae/ltx-2.5-audio-vae-bf16.safetensors": 364866540,
+          "https://civitai.com/api/download/models/3493636?fileId=3403970": 21504375768
+        },
+        "promptFamily": "ltx-2",
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 21.5,
+          "notes": "Realism Remix v1.0 int8 ConvRot (Civitai model 3067918, version 3493636, file 3403970, 21,504,375,768 bytes, sha256 pinned in the pack checksums). The header shows an LTX 2.5 AV transformer with the same 7,229 tensors and int8 ConvRot layout as the stock distilled int8 file, built on ltx-2.5-22b-dev with the distilled LoRA, OmniNFT RL and a Sulphur 2 task vector merged in, so add no distilled LoRA. The workflows are the official LTX 2.5 card graphs, identical apart from the save prefix. Tested 2026-11-30 on a 4070 Ti 12 GB (app 1.96.1): 480p, 5 s, seeds 11 and 12, against the stock int8 transformer in the same graph. Text-to-video faces sharper and better lit on 2 of 2 seeds (stock gave a smeared face and wire-like hair on one); image-to-video identity as good or better on 2 of 2; the spoken line was word-exact on 8 of 8 clips across both models. 104-110 s per clip against 127-131 s for stock. On 1 of 2 image-to-video seeds it opened the subject's cardigan into a bare neckline that the prompt did not ask for."
+        }
+      }
+    }
+  ]
+}
