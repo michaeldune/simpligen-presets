@@ -65,52 +65,110 @@
       "title": "Expander system prompt"
     }
   },
-  "sg_neg": {
-    "inputs": {
-      "conditioning": [
-        "sg_cond",
-        0
-      ]
-    },
-    "class_type": "ConditioningZeroOut",
-    "_meta": {
-      "title": "Negative (zeroed)"
-    }
-  },
-  "sg_ksampler": {
+  "sg_steer": {
     "inputs": {
       "model": [
         "simpligen_lora_1",
         0
       ],
-      "positive": [
-        "sg_cond",
+      "strength": 0.7,
+      "steps": "0"
+    },
+    "class_type": "H3ImageSteering",
+    "_meta": {
+      "title": "EasyFix steering (0.7, step 0)"
+    }
+  },
+  "sg_noise": {
+    "inputs": {
+      "noise_seed": {{seed}}
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Noise (seed)"
+    }
+  },
+  "sg_guider": {
+    "inputs": {
+      "model": [
+        "sg_steer",
         0
       ],
-      "negative": [
-        "sg_neg",
+      "conditioning": [
+        "sg_cond",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guider (cfg 1)"
+    }
+  },
+  "sg_euler": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Euler"
+    }
+  },
+  "sg_renoise": {
+    "inputs": {
+      "plan": "RNmid",
+      "custom_plan": "SSRRRS",
+      "s_noise": 0.95,
+      "sampler": [
+        "sg_euler",
+        0
+      ]
+    },
+    "class_type": "H3ImageSampler",
+    "_meta": {
+      "title": "EasyFix re-noise (RNmid, 0.95)"
+    }
+  },
+  "sg_sigmas": {
+    "inputs": {
+      "sigmas": "1.0, 0.9675236940383911, 0.8875485062599182, 0.75, 0.5327739119529724, 0.23200887441635132, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Official 6-step PDD sigmas"
+    }
+  },
+  "sg_sample": {
+    "inputs": {
+      "noise": [
+        "sg_noise",
+        0
+      ],
+      "guider": [
+        "sg_guider",
+        0
+      ],
+      "sampler": [
+        "sg_renoise",
+        0
+      ],
+      "sigmas": [
+        "sg_sigmas",
         0
       ],
       "latent_image": [
         "sg_cond",
         1
-      ],
-      "seed": {{seed}},
-      "steps": 6,
-      "cfg": 1.0,
-      "sampler_name": "euler",
-      "scheduler": "simple",
-      "denoise": 1.0
+      ]
     },
-    "class_type": "KSampler",
+    "class_type": "SamplerCustomAdvanced",
     "_meta": {
-      "title": "KSampler (6 steps, cfg 1)"
+      "title": "Sample (6 steps)"
     }
   },
   "sg_decode": {
     "inputs": {
       "samples": [
-        "sg_ksampler",
+        "sg_sample",
         0
       ],
       "vae": [

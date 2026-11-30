@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-image-open-pack",
   "name": "Community — MiniMax H3-Image (open weights)",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "addedAt": "2026-11-11",
   "author": "michaeldune",
   "nsfw": false,
@@ -18,7 +18,8 @@
     "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/vae/minimax_h3_image_vae_fp16.safetensors": "d80e9c2e5cfc9844869961ff5a58c9a9e52182df6bfb30b26018dd7f348721af",
     "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
     "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
-    "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors": "8f2c3c3eba161df8d0c6099598b4730f641f5ce01e04cd16d2427cff8a35218f"
+    "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors": "8f2c3c3eba161df8d0c6099598b4730f641f5ce01e04cd16d2427cff8a35218f",
+    "https://huggingface.co/ostris/ostris_h3_image_vae/resolve/98d01c458011fb20f48c27a81ec260729daf4a3f/ostris_h3_image_vae_fp16.safetensors": "4df6e2d4f36682c1c3c61bb11fcf862467a1ac261033cd520ec9a873d73a029c"
   },
   "presets": [
     {
@@ -27,7 +28,7 @@
       "icon": "🖼️",
       "enabled": true,
       "tagline": "MiniMax's open H3-Image model, 4 megapixels",
-      "description": "Text to image with MiniMax H3-Image, the open-weight image model MiniMax released in November 2026. A built-in prompt writer turns your request into a full description first, so a short line is enough, and it is good at exact lettering on signs, covers and posters. Renders at about 4 megapixels (2368x1760 at 4:3). The built-in prompt writer refuses sexual requests: nudity works, sex acts do not.\n\nWhat to type: a short, plain description of the subject, setting and mood. The built-in prompt writer expands it and adds the detail, so there is no need to write a long prompt.\n\nModel format: int8 ConvRot.",
+      "description": "Text to image with MiniMax H3-Image, the open-weight image model MiniMax released in November 2026. A built-in prompt writer turns your request into a full description first, so a short line is enough, and it is good at exact lettering on signs, covers and posters. Renders at about 4 megapixels (2368x1760 at 4:3). The built-in prompt writer refuses sexual requests: nudity works, sex acts do not. It also runs EasyFix's steering and re-noise steps, which keep skin and small faces from looking over-sharpened and gritty.\n\nWhat to type: a short, plain description of the subject, setting and mood. The built-in prompt writer expands it and adds the detail, so there is no need to write a long prompt.\n\nModel format: int8 ConvRot.",
       "promptStyle": "natural",
       "tags": [
         "H3",
@@ -55,6 +56,12 @@
             "url": "https://github.com/rgthree/rgthree-comfy.git",
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
             "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          },
+          {
+            "name": "ComfyUI-H3-Image-EasyFix",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-H3-Image-EasyFix.git",
+            "pinnedCommit": "a73c53594cd8c362736b69c24814e948a2730fcf",
+            "description": "MiniMax H3-Image steering and re-noise sampler (PedroMarinhoDev, Apache-2.0). Cleans up over-sharp skin and small faces; nothing to pip install."
           }
         ],
         "unet": "minimax_h3_image_pruned_int8_convrot.safetensors",
@@ -80,7 +87,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 45.2,
-          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB), its single-frame VAE (1.2 GB) and the Qwen3.5 9B w4a8 prompt expander (7.3 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use. Needs ComfyUI v0.45.0 (Comfy-Org/ComfyUI#17655). Graph per the Comfy template: 6 steps, cfg 1, euler/simple, zeroed negative. Every request first goes through the expander, which writes the detailed caption the model renders; without it the model misses parts of the request. The expander samples (template settings) and thinks first, which adds about 25-65 s per new prompt. User LoRA slot (rgthree Power Lora Loader, as on P-H3-Image): H3 video LoRAs load, because H3-Image is the same transformer without the audio stream. Tested 2026-11-11 with kreaillustrator_style, h3-realism-people and cinemagrade_style: every key mapped, an empty slot gives the identical picture, and a warm 4 MP run with a LoRA took 53 s in SimpliGen. Trigger words go to the expander with the request, and it may leave them out of its caption; the style LoRAs tested still applied without them. "
+          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB), its single-frame VAE (1.2 GB) and the Qwen3.5 9B w4a8 prompt expander (7.3 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use. Needs ComfyUI v0.45.0 (Comfy-Org/ComfyUI#17655). Graph per the Comfy template (6 steps on the official PDD sigmas, cfg 1) plus PedroMarinhoDev's H3-Image EasyFix: steering 0.7 on the first step and RNmid re-noise at 0.95 around plain euler. Tested 2026-11-30 against the template graph (3 prompts, 4 and 16 MP): cleaner skin and small faces, better placement of small details, same speed. Every request first goes through the expander, which writes the detailed caption the model renders; without it the model misses parts of the request. The expander samples (template settings) and thinks first, which adds about 25-65 s per new prompt. User LoRA slot (rgthree Power Lora Loader, as on P-H3-Image): H3 video LoRAs load, because H3-Image is the same transformer without the audio stream. Tested 2026-11-11 with kreaillustrator_style, h3-realism-people and cinemagrade_style: every key mapped, an empty slot gives the identical picture, and a warm 4 MP run with a LoRA took 53 s in SimpliGen. Trigger words go to the expander with the request, and it may leave them out of its caption; the style LoRAs tested still applied without them. "
         },
         "resolutionOverrides": {
           "1:1": {
@@ -124,7 +131,7 @@
       "icon": "🖼️",
       "enabled": true,
       "tagline": "MiniMax's open H3-Image model at its best size, 16 megapixels",
-      "description": "The same model at 16 megapixels (4736x3552 at 4:3), the size MiniMax says gives the best results. Slower than the 4 MP card, and very large files. The built-in prompt writer refuses sexual requests: nudity works, sex acts do not.\n\nWhat to type: a short, plain description of the subject, setting and mood. The built-in prompt writer expands it and adds the detail, so there is no need to write a long prompt.\n\nModel format: int8 ConvRot.",
+      "description": "The same model at 16 megapixels (4736x3552 at 4:3), the size MiniMax says gives the best results. Slower than the 4 MP card, and very large files. The built-in prompt writer refuses sexual requests: nudity works, sex acts do not. It also runs EasyFix's steering and re-noise steps and Ostris's retrained decoder, which keep skin and small faces from looking over-sharpened and gritty.\n\nWhat to type: a short, plain description of the subject, setting and mood. The built-in prompt writer expands it and adds the detail, so there is no need to write a long prompt.\n\nModel format: int8 ConvRot.",
       "promptStyle": "natural",
       "tags": [
         "H3",
@@ -152,12 +159,18 @@
             "url": "https://github.com/rgthree/rgthree-comfy.git",
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
             "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          },
+          {
+            "name": "ComfyUI-H3-Image-EasyFix",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-H3-Image-EasyFix.git",
+            "pinnedCommit": "a73c53594cd8c362736b69c24814e948a2730fcf",
+            "description": "MiniMax H3-Image steering and re-noise sampler (PedroMarinhoDev, Apache-2.0). Cleans up over-sharp skin and small faces; nothing to pip install."
           }
         ],
         "unet": "minimax_h3_image_pruned_int8_convrot.safetensors",
         "unetUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
-        "vae": "minimax_h3_image_vae_fp16.safetensors",
-        "vaeUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/vae/minimax_h3_image_vae_fp16.safetensors",
+        "vae": "ostris_h3_image_vae_fp16.safetensors",
+        "vaeUrl": "https://huggingface.co/ostris/ostris_h3_image_vae/resolve/98d01c458011fb20f48c27a81ec260729daf4a3f/ostris_h3_image_vae_fp16.safetensors",
         "clips": [
           {
             "filename": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
@@ -177,7 +190,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 45.2,
-          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB), its single-frame VAE (1.2 GB) and the Qwen3.5 9B w4a8 prompt expander (7.3 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use. Needs ComfyUI v0.45.0 (Comfy-Org/ComfyUI#17655). Graph per the Comfy template: 6 steps, cfg 1, euler/simple, zeroed negative. Every request first goes through the expander, which writes the detailed caption the model renders; without it the model misses parts of the request. The expander samples (template settings) and thinks first, which adds about 25-65 s per new prompt. User LoRA slot (rgthree Power Lora Loader, as on P-H3-Image): H3 video LoRAs load, because H3-Image is the same transformer without the audio stream. Tested 2026-11-11 with kreaillustrator_style, h3-realism-people and cinemagrade_style: every key mapped, an empty slot gives the identical picture, and a warm 4 MP run with a LoRA took 53 s in SimpliGen. Trigger words go to the expander with the request, and it may leave them out of its caption; the style LoRAs tested still applied without them. "
+          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB) and the Qwen3.5 9B w4a8 prompt expander (7.3 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use. Needs ComfyUI v0.45.0 (Comfy-Org/ComfyUI#17655). Graph per the Comfy template (6 steps on the official PDD sigmas, cfg 1) plus PedroMarinhoDev's H3-Image EasyFix: steering 0.7 on the first step and RNmid re-noise at 0.95 around plain euler. Tested 2026-11-30 against the template graph (3 prompts, 4 and 16 MP): cleaner skin and small faces, better placement of small details, same speed. Decoder: Ostris's H3-Image VAE fine-tune (ostris/ostris_h3_image_vae, 1.2 GB, same licence; encoder unchanged), which takes the fine grain off skin at 16 MP. Every request first goes through the expander, which writes the detailed caption the model renders; without it the model misses parts of the request. The expander samples (template settings) and thinks first, which adds about 25-65 s per new prompt. User LoRA slot (rgthree Power Lora Loader, as on P-H3-Image): H3 video LoRAs load, because H3-Image is the same transformer without the audio stream. Tested 2026-11-11 with kreaillustrator_style, h3-realism-people and cinemagrade_style: every key mapped, an empty slot gives the identical picture, and a warm 4 MP run with a LoRA took 53 s in SimpliGen. Trigger words go to the expander with the request, and it may leave them out of its caption; the style LoRAs tested still applied without them. "
         },
         "resolutionOverrides": {
           "1:1": {

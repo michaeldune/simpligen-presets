@@ -15,7 +15,9 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
    app (0 of 3 doubled heads on the space-above case); waits on Michael's look and a commit.
 2. **H3 text-encoder swap (40).** RAM is what limits every H3 card here; one vanilla A/B (peak RAM/VRAM, lip sync)
    decides whether all H3 packs gain.
-3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards.
+3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards. TESTED
+   2026-11-30: EasyFix Steering + Re-Noise worth adding to the t2i cards, Ostris VAE to the 16 MP card. BUILT as
+   pack 1.3.0 and passed the in-app test the same day (not pushed; test twin `h3imageeasyfix-test-pack` still installed).
 4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph.
 5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first.
 
@@ -579,6 +581,22 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     node) fixes grain and mush in H3-Image text-to-image; plasm0's 5-step recipe (tweet, 11-29) and Ostris's new
     H3-Image VAE HF `ostris/ostris_h3_image_vae` (PhotogenicWeekE tweet, 11-26) target the same fault. A/B against the
     `minimax-h3-image-open` cards.
+    **Tested 2026-11-30: yes for the t2i cards; built as pack 1.3.0.** Vanilla 0.45.0, EasyFix a73c535, the card's
+    weights, 6 steps, cfg 1, fixed hand captions (no expander), face / small text / night-market crowd, seeds 101
+    and 202 at 4 MP and 101 at 16 MP, one variable per arm, each latent decoded with both VAEs. EasyFix's Re-Noise
+    sampler (RNmid, s_noise 0.95, euler) is the big gain: it removes the stock crunch (gritty wrinkles, wet
+    specks, melted small faces). Steering 0.7 alone leaves texture as is but fixes layout (the taped card lands on
+    the board instead of below it, or twice). Steering + Re-Noise euler was the best arm. plasm0's euler_ancestral
+    variant is a different look (cooler, flatter, waxy skin at 4 MP). The Ostris VAE is small: barely visible at
+    4 MP, but at 16 MP it removes fine skin grain without blurring. None of them costs time (about 9.5 s at 4 MP
+    and 40 s at 16 MP warm, every arm). The card's euler/simple schedule is within 0.001 of the official sigmas,
+    close enough for Steering. Plan: Steering + Re-Noise on `t2i` and `t2i-16mp` (EasyFix pinned as an extension),
+    Ostris VAE on `t2i-16mp`, edit cards untouched; first an in-app test on the engine with the expander on.
+    In-app test 2026-11-30 (engine, expander on, test twin against the store 1.2.0 cards, same prompt and seed):
+    EasyFix installed itself at the pinned commit, `gaps: 0`; face at 4 MP and 16 MP clean where the store cards
+    are gritty and over-sharpened; small text spelled right by both, EasyFix with the straighter layout. Same time
+    as the store cards (about 55 s at 4 MP and 83 s at 16 MP per run including the expander). Not tested: a user
+    LoRA through the card. Files: `F:\Claude-Work\h3-image-cleanup-20261130\FINDINGS.md`.
 43. **akatz MiniMax-H3 Person-Remover LoRA** (HF `akatz-ai/MiniMax-H3-Person-Remover-LoRA`, 10-09). Ref2VA, SAM 3.1
     mask filled green, needs a clean person-free first frame; V1, showcase is cherry-picked. Same author as the
     Character Swap LoRA that worked, so a "remove a person" card beside Character Swap.
