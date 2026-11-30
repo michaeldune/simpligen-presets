@@ -1,0 +1,399 @@
+{
+  "unet_loader": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    },
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    }
+  },
+  "clip_loader": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    },
+    "inputs": {
+      "clip_name": "{{clip}}",
+      "type": "flux3",
+      "device": "default"
+    }
+  },
+  "vae_loader": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    },
+    "inputs": {
+      "vae_name": "{{vae}}"
+    }
+  },
+  "simpligen_lora_1": {
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    },
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "unet_loader",
+        0
+      ],
+      "clip": [
+        "clip_loader",
+        0
+      ]
+    }
+  },
+  "outpaint_lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Outpaint LoRA (ausboss)"
+    },
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "lora_name": "flux-3-image-klein-outpaint.safetensors",
+      "strength_model": 1.5
+    }
+  },
+  "prompt_join": {
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Trigger + optional scene text"
+    },
+    "inputs": {
+      "string_a": "Outpaint the image: replace the solid gray areas with a seamless continuation of the scene, keeping the existing picture unchanged.",
+      "string_b": "{{prompt}}",
+      "delimiter": " Scene: "
+    }
+  },
+  "positive": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "prompt_join",
+        0
+      ],
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ]
+    }
+  },
+  "negative": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "positive",
+        0
+      ]
+    }
+  },
+  "load_image": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture to extend"
+    },
+    "inputs": {
+      "image": "{{ref_image_1}}"
+    }
+  },
+  "img_size": {
+    "class_type": "GetImageSize",
+    "inputs": {
+      "image": [
+        "load_image",
+        0
+      ]
+    }
+  },
+  "canvas_w": {
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Canvas width"
+    },
+    "inputs": {
+      "value": {{width}}
+    }
+  },
+  "canvas_h": {
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Canvas height"
+    },
+    "inputs": {
+      "value": {{height}}
+    }
+  },
+  "place_w": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "floor(a*min(min(c/a, d/b), max(min(c/a, d/b)/float(e), sqrt(0.45*c*d/(a*b))))/8)*8",
+      "values.a": [
+        "img_size",
+        0
+      ],
+      "values.b": [
+        "img_size",
+        1
+      ],
+      "values.c": [
+        "canvas_w",
+        0
+      ],
+      "values.d": [
+        "canvas_h",
+        0
+      ],
+      "values.e": {{zoom_out}}
+    }
+  },
+  "place_h": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "floor(b*min(min(c/a, d/b), max(min(c/a, d/b)/float(e), sqrt(0.45*c*d/(a*b))))/8)*8",
+      "values.a": [
+        "img_size",
+        0
+      ],
+      "values.b": [
+        "img_size",
+        1
+      ],
+      "values.c": [
+        "canvas_w",
+        0
+      ],
+      "values.d": [
+        "canvas_h",
+        0
+      ],
+      "values.e": {{zoom_out}}
+    }
+  },
+  "pad_left": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "floor((a-b)*((int(float(c))-1)%3)/2/8)*8",
+      "values.a": [
+        "canvas_w",
+        0
+      ],
+      "values.b": [
+        "place_w",
+        1
+      ],
+      "values.c": {{anchor}}
+    }
+  },
+  "pad_top": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "floor((a-b)*((int(float(c))-1)//3)/2/8)*8",
+      "values.a": [
+        "canvas_h",
+        0
+      ],
+      "values.b": [
+        "place_h",
+        1
+      ],
+      "values.c": {{anchor}}
+    }
+  },
+  "pad_right": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a-b-c",
+      "values.a": [
+        "canvas_w",
+        0
+      ],
+      "values.b": [
+        "place_w",
+        1
+      ],
+      "values.c": [
+        "pad_left",
+        1
+      ]
+    }
+  },
+  "pad_bottom": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "a-b-c",
+      "values.a": [
+        "canvas_h",
+        0
+      ],
+      "values.b": [
+        "place_h",
+        1
+      ],
+      "values.c": [
+        "pad_top",
+        1
+      ]
+    }
+  },
+  "scale_image": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "load_image",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": [
+        "place_w",
+        1
+      ],
+      "height": [
+        "place_h",
+        1
+      ],
+      "crop": "disabled"
+    }
+  },
+  "pad_image": {
+    "class_type": "ImagePadForOutpaint",
+    "_meta": {
+      "title": "Grey padding + mask"
+    },
+    "inputs": {
+      "image": [
+        "scale_image",
+        0
+      ],
+      "left": [
+        "pad_left",
+        1
+      ],
+      "top": [
+        "pad_top",
+        1
+      ],
+      "right": [
+        "pad_right",
+        1
+      ],
+      "bottom": [
+        "pad_bottom",
+        1
+      ],
+      "feathering": 24
+    }
+  },
+  "reference": {
+    "class_type": "ReferenceMultiLatent",
+    "inputs": {
+      "resolution": "keep resolution",
+      "positive": [
+        "positive",
+        0
+      ],
+      "negative": [
+        "negative",
+        0
+      ],
+      "vae": [
+        "vae_loader",
+        0
+      ],
+      "images.image0": [
+        "pad_image",
+        0
+      ]
+    }
+  },
+  "sampler": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": {{seed}},
+      "steps": {{steps}},
+      "cfg": {{cfg}},
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "model": [
+        "outpaint_lora",
+        0
+      ],
+      "positive": [
+        "reference",
+        0
+      ],
+      "negative": [
+        "reference",
+        1
+      ],
+      "latent_image": [
+        "reference",
+        2
+      ]
+    }
+  },
+  "decode": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "sampler",
+        0
+      ],
+      "vae": [
+        "vae_loader",
+        0
+      ]
+    }
+  },
+  "keep_mask": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "pad_image",
+        1
+      ]
+    }
+  },
+  "paste_back": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Paste the original back"
+    },
+    "inputs": {
+      "destination": [
+        "decode",
+        0
+      ],
+      "source": [
+        "pad_image",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "keep_mask",
+        0
+      ]
+    }
+  },
+  "save": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "Flux3-Klein-Outpaint",
+      "images": [
+        "paste_back",
+        0
+      ]
+    }
+  }
+}

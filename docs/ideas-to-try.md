@@ -11,7 +11,8 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 **Do next (cheap, unblocked, or already half built)**
 1. **FLUX 3 Klein Outpaint card (39).** Built and tested 2026-10-16, never released; Michael flagged it 2026-11-06.
    Start from `F:\Claude-Work\flux3-outpaint-card-20261016\sharmystic-anchor-grid-control.md`: release, or say
-   what it waits on.
+   what it waits on. BUILT 2026-11-30 as `packs/flux3-klein-outpaint/` 1.0.0 (no prompt upsampler), tested in the
+   app (0 of 3 doubled heads on the space-above case); waits on Michael's look and a commit.
 2. **H3 text-encoder swap (40).** RAM is what limits every H3 card here; one vanilla A/B (peak RAM/VRAM, lip sync)
    decides whether all H3 packs gain.
 3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards.

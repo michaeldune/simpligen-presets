@@ -1,0 +1,161 @@
+{
+  "id": "flux3-klein-outpaint-pack",
+  "name": "Community — FLUX 3 Klein Outpaint",
+  "version": "1.0.0",
+  "author": "michaeldune / ausboss (LoRA)",
+  "nsfw": false,
+  "editCapable": true,
+  "minAppVersion": "1.77.0",
+  "description": "Model format: int8 ConvRot. Steps: 16 by default.\n\nOutpainting on FLUX 3 Image Klein: one card that extends a picture to a new shape, with an anchor that says where the picture sits and a zoom-out slider for how much new space to add. Your picture is pasted back unchanged. Uses the same Klein files as SimpliGen's own FLUX 3 Klein pack (gated: accept Black Forest Labs' licence and add a Hugging Face token) plus ausboss's 161 MB Outpaint LoRA.",
+  "tags": [
+    "Local",
+    "Flux",
+    "Edit",
+    "Outpaint"
+  ],
+  "checksums": {
+    "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/diffusion_models/flux3_image_klein_sd_int8_convrot.safetensors": "847d8933548afd93df4af2cac2498e70891bf28d9dae06d695f536992e168fe2",
+    "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/text_encoders/qwen3vl_4b_int8_convrot.safetensors": "32de113cbf8282b02cbff0794b637b9d6676da09314a1db5a30bcea9bf4ee01c",
+    "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/vae/flux2-vae.safetensors": "868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3",
+    "https://huggingface.co/ausboss/FLUX-3-Image-Klein-Outpaint-LoRA/resolve/d5c120af172d7c3018fdb1b02adf1194db23eca5/flux-3-image-klein-outpaint.safetensors": "25385da7f6bfac0c18513e52729dc29f96cda543f0d086df9e5dda3842dede83"
+  },
+  "presets": [
+    {
+      "id": "flux3-klein-outpaint",
+      "name": "FLUX 3 Klein Outpaint",
+      "icon": "🖼️",
+      "enabled": true,
+      "tagline": "Extend a picture past its edges",
+      "description": "Makes a picture bigger. Give it one picture, choose the new shape with the size buttons, and FLUX 3 Klein paints the new space around it while your picture stays exactly as it was (it is pasted back pixel for pixel).\n\nAnchor is where your picture sits in the new canvas, laid out like a phone keypad: 1 top-left, 2 top, 3 top-right, 4 left, 5 centre, 6 right, 7 bottom-left, 8 bottom, 9 bottom-right. Anchor 8 adds space above, anchor 2 adds space below.\n\nZoom out is how much smaller your picture becomes inside the canvas: 1.0 fills only the change of shape (a square picture on a 16:9 canvas gets new sides), 1.4 adds the most space on every side.\n\nWhat to type: leave the prompt empty. That gives the best result. If you want something particular in the new space, describe only the surroundings (\"a stone wall and ivy on the left, open sky above\") and copy any words of a sign that runs off the edge. Do not describe the people in your picture: naming a person makes the model draw them a second time in the new space.\n\nIf you see a seam or something drawn twice, change the seed and run it again. Legs, feet and clothes below the edge of the picture are invented, and they change from seed to seed. The FLUX 3 Image Klein weights are gated: SimpliGen asks you to accept Black Forest Labs' licence and add a Hugging Face token on the first download. If you have SimpliGen's own FLUX 3 Klein pack, only the 161 MB outpaint LoRA is new.\n\nModel format: int8 ConvRot.",
+      "template": "flux3-klein-edit",
+      "promptStyle": "natural",
+      "tags": [
+        "Flux",
+        "Edit",
+        "Outpaint",
+        "Local"
+      ],
+      "previewImage": "previews/flux3-klein-outpaint.jpg",
+      "image": {
+        "promptFamily": "flux-klein-edit",
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "flux3"
+        ],
+        "minEngineVersion": "v0.41.1",
+        "displayModel": "FLUX 3 Image Klein (int8) + Outpaint LoRA",
+        "workflow": "workflows/image_flux3_klein_outpaint.json",
+        "unet": "flux3_image_klein_sd_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/diffusion_models/flux3_image_klein_sd_int8_convrot.safetensors",
+        "clip": "qwen3vl_4b_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/vae/flux2-vae.safetensors",
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "flux-3-image-klein-outpaint.safetensors",
+            "url": "https://huggingface.co/ausboss/FLUX-3-Image-Klein-Outpaint-LoRA/resolve/d5c120af172d7c3018fdb1b02adf1194db23eca5/flux-3-image-klein-outpaint.safetensors",
+            "description": "FLUX 3 Image Klein Outpaint LoRA (ausboss), 161 MB"
+          }
+        ],
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "promptStyle": "natural",
+        "promptOptional": true,
+        "negativePrompt": "",
+        "values": {
+          "quality": ""
+        },
+        "steps": 16,
+        "cfg": 1,
+        "anchor": 5,
+        "zoom_out": 1.2,
+        "controls": {
+          "steps": {
+            "min": 12,
+            "max": 20,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 1,
+            "max": 2,
+            "step": 0.5
+          },
+          "anchor": {
+            "min": 1,
+            "max": 9,
+            "step": 1,
+            "default": 5,
+            "note": "Where your picture sits, like a phone keypad: 1 top-left, 2 top, 3 top-right, 4 left, 5 centre, 6 right, 7 bottom-left, 8 bottom, 9 bottom-right."
+          },
+          "zoom_out": {
+            "min": 1,
+            "max": 1.4,
+            "step": 0.05,
+            "default": 1.2,
+            "note": "How much smaller your picture becomes inside the canvas. 1.0 fills only the change of shape; 1.4 adds the most space all round."
+          }
+        },
+        "acceptsReferenceImages": {
+          "min": 1,
+          "max": 1,
+          "imagePlaceholder": "ref_image_{n}",
+          "promptPrefixTemplate": "",
+          "slotLabels": [
+            "The picture to extend"
+          ]
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          }
+        },
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 11.2,
+          "notes": "Distilled FLUX 3 Image Klein int8 ConvRot (5.8 GB) + Qwen3-VL-4B int8 ConvRot encoder (4.9 GB) + Flux 2 VAE, the same files and URLs as SimpliGen's official FLUX 3 Klein pack, plus ausboss's FLUX-3-Image-Klein-Outpaint-LoRA (161 MB, rank 32, trained on Klein Base, used here on the distilled model at strength 1.5, FLUX Kommunity License). All core nodes plus rgthree's Power Lora Loader for your own LoRAs. The graph scales the picture to fit the canvas (never below 45% of its area, the LoRA's training floor), pads it with flat grey, generates with the padded picture as the reference (16 steps, CFG 1, euler/simple), then pastes the original back over the result. No prompt upsampler: it would describe the people in the picture, which makes them appear twice. About 15-20 s per image on a 12 GB RTX 4070 Ti; BFL list the int8 files for 8 GB cards."
+        },
+        "sizes": {
+          "https://huggingface.co/ausboss/FLUX-3-Image-Klein-Outpaint-LoRA/resolve/d5c120af172d7c3018fdb1b02adf1194db23eca5/flux-3-image-klein-outpaint.safetensors": 160697104,
+          "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/diffusion_models/flux3_image_klein_sd_int8_convrot.safetensors": 5827874779,
+          "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/text_encoders/qwen3vl_4b_int8_convrot.safetensors": 4858559240,
+          "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/8c99a01a583c409a02b302105d59aa8337b506c4/vae/flux2-vae.safetensors": 336211292
+        }
+      }
+    }
+  ]
+}
