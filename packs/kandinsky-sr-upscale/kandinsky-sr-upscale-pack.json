@@ -1,0 +1,254 @@
+{
+  "id": "kandinsky-sr-upscale-pack",
+  "name": "Community — Kandinsky SR Upscaler",
+  "version": "1.0.0",
+  "author": "michaeldune",
+  "nsfw": false,
+  "addedAt": "2026-11-29",
+  "tags": [
+    "Upscale",
+    "Tool",
+    "Image",
+    "Video",
+    "Local"
+  ],
+  "description": "Model format: BF16.\n\nKandinsky Lab's open (MIT) upscalers for pictures and clips, next to RTX and SeedVR2 on the Enhance page. ImageSR 2.0 upscales a picture 2x or 4x in one step, on three cards that add less or more new detail. 6.0 VSR 2.0 upscales a clip 2x, 2.25x or 4x in two steps and keeps its audio. Runs on the community ComfyUI-KandinskySR node.",
+  "checksums": {
+    "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors": "fb2c80e92cb5879f8239242cf89284c57bd97a99dfc36b1bd893f6bc81e3c93f",
+    "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+    "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors": "57d843cce8f4e868891d895808e2e3aad6ff76c6d12c54a7b05340e491fcb91e",
+    "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors": "f53d23209308a04f0a0732ee362fb9930b8190ae86ca0a46360d7585c33be491",
+    "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors": "809b689e6c7d0a77c09407b840056a2392ed879c5721330302c8d8817af29de0",
+    "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors": "f5867f653a31190892f4a31d4b17d6ea2f6c88656b1f3918b6eef86444103663"
+  },
+  "presets": [
+    {
+      "id": "kandinsky-sr-image",
+      "name": "Kandinsky ImageSR 2.0",
+      "tagline": "Sharper, larger pictures with new fine detail",
+      "icon": "🔍",
+      "previewImage": "previews/kandinsky-sr-image.jpg",
+      "description": "Upscales a picture 2x or 4x with Kandinsky ImageSR 2.0, a one-step diffusion upscaler. This card runs at Creativity 4 of 8, the release default: real new detail in skin, hair, fabric and small print, while the picture stays the same. The three ImageSR cards differ only in that setting, so you can run the same picture through each and keep the best.\n\nModel format: BF16.",
+      "kind": "tool",
+      "tool": "upscale",
+      "enabled": true,
+      "image": {
+        "promptFamily": "no-prompt",
+        "supports": [
+          "local"
+        ],
+        "displayModel": "Kandinsky ImageSR 2.0 (BF16)",
+        "workflow": "workflows/image_kandinsky_sr.json",
+        "scale": 2,
+        "supportedScales": [
+          2,
+          4
+        ],
+        "maxOutputPixels": 33177600,
+        "acceptsReferenceImages": {
+          "max": 1
+        },
+        "creativity": 4,
+        "unet": "kandinsky_image_sr_2.0_bf16.safetensors",
+        "unetUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors",
+        "vae": "ae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+        "extensions": [
+          {
+            "name": "ComfyUI-KandinskySR",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git",
+            "pinnedCommit": "a5ab693585df5d53686057f3edf5aae8bcbe66a1",
+            "description": "Kandinsky Video SR and Image SR nodes (PedroMarinhoDev, GPL-3.0). Runs on ComfyUI's own model management; nothing to pip install."
+          }
+        ],
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 9.4,
+          "gpu": "nvidia",
+          "notes": "Weights: PedroMarinhoDev/Kandinsky-SR-ComfyUI (commit 53fcfe9), single-file repack of kandinskylab/Kandinsky-ImageSR-2.0 transformer/ (MIT), header metadata source and baked timesteps checked 2026-11-29; FLUX.1 VAE ae.safetensors from Comfy-Org/z_image_turbo (same file as black-forest-labs/FLUX.1-schnell, sha256 afc8e282...). Node: PedroMarinhoDev/ComfyUI-KandinskySR a5ab693, kernels fast (triton). Kandinsky's own ComfyUI node needs transformers 5+, which the engine caps below 5, so this pack uses the community node. No x1 clean-up: this node and the repacked weights carry only x2 and x4. Measured on a 12 GB RTX 4070 Ti (2026-11-29): 629x352 to 4x in 13-15 s, 1888x1056 to 2x in 21 s and to 4x (32 MP) in 67 s."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors": 335304388,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors": 9063103688
+        }
+      }
+    },
+    {
+      "id": "kandinsky-sr-image-light",
+      "name": "Kandinsky ImageSR 2.0 (Light)",
+      "tagline": "A faithful enlargement that adds little of its own",
+      "icon": "🔍",
+      "previewImage": "previews/kandinsky-sr-image-light.jpg",
+      "description": "Upscales a picture 2x or 4x with Kandinsky ImageSR 2.0, a one-step diffusion upscaler. This card runs at Creativity 1 of 8, a light touch: it sharpens and cleans what is there and invents little. Pick it for faces you must keep exactly, logos and screenshots. The three ImageSR cards differ only in that setting, so you can run the same picture through each and keep the best.\n\nModel format: BF16.",
+      "kind": "tool",
+      "tool": "upscale",
+      "enabled": true,
+      "image": {
+        "promptFamily": "no-prompt",
+        "supports": [
+          "local"
+        ],
+        "displayModel": "Kandinsky ImageSR 2.0 (BF16)",
+        "workflow": "workflows/image_kandinsky_sr.json",
+        "scale": 2,
+        "supportedScales": [
+          2,
+          4
+        ],
+        "maxOutputPixels": 33177600,
+        "acceptsReferenceImages": {
+          "max": 1
+        },
+        "creativity": 1,
+        "unet": "kandinsky_image_sr_2.0_bf16.safetensors",
+        "unetUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors",
+        "vae": "ae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+        "extensions": [
+          {
+            "name": "ComfyUI-KandinskySR",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git",
+            "pinnedCommit": "a5ab693585df5d53686057f3edf5aae8bcbe66a1",
+            "description": "Kandinsky Video SR and Image SR nodes (PedroMarinhoDev, GPL-3.0). Runs on ComfyUI's own model management; nothing to pip install."
+          }
+        ],
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 9.4,
+          "gpu": "nvidia",
+          "notes": "Weights: PedroMarinhoDev/Kandinsky-SR-ComfyUI (commit 53fcfe9), single-file repack of kandinskylab/Kandinsky-ImageSR-2.0 transformer/ (MIT), header metadata source and baked timesteps checked 2026-11-29; FLUX.1 VAE ae.safetensors from Comfy-Org/z_image_turbo (same file as black-forest-labs/FLUX.1-schnell, sha256 afc8e282...). Node: PedroMarinhoDev/ComfyUI-KandinskySR a5ab693, kernels fast (triton). Kandinsky's own ComfyUI node needs transformers 5+, which the engine caps below 5, so this pack uses the community node. No x1 clean-up: this node and the repacked weights carry only x2 and x4. Measured on a 12 GB RTX 4070 Ti (2026-11-29): 629x352 to 4x in 13-15 s, 1888x1056 to 2x in 21 s and to 4x (32 MP) in 67 s."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors": 335304388,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors": 9063103688
+        }
+      }
+    },
+    {
+      "id": "kandinsky-sr-image-strong",
+      "name": "Kandinsky ImageSR 2.0 (Strong)",
+      "tagline": "Reworks soft pictures with a lot of new detail",
+      "icon": "🔍",
+      "previewImage": "previews/kandinsky-sr-image-strong.jpg",
+      "description": "Upscales a picture 2x or 4x with Kandinsky ImageSR 2.0, a one-step diffusion upscaler. This card runs at Creativity 7 of 8, a strong rework: it invents much more texture and can change small things such as an eye or a letter. Pick it for very soft or blurry sources. The three ImageSR cards differ only in that setting, so you can run the same picture through each and keep the best.\n\nModel format: BF16.",
+      "kind": "tool",
+      "tool": "upscale",
+      "enabled": true,
+      "image": {
+        "promptFamily": "no-prompt",
+        "supports": [
+          "local"
+        ],
+        "displayModel": "Kandinsky ImageSR 2.0 (BF16)",
+        "workflow": "workflows/image_kandinsky_sr.json",
+        "scale": 2,
+        "supportedScales": [
+          2,
+          4
+        ],
+        "maxOutputPixels": 33177600,
+        "acceptsReferenceImages": {
+          "max": 1
+        },
+        "creativity": 7,
+        "unet": "kandinsky_image_sr_2.0_bf16.safetensors",
+        "unetUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors",
+        "vae": "ae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+        "extensions": [
+          {
+            "name": "ComfyUI-KandinskySR",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git",
+            "pinnedCommit": "a5ab693585df5d53686057f3edf5aae8bcbe66a1",
+            "description": "Kandinsky Video SR and Image SR nodes (PedroMarinhoDev, GPL-3.0). Runs on ComfyUI's own model management; nothing to pip install."
+          }
+        ],
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 9.4,
+          "gpu": "nvidia",
+          "notes": "Weights: PedroMarinhoDev/Kandinsky-SR-ComfyUI (commit 53fcfe9), single-file repack of kandinskylab/Kandinsky-ImageSR-2.0 transformer/ (MIT), header metadata source and baked timesteps checked 2026-11-29; FLUX.1 VAE ae.safetensors from Comfy-Org/z_image_turbo (same file as black-forest-labs/FLUX.1-schnell, sha256 afc8e282...). Node: PedroMarinhoDev/ComfyUI-KandinskySR a5ab693, kernels fast (triton). Kandinsky's own ComfyUI node needs transformers 5+, which the engine caps below 5, so this pack uses the community node. No x1 clean-up: this node and the repacked weights carry only x2 and x4. Measured on a 12 GB RTX 4070 Ti (2026-11-29): 629x352 to 4x in 13-15 s, 1888x1056 to 2x in 21 s and to 4x (32 MP) in 67 s."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors": 335304388,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky_image_sr_2.0_bf16.safetensors": 9063103688
+        }
+      }
+    },
+    {
+      "id": "kandinsky-sr-video",
+      "name": "Kandinsky 6.0 VSR 2.0 (Video)",
+      "tagline": "Two-step video upscale, 2x, 2.25x or 4x, audio kept",
+      "icon": "🎞️",
+      "previewImage": "previews/kandinsky-sr-video.jpg",
+      "description": "Upscales a clip 2x, 2.25x or 4x with Kandinsky 6.0 Video Super-Resolution 2.0, which looks at the whole clip rather than one frame at a time and refines it in two steps. 2.25x takes 480p straight to 1080p. The source audio is kept. Sources faster than 24 fps come out at 24 fps.\n\nModel format: BF16.",
+      "kind": "tool",
+      "tool": "upscale",
+      "enabled": true,
+      "video": {
+        "promptFamily": "no-prompt",
+        "supports": [
+          "local"
+        ],
+        "displayModel": "Kandinsky 6.0 VSR 2.0, 2-step distilled (BF16)",
+        "workflow": "workflows/video_kandinsky_sr.json",
+        "scale": 2,
+        "supportedScales": [
+          2,
+          2.25,
+          4
+        ],
+        "maxOutputPixels": 8294400,
+        "stitch": "latent",
+        "unet": "kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors",
+        "unetUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors",
+        "vae": "kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors",
+        "upscaler_x2": "kandinsky6_sr_latent_upscaler_x2_bf16.safetensors",
+        "upscaler_x4": "kandinsky6_sr_latent_upscaler_x4_bf16.safetensors",
+        "extraModels": [
+          {
+            "dir": "latent_upscale_models",
+            "filename": "kandinsky6_sr_latent_upscaler_x2_bf16.safetensors",
+            "url": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors",
+            "description": "Kandinsky 6 SR latent upscaler x2 (used for 2x and 2.25x), 1.5 GB, bf16."
+          },
+          {
+            "dir": "latent_upscale_models",
+            "filename": "kandinsky6_sr_latent_upscaler_x4_bf16.safetensors",
+            "url": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors",
+            "description": "Kandinsky 6 SR latent upscaler x4, 2.9 GB, bf16."
+          }
+        ],
+        "extensions": [
+          {
+            "name": "ComfyUI-KandinskySR",
+            "url": "https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR.git",
+            "pinnedCommit": "a5ab693585df5d53686057f3edf5aae8bcbe66a1",
+            "description": "Kandinsky Video SR and Image SR nodes (PedroMarinhoDev, GPL-3.0). Runs on ComfyUI's own model management; nothing to pip install."
+          }
+        ],
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 11.1,
+          "gpu": "nvidia",
+          "notes": "Weights: PedroMarinhoDev/Kandinsky-SR-ComfyUI (commit 53fcfe9), single-file repacks of kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers (MIT): 1.4B DiT (header: piflow nfe 2, shift 5.0), KVAE 3D video VAE, x2 and x4 latent upscalers (the loader needs both). Node: PedroMarinhoDev/ComfyUI-KandinskySR a5ab693, kernels fast (triton), seed fixed at 42 (the reference default; the Enhance page has no seed box), window 361 frames with overlapping windows for longer clips, stitch latent (each frame decoded once; pixels stitch decoded every tile and was 4x slower here). Output size is rounded up to a multiple of 16 (480p at 2.25x gives 1952x1088). Measured on a 12 GB RTX 4070 Ti (2026-11-29): a 5 s 864x480 clip at 2.25x took 3 min 30 s through the app (which splits it into chunks of about 60 frames at 12 GB) and 3 min 10 s in one pass, 6.1 GB peak VRAM. Kandinsky's own ComfyUI node cannot be installed by the app (two __init__.py folders in its repo), so this pack uses the community node."
+        },
+        "sizes": {
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/vae/kandinsky-sr/kandinsky_kvae_3d_2.0_t4s16_bf16.safetensors": 3477800630,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors": 3187645912,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x2_bf16.safetensors": 1525535752,
+          "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/latent_upscale_models/kandinsky-sr/kandinsky6_sr_latent_upscaler_x4_bf16.safetensors": 2887738800
+        }
+      }
+    }
+  ]
+}

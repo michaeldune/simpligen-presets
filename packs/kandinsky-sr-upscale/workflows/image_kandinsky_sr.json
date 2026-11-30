@@ -1,0 +1,66 @@
+{
+  "1": {
+    "inputs": {
+      "image": "{{ref_image_1}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "2": {
+    "inputs": {
+      "model": "{{unet}}"
+    },
+    "class_type": "KandinskyImageSRLoader",
+    "_meta": {
+      "title": "Load Kandinsky Image SR Model"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE (FLUX.1)"
+    }
+  },
+  "4": {
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ],
+      "scale": "{{scale}}x",
+      "creativity": {{creativity}},
+      "tile_batch_size": 1,
+      "kernels": "fast"
+    },
+    "class_type": "KandinskyImageSRUpscale",
+    "_meta": {
+      "title": "Kandinsky Image SR Upscale"
+    }
+  },
+  "9000": {
+    "inputs": {
+      "filename_prefix": "kandinsky_image_sr",
+      "images": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

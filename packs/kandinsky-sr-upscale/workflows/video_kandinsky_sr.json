@@ -1,0 +1,65 @@
+{
+  "1": {
+    "inputs": {
+      "file": "{{video_file}}",
+      "video-preview": ""
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Load Video"
+    }
+  },
+  "2": {
+    "inputs": {
+      "dit": "{{unet}}",
+      "kvae": "{{vae}}",
+      "upscaler_x2": "{{upscaler_x2}}",
+      "upscaler_x4": "{{upscaler_x4}}",
+      "second_gpu": "none"
+    },
+    "class_type": "KandinskyVideoSRLoader",
+    "_meta": {
+      "title": "Load Kandinsky Video SR Models"
+    }
+  },
+  "3": {
+    "inputs": {
+      "models": [
+        "2",
+        0
+      ],
+      "video": [
+        "1",
+        0
+      ],
+      "scale": "{{scale}}x",
+      "seed": 42,
+      "overlap": 0.2,
+      "encoder": "auto",
+      "fps": 24,
+      "kernels": "fast",
+      "window_frames": 361,
+      "stitch": "{{stitch}}"
+    },
+    "class_type": "KandinskyVideoSRUpscale",
+    "_meta": {
+      "title": "Kandinsky Video SR Upscale"
+    }
+  },
+  "9000": {
+    "inputs": {
+      "filename_prefix": "video/kandinsky_vsr",
+      "format": "auto",
+      "codec": "auto",
+      "video-preview": "",
+      "video": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}
