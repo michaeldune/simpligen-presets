@@ -564,6 +564,15 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     `Alissonerdx/TE-PK-Minimax-H3` (bookmarked 11-30). Drop-in adapters that let Qwen 3.5/3.8, Gemma 4 or
     Inkling-2-Mini stand in for H3's stock text encoder; posts say H3 memory use drops. We are RAM-bound (one H3
     generation at a time), so measure peak RAM/VRAM and lip sync with the stock encoder vs an adapter, same seed.
+    **Tested 2026-11-30: no, no card changes.** Vanilla 0.45.0, stock H3 T2V card graph at 864x480 5 s, seeds 4242
+    and 101, stock vs Qwen 3.5 9B, Gemma 4 E4B and Qwen 3.5 2B (node v0.6.1, `pk_lora` keys). Whole-render peak RAM
+    and VRAM did not drop: the dynamic loader fills whatever RAM is free, and at equal free RAM stock and Qwen 2B
+    both peaked at 28.3 GB process memory, while sampling filled the 12 GB card in every arm. Only the encode step
+    got lighter (Qwen 2B 9.5 GB RAM / 6.9 GB VRAM vs stock 22.0 / 11.8), and encoding takes 4-7 s of a ~150 s render
+    either way. Free RAM rose from 4 to 18.7 GB during the run as other apps let go; a stock control run last
+    settled that. All 10 clips spoke the line word for word, nothing extra, mouths closed after it. Prompt
+    following: Qwen 9B closest to stock; Gemma drew the wrong glasses, Qwen 2B the wrong hair length. One prompt,
+    T2V only, vanilla only. Files: `F:\Claude-Work\h3-text-encoder-swap-20261130\FINDINGS.md`.
 41. **Ming-Image 0.2 Design** (Ant Ling tweet, 11-27): open-sourced, adds layer separation. Our `ming-image` pack is
     on 0.1 Design; check the weights, licence and engine support, then an update card or a second card.
 42. **H3-Image clean-up:** GitHub `PedroMarinhoDev/ComfyUI-H3-Image-EasyFix` (11-28, same author as the Kandinsky SR
