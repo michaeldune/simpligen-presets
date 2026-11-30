@@ -1,1 +1,0 @@
-Thank you, that's better than the patch. I checked it on 1.90.0 with 0.11.0: list_films with "Mature Gallery" comes back unknown_project with the project list, and "Mature" goes through. Goose picks up 0.11.0 on its next start, so it'll ask now instead of guessing.
