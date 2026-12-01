@@ -1,7 +1,7 @@
 {
   "id": "kandinsky-sr-upscale-pack",
   "name": "Community — Kandinsky SR Upscaler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "michaeldune",
   "nsfw": false,
   "addedAt": "2026-11-29",
@@ -205,6 +205,8 @@
           4
         ],
         "maxOutputPixels": 8294400,
+        "chunk": false,
+        "outputMultiple": 16,
         "stitch": "latent",
         "unet": "kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors",
         "unetUrl": "https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI/resolve/53fcfe9ef88b3ded2e7dc8af6b4f86184abd0786/diffusion_models/kandinsky-sr/kandinsky6_vsr_2.0_distilled2steps_bf16.safetensors",
