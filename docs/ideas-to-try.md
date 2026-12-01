@@ -20,7 +20,7 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
    pack 1.3.0 and passed the in-app test the same day (not pushed; test twin `h3imageeasyfix-test-pack` still installed).
 4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph. TESTED
    2026-11-30: beats stock LTX 2.5 on faces and speed. BUILT as `packs/ltx-2-5-realism-remix/` 1.0.0 on the official
-   LTX 2.5 graphs and passed the in-app test; pushed 2026-11-30 with both cards in Video Studio preview.
+   LTX 2.5 graphs and passed the in-app test; pushed 2026-11-30, filmed in the Video Studio, public from 1.0.1.
 5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first. TESTED 2026-11-30: about 5
    lettering slips against 13 for 0.1, same speed, runs on our graph unchanged; no layer separation in 0.2. BUILT as two
    new cards in `ming-image` 1.1.0 and passed the in-app test (not committed; test twin `ming-image-02-test-pack` installed).
@@ -642,8 +642,9 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     ignored "grey-haired". BUILT 2026-11-30 as `packs/ltx-2-5-realism-remix/` 1.0.0 (t2v + i2v, official graphs with
     only the model swapped), validators pass (sizes: 10 "could not size", gated hosts), installed and rendered both
     cards in the app. Michael said yes to the Video Studio: both cards declare `shotModes` (t2v / i2v) with
-    `studioPreview: true`; pushed 2026-11-30. Next: after the sync, film each card in the Studio, then drop
-    `studioPreview` with a version bump. Files and sheets:
+    `studioPreview: true`; pushed 2026-11-30. FILMED in the Studio the same evening (t2v lighthouse keeper, then a
+    continue shot on the i2v card): both ran on the Remix file (log), clip 2 starts on clip 1's last frame, both lines
+    spoken. 1.0.1 drops `studioPreview` to make both cards public. Files and sheets:
     `F:\Claude-Work\ltx25-realism-remix-20261130\`.
 
 ## Done / dropped
