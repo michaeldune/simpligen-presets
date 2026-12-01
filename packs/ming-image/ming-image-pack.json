@@ -1,13 +1,13 @@
 {
   "id": "ming-image-pack",
   "name": "Community — Ming Image Design",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "addedAt": "2026-09-30",
   "author": "michaeldune",
   "nsfw": false,
   "editCapable": true,
   "minComfyuiVersion": "v0.38.0",
-  "description": "Model format: int8 ConvRot. Steps: 12 by default.\n\nMing-Image 0.1 Design from inclusionAI, a 6B model made for design work: app screens, web pages, posters, menus, infographics and ads, with the headlines, buttons and labels you ask for spelled correctly. Describe the layout, the sections and the exact words in quotes. Three cards: Design (about 1 megapixel, about 20 seconds on a 12 GB card), Design 4MP (the model's native 2048 size, about 35 seconds) and Masked Edit, which changes only the area you mark in a second, black-and-white picture and leaves the rest of the design exactly as it was. Headlines, buttons and navigation come out right; long lists and small text can slip a word or garble, so check the lettering and re-roll when needed. It is not a photo model: people and photos come out flat. One 19 GB download covers all three cards. MIT licence.",
+  "description": "Model format: int8 ConvRot. Steps: 12 by default.\n\nMing-Image Design from inclusionAI, a 6B model made for design work: app screens, web pages, posters, menus, infographics and ads, with the headlines, buttons and labels you ask for spelled correctly. Describe the layout, the sections and the exact words in quotes. Five cards: Design (about 1 megapixel, about 20 seconds on a 12 GB card) and Design 4MP (the model's native 2048 size, about 35 seconds) on Ming-Image 0.1; the same two on Ming-Image 0.2, the November 2026 update, which gets more of the small lettering right; and Masked Edit (0.1), which changes only the area you mark in a second, black-and-white picture and leaves the rest of the design exactly as it was. Long lists and small text can still slip a word or garble, so check the lettering and re-roll when needed. It is not a photo model. The 0.1 cards share one 19 GB download and the 0.2 cards another 19 GB. MIT licence.",
   "tags": [
     "Local",
     "Design",
@@ -18,7 +18,10 @@
   "checksums": {
     "https://huggingface.co/Comfy-Org/Ming-Image/resolve/53654871e47a5d2daed7b3a986cbf1010ef81c78/diffusion_models/ming_image_0.1_design_int8_convrot.safetensors": "0d3f5bcc6d2cb830578ea6d0925b30b9fb66058bcb651cc8633e60760dceb1d0",
     "https://huggingface.co/Comfy-Org/Ming-Image/resolve/53654871e47a5d2daed7b3a986cbf1010ef81c78/text_encoders/ming_image_0.1_ling_mini_2.0_w4a8.safetensors": "91de4cd0718bec1452b74ff3b0df0dfde280493dab384f0eb4007c18bf932ccd",
-    "https://huggingface.co/Comfy-Org/Ming-Image/resolve/53654871e47a5d2daed7b3a986cbf1010ef81c78/vae/ming_image_vae_bf16.safetensors": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a"
+    "https://huggingface.co/Comfy-Org/Ming-Image/resolve/53654871e47a5d2daed7b3a986cbf1010ef81c78/vae/ming_image_vae_bf16.safetensors": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a",
+    "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors": "40732a86d99e47df8decc99acdee45ee42fd5d7ea6d3c70d5b6d40ec999a55a1",
+    "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors": "568f398909e5333877f8eae6167f97550541b6b568cf130da7b6900083c20cb0",
+    "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/vae/ming_image_vae_bf16.safetensors": "7f5bed402dc8c77dc2e0ab1929a85d4df433b7cf7b599dfa8c353da98db0b90a"
   },
   "presets": [
     {
@@ -202,6 +205,200 @@
           "minRamGB": 32,
           "sizeGB": 19.2,
           "notes": "LICENCE: MIT (inclusionAI/Ming-Image-0.1-Design). Weights: Comfy-Org/Ming-Image pinned to commit 53654871: the int8 ConvRot model (6.2 GB), the w4a8 Ling-Mini 2.0 text encoder with its vision tower (12.8 GB; the template's int8 encoder is 19.5 GB) and the VAE (0.25 GB), sha256 pinned in the pack checksums. Needs ComfyUI v0.38.0 or newer (first release with Ming-Image, core PRs 16482 + 16514). Sampling as the official Comfy template image_ming_image_01_design_t2i: attention backend comfy kitchen attention (Nvidia/AMD only), ModelSamplingFlux 1.15/0.5 at the latent size, euler/simple, 12 steps, CFG 1 (BasicGuider), no negative prompt; the template's Qwen3.8-27B prompt expander is left out (another 16 GB). The model writes RGBA; SaveImage keeps the alpha channel. TESTED 2026-09-30 on a 4070 Ti 12 GB (SimpliGen 1.67.0, engine ComfyUI 0.38.0). Bare engine: 2048x2048 in 28-34 s (~2 s/it). IN THE APP (2026-09-30): 3:2 (2496x1664) concert poster, seed 202, 35.8 s, RGBA PNG. Band name, venue, date, Doors 7 PM and Tickets $38 correct; the quoted URL came out maszeyhall.com and small text beside the venue garbled, so even quoted small lettering is not guaranteed at 4MP. The model drew the poster as a portrait sheet on a wall inside the 3:2 frame."
+        }
+      }
+    },
+    {
+      "id": "ming-image-02-design",
+      "name": "Ming Image 0.2 Design",
+      "icon": "🎨",
+      "enabled": true,
+      "tagline": "The 0.2 update: more of the small lettering spelled right",
+      "description": "Text to image for design on Ming-Image 0.2, the November 2026 update of the model behind Ming Image Design: app screens, web pages, posters, menus, ads.\n\nBrief it like a designer: the kind of page, the sections from top to bottom, the colours, and every piece of text in quotes.\n\nOn the same seeds it got more of the small lettering right than 0.1: menu lines, dates, web addresses and app list rows. It still slips a word now and then, so check the lettering and re-roll the seed. On wide 3:2 posters it may draw a tall poster inside the frame; use 2:3 or 3:4 for a poster.\n\nAbout 20 seconds per picture on a 12 GB card. PNG with alpha. Its own 19 GB download, separate from the 0.1 cards. MIT licence.\n\nModel format: int8 ConvRot.",
+      "template": "sdxl",
+      "promptStyle": "natural",
+      "tags": [
+        "Design",
+        "Text",
+        "UI",
+        "Local"
+      ],
+      "previewImage": "previews/ming-image-02-design.jpg",
+      "image": {
+        "promptFamily": "ming-image",
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "ming-image"
+        ],
+        "displayModel": "Ming-Image 0.2 Design (int8) + w4a8 encoder",
+        "workflow": "workflows/image_ming_image_design.json",
+        "unet": "ming_image_0.2_design_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors",
+        "clip": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+        "vae": "ming_image_vae_bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/vae/ming_image_vae_bf16.safetensors",
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 12,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "controls": {
+          "steps": {
+            "min": 8,
+            "max": 30,
+            "step": 1,
+            "affectsCost": true
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1216
+          },
+          "3:2": {
+            "width": 1216,
+            "height": 832
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1152
+          },
+          "4:3": {
+            "width": 1152,
+            "height": 896
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 19.2,
+          "notes": "LICENCE: MIT (inclusionAI/Ming-Image-0.2-Design). Weights: Comfy-Org/Ming-Image pinned to commit a9c56d4c: the 0.2 int8 ConvRot model (6.2 GB), the 0.2 w4a8 Ling-Mini 2.0 text encoder with its vision tower (12.8 GB) and the same VAE as 0.1 (0.25 GB), sha256 pinned in the pack checksums. The 0.2 model and encoder have the identical tensor layout as 0.1 (882 and 1,783 tensors, same names, shapes and dtypes) and the same scheduler (FlowMatchEuler, shift 6.0), so the card runs the shipped 0.1 graph unchanged: comfy kitchen attention, ModelSamplingFlux 1.15/0.5 at the latent size, euler/simple, 12 steps, CFG 1, no negative prompt; RGBA PNG. Layer separation (the 0.1-Design-Layer model) is not part of 0.2 and has no core node, so there is no layer card. A/B 2026-11-30 on the engine (ComfyUI 0.46.2, 4070 Ti 12 GB), same graph and seeds (101, 202) at 1 MP, six prompts (landing page, cafe menu, concert poster, banking app, product hero, magazine cover with a face), only the model and encoder files swapped, a repeated 0.1 render pixel-identical: quoted-text slips 0.2 about 5 against 0.1 about 13 (menu 12/12 vs 11/12 lines; poster date and URL right where 0.1 wrote Siadvember and masgeyhall.com; app activity rows mostly right where 0.1 dropped the Salary row and mixed amounts). 0.2 regressions: one headline typo (Kumo Driipper, 1 of 2 seeds), and on 3:2 posters a portrait poster drawn inside the frame with repeated edge panels (2 of 2 seeds). Faces and product photos about equal. Speed equal: 13-17 s with a new prompt, 5-7 s warm, ~9 GB VRAM. IN THE APP: 2026-12-01 (SimpliGen engine ComfyUI 0.46.2, 4070 Ti 12 GB), same card JSON in a local test twin: 1:1 (1024x1024) recipe card, seed 515, 16.5 s, RGBA PNG. Title, the serves line, all six ingredient lines and the three step labels letter-perfect."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors": 6175239953,
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors": 12813574339,
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/vae/ming_image_vae_bf16.safetensors": 253816696
+        }
+      }
+    },
+    {
+      "id": "ming-image-02-design-4mp",
+      "name": "Ming Image 0.2 Design 4MP",
+      "icon": "🔍",
+      "enabled": true,
+      "tagline": "Ming 0.2 at its native 2048 size",
+      "description": "Ming-Image 0.2 Design at its native 2048 size, about 4 megapixels (2048 x 2048 square, 2752 x 1536 wide). Fine lettering, icons and textures come out cleaner than on the 1 MP card. About 40 seconds per picture on a 12 GB card.\n\nBrief it like a designer: the kind of page, the sections, the colours and every piece of text in quotes. Check the small lettering and re-roll the seed if a word slips.\n\nShares its 19 GB download with Ming Image 0.2 Design. MIT licence.\n\nModel format: int8 ConvRot.",
+      "template": "sdxl",
+      "promptStyle": "natural",
+      "tags": [
+        "Design",
+        "Text",
+        "4MP",
+        "Local"
+      ],
+      "previewImage": "previews/ming-image-02-design-4mp.jpg",
+      "image": {
+        "promptFamily": "ming-image",
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "ming-image"
+        ],
+        "displayModel": "Ming-Image 0.2 Design (int8) + w4a8 encoder",
+        "workflow": "workflows/image_ming_image_design.json",
+        "unet": "ming_image_0.2_design_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors",
+        "clip": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors",
+        "vae": "ming_image_vae_bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/vae/ming_image_vae_bf16.safetensors",
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 12,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "controls": {
+          "steps": {
+            "min": 8,
+            "max": 30,
+            "step": 1,
+            "affectsCost": true
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 2048,
+            "height": 2048
+          },
+          "2:3": {
+            "width": 1664,
+            "height": 2496
+          },
+          "3:2": {
+            "width": 2496,
+            "height": 1664
+          },
+          "3:4": {
+            "width": 1792,
+            "height": 2368
+          },
+          "4:3": {
+            "width": 2368,
+            "height": 1792
+          },
+          "9:16": {
+            "width": 1536,
+            "height": 2752
+          },
+          "16:9": {
+            "width": 2752,
+            "height": 1536
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 19.2,
+          "notes": "LICENCE: MIT (inclusionAI/Ming-Image-0.2-Design). Weights: Comfy-Org/Ming-Image pinned to commit a9c56d4c: the 0.2 int8 ConvRot model (6.2 GB), the 0.2 w4a8 Ling-Mini 2.0 text encoder with its vision tower (12.8 GB) and the same VAE as 0.1 (0.25 GB), sha256 pinned in the pack checksums. The 0.2 model and encoder have the identical tensor layout as 0.1 (882 and 1,783 tensors, same names, shapes and dtypes) and the same scheduler (FlowMatchEuler, shift 6.0), so the card runs the shipped 0.1 graph unchanged: comfy kitchen attention, ModelSamplingFlux 1.15/0.5 at the latent size, euler/simple, 12 steps, CFG 1, no negative prompt; RGBA PNG. Layer separation (the 0.1-Design-Layer model) is not part of 0.2 and has no core node, so there is no layer card. A/B 2026-11-30 on the engine (ComfyUI 0.46.2, 4070 Ti 12 GB), same graph and seeds (101, 202) at 1 MP, six prompts (landing page, cafe menu, concert poster, banking app, product hero, magazine cover with a face), only the model and encoder files swapped, a repeated 0.1 render pixel-identical: quoted-text slips 0.2 about 5 against 0.1 about 13 (menu 12/12 vs 11/12 lines; poster date and URL right where 0.1 wrote Siadvember and masgeyhall.com; app activity rows mostly right where 0.1 dropped the Salary row and mixed amounts). 0.2 regressions: one headline typo (Kumo Driipper, 1 of 2 seeds), and on 3:2 posters a portrait poster drawn inside the frame with repeated edge panels (2 of 2 seeds). Faces and product photos about equal. Speed equal: 13-17 s with a new prompt, 5-7 s warm, ~9 GB VRAM. IN THE APP: 2026-12-01 (SimpliGen engine ComfyUI 0.46.2, 4070 Ti 12 GB), same card JSON in a local test twin: 1:1 (2048x2048) trail-map infographic, seed 626, 38.2 s, RGBA PNG. Title, the distance line, all four map labels and two of three captions exact; the third caption came out 'Dogs on leish', and the title asked for in capitals came out in mixed case. Some smudged dots on the drawn trail."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors": 6175239953,
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors": 12813574339,
+          "https://huggingface.co/Comfy-Org/Ming-Image/resolve/a9c56d4ca8f91013ed55b698fa43197856769a39/vae/ming_image_vae_bf16.safetensors": 253816696
         }
       }
     },

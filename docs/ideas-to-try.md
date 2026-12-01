@@ -21,7 +21,9 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph. TESTED
    2026-11-30: beats stock LTX 2.5 on faces and speed. BUILT as `packs/ltx-2-5-realism-remix/` 1.0.0 on the official
    LTX 2.5 graphs and passed the in-app test; pushed 2026-11-30 with both cards in Video Studio preview.
-5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first.
+5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first. TESTED 2026-11-30: about 5
+   lettering slips against 13 for 0.1, same speed, runs on our graph unchanged; no layer separation in 0.2. BUILT as two
+   new cards in `ming-image` 1.1.0 and passed the in-app test (not committed; test twin `ming-image-02-test-pack` installed).
 
 **New cards (a day or so each)**
 6. **Person-Remover LoRA (43)**, beside Character Swap (same author, same Ref2VA setup).
@@ -579,6 +581,15 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     T2V only, vanilla only. Files: `F:\Claude-Work\h3-text-encoder-swap-20261130\FINDINGS.md`.
 41. **Ming-Image 0.2 Design** (Ant Ling tweet, 11-27): open-sourced, adds layer separation. Our `ming-image` pack is
     on 0.1 Design; check the weights, licence and engine support, then an update card or a second card.
+    **Tested 2026-11-30: yes, two new cards in pack 1.1.0.** Comfy-Org/Ming-Image a9c56d4c, int8 ConvRot DiT + w4a8
+    encoder (MIT), the same tensor layout and scheduler as 0.1, so it runs on the shipped graph on core nodes (engine
+    0.46.2). Layer separation is not in 0.2: only 0.1-Design-Layer exists, with no core node or template, so no layer
+    card. Same-seed A/B at 1 MP, six prompts x seeds 101/202, only the model files swapped, repeated 0.1 render
+    pixel-identical: quoted-text slips about 5 for 0.2 against 13 for 0.1 (menu, poster date/URL, app list rows), equal
+    on faces and product photos, equal speed (5-7 s warm). 0.2 regressions: one headline typo ("Kumo Driipper") and 3:2
+    posters drawn as a portrait sheet inside the frame (2 of 2). In the app: 1 MP recipe card 16.5 s, all text exact;
+    4MP trail map 38.2 s, one caption slip. The 0.1 cards are unchanged. Not committed. Files:
+    `F:\Claude-Work\ming-image-02-20261130\FINDINGS.md`.
 42. **H3-Image clean-up:** GitHub `PedroMarinhoDev/ComfyUI-H3-Image-EasyFix` (11-28, same author as the Kandinsky SR
     node) fixes grain and mush in H3-Image text-to-image; plasm0's 5-step recipe (tweet, 11-29) and Ostris's new
     H3-Image VAE HF `ostris/ostris_h3_image_vae` (PhotogenicWeekE tweet, 11-26) target the same fault. A/B against the
