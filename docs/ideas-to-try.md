@@ -660,6 +660,33 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     EasyCache R2V card and Motion Transfer), and it calls the local LTX packs (REDgraft) cloud-only. Its dot scores
     also rise with description length, and plain H3 gets 3s by construction. Cost: an afternoon for a first
     version plus a refresh step per release. Related: the "card descriptions too verbose" feedback (2026-11-01).
+    He made them with Claude Sonnet 5.5, with a lot of coaching from him. A second version followed the same day
+    (`..._Video_Model_Guide2.pdf`, `..._Card_Summaries2.pdf`) and fixed the reference-video and LTX points, but
+    a second read still found stale or wrong lines: the "only card that takes a clip" claim was left in one PDF,
+    Realism Remix was called "coming soon", local Wan 2.2 was called cloud-only, and Heptagram Turbo was called a
+    stop-motion card when its own test drifted away from stop-motion. A model reading card text copies whatever the
+    text leaves out or hedges, so a generated chart still needs a check against the cards.
+
+### From the Karakeep sweep (2026-12-01, bookmarks 11-30 afternoon to 12-01)
+
+51. **H3-Image Pose Transfer LoRA** (HF `supermansundies/Minimax-H3-Image-Pose-Transfer-Lora`, Wildminder tweet,
+    12-01; Apache-2.0, 5.4k downloads). Adapter on the Comfy-Org H3-Image base, so it fits `minimax-h3-image-open`.
+    Two pictures: Picture 1 is the pose, Picture 2 the person and background; no trigger word, fixed instruction "Put
+    the person/character from Picture 2 into the reference pose shown in Picture 1. Preserve the background from
+    Picture 2." A "Pose Transfer" edit card beside Character Swap; the H3-Image route to the parked VNCCS pose plan.
+52. **Kandinsky ImageSR 2.0 Prune 2.7B** (HF `lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B`, R@aiaicreate tweet,
+    11-30). Pruned and distilled version of the upscaler in our `kandinsky-sr-upscale` pack: claims about 44% less
+    weight VRAM and 16% faster per image at the same 2x/4x detail. The model shape changed, so it ships its own
+    ComfyUI node (PyTorch and MLX); A/B against our ImageSR card, not a drop-in weight swap.
+53. **Multi-shot H3 face refine** (sunbaolong_2001 tweets, 12-01; workflow `H3_face_refine_multi_scenes` on
+    RunningHub, files linked in the replies, not opened yet). PySceneDetect splits the clip at cuts, each shot gets
+    its own ~1 MP face canvas, SAM 3.1 tracks through occlusion and head turns, one 4-angle face sheet keeps identity
+    across cuts, then H3 latent inpaint and VOSR2. Targets what our `minimax-h3-face-refine` card cannot do: clips
+    with cuts between wide and close shots.
+54. **Splitsies** (VibeEverything tweet, 12-01): free, fully local tool that splits a video's sound into dialogue,
+    music and effects, then by speaker, instrument and effect type, with names and timecodes. A tool for us, not a
+    card: strip the stray music H3 sometimes adds under dialogue. Compare with StemXtract (Pinokio, 11-30 sweep) and
+    our demucs step.
 
 ## Done / dropped
 
