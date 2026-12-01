@@ -45,11 +45,12 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 15. SatoDive prompt tips (3, 5, 6, 7, 8) and H3 prompting reading (33), into the minimax-h3-prompt skill.
 16. Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen and H3 add-on lists (31, 32), unread saves (34).
 17. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23).
+18. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
 
 **Parked until something changes**
-18. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
+19. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
     only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes design, app side).
-19. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+20. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
 
 **Settled since written, moved to "Done / dropped" 2026-11-30:** Ray Krea2 (shipped in krea2-art-styles, 2026-11-06),
 Singularity v2 (pack `minimax-h3-singularity-v2`), DaSiWa v4 (pack shipped, v5 since), HyperFlow (25, pack
@@ -646,6 +647,19 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     continue shot on the i2v card): both ran on the Remix file (log), clip 2 starts on clip 1's last frame, both lines
     spoken. 1.0.1 drops `studioPreview` to make both cards public. Files and sheets:
     `F:\Claude-Work\ltx25-realism-remix-20261130\`.
+50. **Card comparison chart** (eXBonez on Discord, 2026-11-30; not from Karakeep). A user had Claude read every card
+    description and made two PDFs: one-line summaries of every video and picture card grouped by job (realistic,
+    sharp and steady, everyday, stylized, fast, special jobs, other families, adult, music, edit, sheets, photoreal,
+    anime), and a video chart scoring each card 1-5 on real people, scenery, identity, stylized, motion, speed and
+    reference clip. Copies: `C:\Users\micha\Downloads\SimpliGen_Card_Summaries.pdf` and
+    `SimpliGen_Video_Model_Guide.pdf`. Our long card descriptions do not answer "which card for this shot?" at a
+    glance, and a user built that answer themselves. Idea: a maintained "which card for what" page in the repo (a
+    `docs/` page or a README section), one line per card in groups by job, generated from the manifests so it stays
+    current, with any ratings taken from our own test notes, not from how much a card says about itself. Their version
+    gets two things wrong that ours must not: it says only H3 Midnight takes a reference video (misses the Sol-Attn +
+    EasyCache R2V card and Motion Transfer), and it calls the local LTX packs (REDgraft) cloud-only. Its dot scores
+    also rise with description length, and plain H3 gets 3s by construction. Cost: an afternoon for a first
+    version plus a refresh step per release. Related: the "card descriptions too verbose" feedback (2026-11-01).
 
 ## Done / dropped
 
