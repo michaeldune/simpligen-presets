@@ -1,11 +1,11 @@
 {
   "id": "minimax-h3-pi-pack",
   "name": "Community — MiniMax H3 (pi-H3 2-Step)",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "minComfyuiVersion": "v0.45.0",
   "author": "Lakonik (pi-H3 adapters and ComfyUI-piFlow)",
   "nsfw": false,
-  "description": "Model format: int8 ConvRot. Steps: 2 by default.\n\nLakonik's pi-H3, a two-step pi-Flow distillation of MiniMax H3 on the standard FL2VA weights. The last step produces the picture directly, so there is no video VAE decode. Text to video, image to video (first frame, optional last frame) and, since 1.1.0, reference to video on the standard REF2VA weights. In the app on a 12 GB RTX 4070 Ti a five-second 480p shot took 31-33 s, against 36.5 s for TaoMate 3-Step. With the same base files installed, only the 2.2 GB adapter downloads.",
+  "description": "Model format: int8 ConvRot. Steps: 2 by default.\n\nLakonik's pi-H3, a two-step pi-Flow distillation of MiniMax H3 on the standard FL2VA weights. The last step produces the picture directly, so there is no video VAE decode. Text to video, image to video (first frame, optional last frame) and, since 1.1.0, reference to video on the standard REF2VA weights. Since 1.2.0 it runs pi-H3 1.5, which keeps image-to-video shots closer to your picture and flickers less, at the same speed. In the app on a 12 GB RTX 4070 Ti a five-second 480p shot took 31-33 s, against 36.5 s for TaoMate 3-Step. With the same base files installed, only the 2.2 GB adapter downloads.",
   "tags": [
     "2-Step",
     "Distill",
@@ -22,7 +22,7 @@
       "name": "MiniMax H3 Text to Video (pi-H3 2-Step)",
       "icon": "⚡",
       "previewImage": "previews/minimax-h3-pi-t2v.jpg",
-      "description": "Describe a scene and get video with matching stereo sound in two sampling steps. A five-second 480p shot took 31-33 s on a 12 GB card in the app, against 36.5 s for TaoMate 3-Step.\n\nGood for drafts and for checking a prompt before a slower, higher-quality preset. In tests the camera moved more freely than on TaoMate, and small faces in a crowd held up. An occasional small face still comes out smeared; re-roll the seed.\n\nSteps are fixed at two. Sol-Attn stays off because it smears small faces with this model.\n\nA 15-second shot at the 768p tier does not fit in 12 GB.\n\nModel format: int8 ConvRot.",
+      "description": "Describe a scene and get video with matching stereo sound in two sampling steps. A five-second 480p shot took 31-33 s on a 12 GB card in the app, against 36.5 s for TaoMate 3-Step.\n\nGood for drafts and for checking a prompt before a slower, higher-quality preset. In tests the camera moved more freely than on TaoMate, and small faces in a crowd held up. An occasional small face still comes out smeared; re-roll the seed. Since 1.2.0 (pi-H3 1.5) fast motion flickers less.\n\nSteps are fixed at two. Sol-Attn stays off because it smears small faces with this model.\n\nA 15-second shot at the 768p tier does not fit in 12 GB.\n\nModel format: int8 ConvRot.",
       "tagline": "Two steps; the fastest H3 draft",
       "tags": [
         "2-Step",
@@ -45,7 +45,7 @@
         "supports": [
           "local"
         ],
-        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 2-Step DWD adapter",
+        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 1.5 2-Step DWD adapter",
         "baseModels": [
           "minimax-h3"
         ],
@@ -79,8 +79,8 @@
           },
           {
             "dir": "loras",
-            "filename": "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors"
+            "filename": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors"
           }
         ],
         "extensions": [
@@ -98,8 +98,8 @@
           {
             "name": "ComfyUI-piFlow",
             "url": "https://github.com/Lakonik/ComfyUI-piFlow.git",
-            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.0)",
-            "pinnedCommit": "bcb6ffb8ff6191115e5803c4ddddef6a73b0b8a8"
+            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.3)",
+            "pinnedCommit": "f259c78d494b16536626617104383ec0d88c0960"
           }
         ],
         "steps": 2,
@@ -322,7 +322,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 48,
           "sizeGB": 42.2,
-          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render."
+          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 1.5 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render. 1.2.0 moved from the pi-H3 1.0 adapter to 1.5 (pi-Flow schedule max_raw_t 1.0, final step 0.5, ComfyUI-piFlow v1.4.3). In a 40-run A/B in the app at the same speed, image-to-video faces stayed closer to the first frame in 8 of 8 pairs and brightness flicker was lower in 14 of 20; reference to video showed no change."
         },
         "checksums": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
@@ -336,7 +336,7 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_bf16.safetensors": "907d4add438438ec1544f5240c3b38532ed934fe6be75677a6bbda2a6fdd6182",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_bf16.safetensors": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026",
-          "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors": "ef98527409eee4eaec8183265f4ee22d265680524237fae7149dbc203e11e739"
+          "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c"
         }
       }
     },
@@ -345,7 +345,7 @@
       "name": "MiniMax H3 Image to Video (pi-H3 2-Step)",
       "icon": "⚡",
       "previewImage": "previews/minimax-h3-pi-i2v.jpg",
-      "description": "Your picture is the first frame. Add a last frame and it animates between the two, with stereo sound, in two sampling steps. A five-second 480p shot took about 33 s on a 12 GB card in the app.\n\nGood for quick drafts from a still. Steps are fixed at two. Sol-Attn stays off because it smears small faces with this model.\n\nA 15-second shot at the 768p tier does not fit in 12 GB.\n\nModel format: int8 ConvRot.",
+      "description": "Your picture is the first frame. Add a last frame and it animates between the two, with stereo sound, in two sampling steps. A five-second 480p shot took about 33 s on a 12 GB card in the app.\n\nGood for quick drafts from a still. Since 1.2.0 (pi-H3 1.5) faces stay closer to your picture through the shot. Steps are fixed at two. Sol-Attn stays off because it smears small faces with this model.\n\nA 15-second shot at the 768p tier does not fit in 12 GB.\n\nModel format: int8 ConvRot.",
       "tagline": "Two steps from a first frame",
       "tags": [
         "2-Step",
@@ -368,7 +368,7 @@
         "supports": [
           "local"
         ],
-        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 2-Step DWD adapter",
+        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 1.5 2-Step DWD adapter",
         "baseModels": [
           "minimax-h3"
         ],
@@ -410,8 +410,8 @@
           },
           {
             "dir": "loras",
-            "filename": "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors"
+            "filename": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors"
           }
         ],
         "extensions": [
@@ -429,8 +429,8 @@
           {
             "name": "ComfyUI-piFlow",
             "url": "https://github.com/Lakonik/ComfyUI-piFlow.git",
-            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.0)",
-            "pinnedCommit": "bcb6ffb8ff6191115e5803c4ddddef6a73b0b8a8"
+            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.3)",
+            "pinnedCommit": "f259c78d494b16536626617104383ec0d88c0960"
           }
         ],
         "steps": 2,
@@ -653,7 +653,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 48,
           "sizeGB": 42.2,
-          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render."
+          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 1.5 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render. 1.2.0 moved from the pi-H3 1.0 adapter to 1.5 (pi-Flow schedule max_raw_t 1.0, final step 0.5, ComfyUI-piFlow v1.4.3). In a 40-run A/B in the app at the same speed, image-to-video faces stayed closer to the first frame in 8 of 8 pairs and brightness flicker was lower in 14 of 20; reference to video showed no change."
         },
         "checksums": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
@@ -667,7 +667,7 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_bf16.safetensors": "907d4add438438ec1544f5240c3b38532ed934fe6be75677a6bbda2a6fdd6182",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_bf16.safetensors": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026",
-          "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors": "ef98527409eee4eaec8183265f4ee22d265680524237fae7149dbc203e11e739"
+          "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c"
         }
       }
     },
@@ -700,7 +700,7 @@
         "supports": [
           "local"
         ],
-        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 2-Step DWD adapter",
+        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + pi-H3 1.5 2-Step DWD adapter",
         "baseModels": [
           "minimax-h3"
         ],
@@ -734,8 +734,8 @@
           },
           {
             "dir": "loras",
-            "filename": "pi_h3_2step_dwd_adapter_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors"
+            "filename": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors"
           }
         ],
         "extensions": [
@@ -753,8 +753,8 @@
           {
             "name": "ComfyUI-piFlow",
             "url": "https://github.com/Lakonik/ComfyUI-piFlow.git",
-            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.0)",
-            "pinnedCommit": "bcb6ffb8ff6191115e5803c4ddddef6a73b0b8a8"
+            "description": "pi-H3 nodes: Load LakonLab Adapter, pi-Flow Scheduler, DWD Decode (v1.4.3)",
+            "pinnedCommit": "f259c78d494b16536626617104383ec0d88c0960"
           }
         ],
         "steps": 2,
@@ -977,7 +977,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 48,
           "sizeGB": 42.2,
-          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render."
+          "notes": "About 40 GB of weights streamed through system RAM plus the 2.2 GB pi-H3 1.5 2-step adapter. Two steps (fixed: the adapter is trained for two), no CFG, pi-Flow scheduler, sigma shift 12/3. The last step outputs pixels, so the video VAE decoder is skipped. Same base files as the MiniMax H3 pack. Faster Attention (Sage) is supported; Sol-Attn and Spectrum are off on purpose. On a 12 GB RTX 4070 Ti in the app: 5 s at 480p 31-33 s, 5 s at 768p 71 s, 15 s at 480p 97 s. A 15-second shot at the 768p tier does not fit in 12 GB (it ran out of system memory and stalled). Reference to video (added 1.1.0) uses the same adapter on the standard REF2VA weights; in the app a five-second 480p reference shot took 36 s. The 1088p (max) tier is far slower: on a 24 GB RTX 4090 a five-second 21:9 reference shot at 2208x960 took 8 to 9 minutes (484 s with 48 GB of system RAM free, 558 s with 13.5 GB free). Draft at 480p or 768p and use 1088p only for a final render. 1.2.0 moved from the pi-H3 1.0 adapter to 1.5 (pi-Flow schedule max_raw_t 1.0, final step 0.5, ComfyUI-piFlow v1.4.3). In a 40-run A/B in the app at the same speed, image-to-video faces stayed closer to the first frame in 8 of 8 pairs and brightness flicker was lower in 14 of 20; reference to video showed no change."
         },
         "checksums": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
@@ -988,7 +988,7 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_int8_convrot.safetensors": "9eef934046a0671bc8a5daf87100705e1478419c574cfde70c50fbe6885f76a9",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_bf16.safetensors": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026",
-          "https://huggingface.co/Lakonik/pi-H3/resolve/4a864589b0fac3d14768f932c930c4dcf1a17b56/pi_h3_2step_dwd_adapter_int8_convrot.safetensors": "ef98527409eee4eaec8183265f4ee22d265680524237fae7149dbc203e11e739"
+          "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c"
         },
         "guides": "minimax-h3",
         "acceptsReferenceImages": {
