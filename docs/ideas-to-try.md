@@ -3,54 +3,58 @@
 Running backlog. Each entry: what to try, why, rough cost, source. Move an entry to "Done / dropped" with the
 result when it is settled.
 
-## Priority order (2026-11-30)
+## Priority order (2026-12-04)
 
 Ranked first to last. Numbers are the item numbers below; unnumbered sections are named. Ranking weighs what it does
-for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine.
+for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine. Sharmystic is away
+until about 12-13, so anything that needs an app or engine change waits until then.
 
-**Do next (cheap, unblocked, or already half built)**
-1. **FLUX 3 Klein Outpaint card (39).** Built and tested 2026-10-16, never released; Michael flagged it 2026-11-06.
-   Start from `F:\Claude-Work\flux3-outpaint-card-20261016\sharmystic-anchor-grid-control.md`: release, or say
-   what it waits on. BUILT 2026-11-30 as `packs/flux3-klein-outpaint/` 1.0.0 (no prompt upsampler), tested in the
-   app (0 of 3 doubled heads on the space-above case); waits on Michael's look and a commit.
-2. **H3 text-encoder swap (40).** RAM is what limits every H3 card here; one vanilla A/B (peak RAM/VRAM, lip sync)
-   decides whether all H3 packs gain.
-3. **H3-Image clean-up (42).** EasyFix / Ostris VAE against the shipped `minimax-h3-image-open` cards. TESTED
-   2026-11-30: EasyFix Steering + Re-Noise worth adding to the t2i cards, Ostris VAE to the 16 MP card. BUILT as
-   pack 1.3.0 and passed the in-app test the same day (not pushed; test twin `h3imageeasyfix-test-pack` still installed).
-4. **LTX2.5 Realism Remix (49).** Michael's own add; a checkpoint swap into an existing LTX 2.5 graph. TESTED
-   2026-11-30: beats stock LTX 2.5 on faces and speed. BUILT as `packs/ltx-2-5-realism-remix/` 1.0.0 on the official
-   LTX 2.5 graphs and passed the in-app test; pushed 2026-11-30, filmed in the Video Studio, public from 1.0.1.
-5. **Ming-Image 0.2 Design (41).** Upgrade of a pack we ship; check engine support first. TESTED 2026-11-30: about 5
-   lettering slips against 13 for 0.1, same speed, runs on our graph unchanged; no layer separation in 0.2. BUILT as two
-   new cards in `ming-image` 1.1.0 and passed the in-app test (not committed; test twin `ming-image-02-test-pack` installed).
+**Do next (cheap: a model or LoRA swap into graphs we already ship)**
+1. **Chatr Uncensored Omni and Krea2 Noct (55).** The most-downloaded Qwen 2.1 fine-tune, not in any pack; a
+   checkpoint swap into the Noct Q and Krea 2 graphs.
+2. **LightX2V H3 Turbo Fusion (56).** One file that may cover three turbo packs we ship; A/B on the existing graphs.
+3. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
+   Look at the Qwen pose skill (60) first.
+4. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
+   Micro, PH3-Manga, H3-Remix.
+5. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
 
 **New cards (a day or so each)**
-6. **Person-Remover LoRA (43)**, beside Character Swap (same author, same Ref2VA setup).
-7. **H3 Style Transfer LoRA (44).**
-8. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
-   Micro, PH3-Manga, H3-Remix.
-9. **MOSS add-ons (46):** 4-step distill and CharRef.
-10. **Qwen 2.1 camera and storyboard LoRAs (47).**
-11. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
+6. **MOSS add-ons (46):** 4-step distill and CharRef.
+7. **Qwen 2.1 camera and storyboard LoRAs (47).**
+8. **Multi-shot H3 face refine (53)**: open the RunningHub workflow first; fixes clips with cuts.
+9. **Pruna DWD heads (57)**: one crop test against the 11-23 pixel-head verdict before anything else.
+10. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
 
-**Long clips (one session, they overlap)**
-12. **TimelineDirector card design (24, step d)**, with the Context-Loop check (35). Tested working 2026-09-26;
+**Long clips and music video (one session, they overlap)**
+11. **TimelineDirector card design (24, step d)**, with the Context-Loop check (35). Tested working 2026-09-26;
     weigh it against the MV Chain and Continue Clip cards shipped since.
-13. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
-14. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
+12. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
+13. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
     about a third.
+14. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder.
 
 **Small tests and reading (fit between bigger jobs)**
-15. SatoDive prompt tips (3, 5, 6, 7, 8) and H3 prompting reading (33), into the minimax-h3-prompt skill.
-16. Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen and H3 add-on lists (31, 32), unread saves (34).
-17. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23).
-18. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
+15. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
+16. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
+    and H3 add-on lists (31, 32), unread saves (34).
+17. Audio tools: Splitsies (54), LibriVox character voices (64).
+18. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
+19. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
 
 **Parked until something changes**
-19. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
+20. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
+    StudioYebisu speed-up (62): RTX 50 parts and engine work, a note for Shar after 12-13.
+21. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
     only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes design, app side).
-20. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+22. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+
+**Settled since the 2026-11-30 list (entries not moved yet):**
+- Shipped: FLUX 3 Klein Outpaint (39, `flux3-klein-outpaint` 1.0.0), H3-Image clean-up (42, `minimax-h3-image-open`
+  1.3.0), LTX2.5 Realism Remix (49, 1.0.1, public in the Video Studio), Ming-Image 0.2 (41, `ming-image` 1.1.0).
+- Tested, no change: H3 text-encoder swap (40). H3 Style Transfer (44) needs no card: it works as a user LoRA on the
+  r2v cards.
+- Not a backlog item, shipped: pi-H3 1.5 (`minimax-h3-pi` 1.2.0).
 
 **Settled since written, moved to "Done / dropped" 2026-11-30:** Ray Krea2 (shipped in krea2-art-styles, 2026-11-06),
 Singularity v2 (pack `minimax-h3-singularity-v2`), DaSiWa v4 (pack shipped, v5 since), HyperFlow (25, pack
@@ -614,8 +618,26 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
 43. **akatz MiniMax-H3 Person-Remover LoRA** (HF `akatz-ai/MiniMax-H3-Person-Remover-LoRA`, 10-09). Ref2VA, SAM 3.1
     mask filled green, needs a clean person-free first frame; V1, showcase is cherry-picked. Same author as the
     Character Swap LoRA that worked, so a "remove a person" card beside Character Swap.
+    TESTED 2026-12-01 in-app (TEST pack, core nodes, a copy of Relay's first window): works only in short passes.
+    22 frames 3/3 clean (café keeps the man, locked car shot, tracking night street), 56 2/2, 73 1/3,
+    124 (one 5 s pass) 1/4; failures paint a new person, copy the green, or bring back a look-alike. Anything left
+    out of the SAM mask (a held umbrella) stays. A 5-15 s card has to chain 22-frame windows: either
+    Context-Loop's chain nodes (already in the engine, used by Two-Person Swap) or akatz H3 Relay 2.0 (GPL,
+    a new custom node). Michael picked Context-Loop. CHAINED 2026-12-01 (22-frame windows carrying 5, 4 clips,
+    8-9 min per 5 s): the person is gone everywhere, but the rebuilt area changes colour and shading at each
+    window boundary (pink/green tint and moving table shadows in the cafe) and about 1 window in 10 leaks the
+    green guide or a silhouette (the man behind the car). Michael saw it in the clips; NO CARD, held.
+    A Lab colour match to the clean frame fixes only the tint. Revisit if akatz ships a V2 or a longer-window
+    version. Files:
+    `F:\Claude-Work\h3-person-remover-20261201\FINDINGS.md`.
 44. **H3 Style Transfer LoRA** (HF `Ashmotv/H3-Style-Transfer-LoRA`, 11-27): Ref2VA adapter that restyles a clip
     from one reference picture. No card does this yet.
+    **Tested 2026-12-03: no card needed.** Dropped into the LoRA folder, it loads as a user LoRA into the r2v cards'
+    `simpligen_lora_1` slot. TriPrism r2v (8 steps, LoRA 1.5) takes graphic styles best and can restyle a photo
+    (linocut); the official r2v card (28 steps) gives "looks like a painting" but ignores a painted style when a photo
+    is among the references. A style picture on an unrelated subject works best, as plasm0 found (tweets 12-02/12-03,
+    bookmarked). One seed per arm. Notes in memory `h3-style-transfer-lora-test`; files
+    `F:\Claude-Work\h3-style-transfer-lora-20261203\`.
 45. **ComfyUI-H3-AudioRefine** (GitHub `Adudeguyman/ComfyUI-H3-AudioRefine`, 10-07): freezes the video latents and
     keeps refining audio, aimed at weak dialogue from low-step turbo H3. Test on a turbo card's dialogue take.
 46. **MOSS add-ons:** `lvladikov/MOSS-SFT-Distill-4step-LoRA` (11-21, 4 steps from 50 on MOSS SFT) and DEXTUNE's
@@ -687,6 +709,74 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     music and effects, then by speaker, instrument and effect type, with names and timecodes. A tool for us, not a
     card: strip the stray music H3 sometimes adds under dialogue. Compare with StemXtract (Pinokio, 11-30 sweep) and
     our demucs step.
+
+### From the Karakeep sweep (2026-12-04, bookmarks 12-01 afternoon to 12-04)
+
+55. **Chatr Qwen-Image 2.1 Uncensored Omni and Krea2 Noct** (both found through the "Uncensored NSFW AI" directory,
+    bookmarked 12-01). HF `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` (7B, 821k downloads, updated 12-04)
+    plus `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1`; HF `Noctaluna/Krea2-Noct-Uncensored` (64.6k, since
+    09-30). Neither is in any pack. Read what "Omni" covers (t2i and edit?), the files, the licence and the creator's
+    settings, then same-seed A/B against Noct Q (`qwen-image-21-noct-q`) and the Krea 2 cards. Likely a checkpoint swap
+    into graphs we ship. The same page lists a MOSS-Image NSFW LoRA: check it against `moss-nsfw-finetunes`.
+56. **LightX2V H3 Turbo Fusion** (HF `lightx2v/Minimax-H3-Turbo-Fusion`, 60.7k downloads; int8 copy
+    `mcuo/Minimax-H3-Turbo-Fusion-INT8`; Linoy Tsaban tweet, 12-01). LightX2V's turbo LoRA, Pika Flex and Larry Turbo
+    v4 EMA merged into one, in 4-step and 8-step versions, plus a "Lite r32" SVD version. We only tested it baked into
+    TriPrism (11-27: no faster, softer). On stock H3 it may do the job of three turbo packs we ship
+    (`minimax-h3-turbo-accelerated`, `minimax-h3-pika-flex`, `minimax-h3-turbo-larryvrh`): A/B against them at their
+    own step counts, on faces, motion and the spoken line.
+57. **Pruna decoder-free heads (DWD)** (HF `PrunaAI/P-Q-Image-2.1-DWD` and `P-Flux-2-Klein-4B-DWD`; Pruna tweet, 12-02).
+    A 0.98B head writes the last step straight to pixels, with no VAE decode: Qwen 2.1 Turbo up to 1.16x faster and
+    24 GB less memory at 2K, Klein 4B 1.35x faster end to end, editing kept, "finest textures slightly softer". It is
+    the same idea as the Qwen pixel head we turned down on 11-23 (softer, worst on Turbo; see "MiniMax H3 video pixel
+    head" above). So it needs one same-seed crop test on our Qwen 2.1 Turbo and `flux2-klein` cards before anything
+    else. It needs a ComfyUI node.
+58. **Music-video workflow with an agent skill** (GitHub `knishika62/ComfyUI-Workflow`, folder `ComfyUI-MV`;
+    PhotogenicWeekE tweet, 12-02). Cuts the song into clips of 15 s or less, makes a Krea 2 keyframe per clip from its
+    lyrics and a text description of the song, lip-syncs each keyframe with Pika H3 Flex, then joins the clips over the
+    master audio. A `skill.md` lets an agent run all four steps. Same shape as our MV Chain and the VRGDG builder: read it
+    for how it picks cut points and what the skill tells the agent.
+59. **H3 prompt tips from users** (for item 15 and the minimax-h3-prompt skill). From Reddit r/StableDiffusion (12-04),
+    for 45-90 s multi-clip videos:
+    - Characters never swap left and right mid-scene.
+    - Mention a detail only while it is visible.
+    - Use names, not "Subject 1".
+    - Give at least four dialogue lines per clip, or it invents a language.
+    - Always name a camera move.
+    - Preview the whole script at low resolution on a 4-step turbo card before the overnight render.
+
+    Also plasm0's three-shot prompt (12-04): claymation shots 1 and 3 from a style picture, shot 2 real live action. Check
+    each tip against our own tests before it goes in the skill; the four-line rule in particular does not match
+    `h3-invents-voice-without-dialogue`.
+60. **Qwen 2.1 pose skill** (`qwen21-nsfw-pose-skill`, shenxiankk tweet, 12-04; GitHub link not opened). 136 built-in 3D
+    poses for text-to-image, edits and re-posing an existing character, with a LoRA and prompt recipes, callable from
+    Claude Code. Weigh it against item 51 (H3-Image Pose Transfer) and the parked VNCCS plan before choosing a pose card.
+61. **fblissjr ComfyUI-h3-explorations** (GitHub, 12-02). A research node pack for H3 with these node groups:
+    - attention: Sage, INT8 channel rebalance, exact-block attention, sparse q/k/v capture;
+    - editing: edit guidance, guide-latent conditioning, auto-edit prompts;
+    - body analysis: SAM 3D body mesh, Sapiens2 body parts;
+    - tools: preflight cost estimate, shot tables, sound-cue conditioning.
+
+    Not a pack. Read it for nodes a card could use, mainly edit guidance and sound cues.
+62. **StudioYebisu H3 speed-up** (tweet, 12-01). A 5 s 768x1344 clip went from 80.3 s to 35.7 s with these changes:
+    - one GEMM with no-copy Sol-Attn instead of 4K-row QKV chunks;
+    - INT8 ConvRot on the outer layers and fc2, NVFP4 in the middle;
+    - Triton kernels that fuse RMSNorm, AdaLN and residual for SM120;
+    - cached VAE geometry and RoPE (11.2 s down to 3.5 s);
+    - NVENC export.
+
+    A 3D latent upscaler then gives 1080p in 42 s. NVFP4 and the SM120 kernels need an RTX 50 card, not our 4070 Ti. The
+    caching and export changes are engine-side, so this is a note for Sharmystic when Shar is back (about 12-13).
+63. **pixelaigc ComfyUI-MiniMax-H3-Workflow** (GitHub, 700 stars; PixelAIGC tweet, 12-04). First-last-frame, i2v and t2v
+    H3 workflows with a Turbo LoRA. A popular starter set: read once for anything our cards lack.
+64. **LibriVox character voices** (HF dataset `RPGForgeAI/librivox-character-voices`, CC0, 3,710 clips; 12-04). Acted
+    character voices, each tagged with gender, age and style and given a voice description. A source of voice
+    references for the H3 r2v and TTS cards; a few could go into the voice samples library.
+
+Not added from this sweep:
+- Already covered: plasm0's style-transfer findings (in item 44's test) and pi-H3 1.5 (shipped as `minimax-h3-pi` 1.2.0).
+- Already settled: compressed Inkling-2-Mini (item 40 is done).
+- Not packs: Artegra Enhancer (Windows app), Vivix (API), OpenMotion, a Krea 2 editorial post, Seedream faces, and
+  the Claude, plugin and scraping posts.
 
 ## Done / dropped
 
