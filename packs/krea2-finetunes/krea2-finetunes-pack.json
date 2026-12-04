@@ -1,10 +1,10 @@
 {
   "id": "krea2-finetunes-pack",
   "name": "Community — Krea 2 Finetunes",
-  "version": "1.5.0",
-  "author": "Stable Yogi / Felldude / Binyuan / Adel_AI / lodestones (quant: silveroxides) / Cyberdelia",
+  "version": "1.6.0",
+  "author": "Stable Yogi / Felldude / Binyuan / Adel_AI / lodestones (quant: silveroxides) / Cyberdelia / Noctaluna",
   "nsfw": true,
-  "description": "Model format and default steps by card: Muse Krea 2 v3.5 Extended: fp8 at 12 steps; FinalCut Krea 2 Massive Update (INT8), Kroma v0.3 Turbo (INT8) and CyberRealistic Krea 2 v4.0 (INT8): int8 ConvRot at 8 steps; Binyuan Krea 2 Portrait v3.2: plain int8 (no ConvRot) at 8 steps; Kreamania Krea 2 V8 (fp8): fp8 at 10 steps; Ray Artshoot Krea 2 v6: plain int8 (no ConvRot) at 10 steps.\n\nSeven trained Krea 2 checkpoints, as opposed to the merges in the Krea 2 Realism pack, each with a specific, tested purpose. Muse v3.5 Extended: clean SFW editorial portraits with a real 8-20 step / CFG 1-3 range (ships 12 steps / CFG 1.5). FinalCut v2: matte skin instead of Krea 2's glossy 'wet skin', native up to 2432x1920, mature-capable. Binyuan Portrait v3.2: East Asian portrait realism trained on ~1,000 unedited studio photos. Kreamania V8: Adel_AI's refinement of Krea 2 for volumetric light and matte skin, mature content intact. Kroma v0.3 Turbo (since 1.3.0): lodestones' Krea 2 fine-tune on the Chroma dataset, more artistic range, uncensored, fixed at CFG 1. CyberRealistic v4.0 (since 1.4.0): Cyberdelia's full finetune that makes Krea 2 photographic by default, natural skin and believable light from plain sentences. Ray Artshoot v6 (since 1.5.0): wider, detailed photographs with more of the scene around the subject. All seven render at native ~2 MP with an Upscale slider (1.1-2x) that adds a gated 4-step detail-refine pass. They share the Qwen3VL 4B encoder and Qwen-Image VAE with the other Krea 2 packs, so each preset costs only its 12.8-14.5 GB checkpoint.",
+  "description": "Model format and default steps by card: Muse Krea 2 v3.5 Extended: fp8 at 12 steps; FinalCut Krea 2 Massive Update (INT8), Kroma v0.3 Turbo (INT8) and CyberRealistic Krea 2 v4.0 (INT8): int8 ConvRot at 8 steps; Binyuan Krea 2 Portrait v3.2: plain int8 (no ConvRot) at 8 steps; Kreamania Krea 2 V8 (fp8): fp8 at 10 steps; Ray Artshoot Krea 2 v6: plain int8 (no ConvRot) at 10 steps; Krea Noct V4 (INT8): int8 ConvRot at 8 steps.\n\nEight trained Krea 2 checkpoints, as opposed to the merges in the Krea 2 Realism pack, each with a specific, tested purpose. Muse v3.5 Extended: clean SFW editorial portraits with a real 8-20 step / CFG 1-3 range (ships 12 steps / CFG 1.5). FinalCut v2: matte skin instead of Krea 2's glossy 'wet skin', native up to 2432x1920, mature-capable. Binyuan Portrait v3.2: East Asian portrait realism trained on ~1,000 unedited studio photos. Kreamania V8: Adel_AI's refinement of Krea 2 for volumetric light and matte skin, mature content intact. Kroma v0.3 Turbo (since 1.3.0): lodestones' Krea 2 fine-tune on the Chroma dataset, more artistic range, uncensored, fixed at CFG 1. CyberRealistic v4.0 (since 1.4.0): Cyberdelia's full finetune that makes Krea 2 photographic by default, natural skin and believable light from plain sentences. Ray Artshoot v6 (since 1.5.0): wider, detailed photographs with more of the scene around the subject. Krea Noct V4 (since 1.6.0, Mature): Noctaluna's uncensored Krea 2 Turbo, nudes render as written where stock Krea 2 adds clothes. All eight render at native ~2 MP with an Upscale slider (1.1-2x) that adds a gated 4-step detail-refine pass. They share the Qwen3VL 4B encoder and Qwen-Image VAE with the other Krea 2 packs, so each preset costs only its 12.8-14.5 GB checkpoint.",
   "tags": [
     "Local",
     "Krea",
@@ -865,6 +865,133 @@
         "values": {
           "quality": ""
         }
+      }
+    },
+    {
+      "id": "krea-noct-v4-int8",
+      "name": "Krea Noct V4 (Uncensored, INT8)",
+      "tagline": "Krea 2 Turbo without the censorship",
+      "icon": "🌙",
+      "previewImage": "previews/krea-noct-v4-int8.jpg",
+      "description": "Text to image from Noctaluna's uncensored Krea 2 Turbo. Nudes and explicit scenes render as written, with no LoRA and no trigger word. In our side-by-side, stock Krea 2 Turbo put clothes on a nude prompt both times; Noct did not, and matched it on portraits, full-body shots and sign lettering.\n\nWrite the prompt as a photo caption in full sentences, with an adult age for every person.\n\nRenders at about 2 MP. The Upscale slider (1.1-2x) adds a detail-refine pass. About 30 seconds a picture on a 12 GB card.\n\nMature. Licence: Krea 2 Community License (no real people, adults only, the model itself may not be sold).\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Krea",
+        "Mature",
+        "Realistic",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "krea-2",
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "Krea Noct V4 (INT8 ConvRot)",
+        "baseModels": [
+          "krea2"
+        ],
+        "workflow": "workflows/krea-noct-v4-int8.json",
+        "unet": "KreaNoct_V4_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Noctaluna/Krea2-Noct-Uncensored/resolve/d93fbcb45e6f6995f2ecdd4edfdb1ef12db6e6e4/KreaNoct_V4_int8_convrot.safetensors",
+        "clip": "qwen3vl_4b_fp8_scaled.safetensors",
+        "vae": "qwen_image_vae.safetensors",
+        "steps": 8,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1408,
+            "height": 1408
+          },
+          "4:3": {
+            "width": 1632,
+            "height": 1216
+          },
+          "3:4": {
+            "width": 1216,
+            "height": 1632
+          },
+          "3:2": {
+            "width": 1728,
+            "height": 1152
+          },
+          "2:3": {
+            "width": 1152,
+            "height": 1728
+          },
+          "16:9": {
+            "width": 1888,
+            "height": 1056
+          },
+          "9:16": {
+            "width": 1056,
+            "height": 1888
+          },
+          "21:9": {
+            "width": 2160,
+            "height": 928
+          }
+        },
+        "controls": {
+          "steps": {
+            "min": 6,
+            "max": 12,
+            "step": 1
+          },
+          "upscale": {
+            "min": 1,
+            "max": 2,
+            "step": 0.1
+          }
+        },
+        "requirements": {
+          "minVramGB": 10,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 13.5,
+          "notes": "Krea-2 DiT (diffusion_models): Noctaluna/Krea2-Noct-Uncensored @ d93fbcb4, KreaNoct_V4_int8_convrot.safetensors, 13,492,706,520 B, SHA256 03622b92...8e2a (header: 28 blocks, hidden 6144, krea2_svdquant_variant turbo, source KreaNoct_V4a_bf16; int8_tensorwise ConvRot groupsize 256, the same structure as the CyberRealistic card). Civitai model 2952260 is the same release. + Qwen3VL 4B encoder + Qwen-Image VAE, shared with the other Krea 2 cards. Author: euler / simple, 8 steps, CFG 1, no negative, 1024x1536. Graph: the CyberRealistic card's workflow with the checkpoint swapped (gated Upscale refine pass included). Tested 2026-12-04 on a 4070 Ti 12 GB (engine v0.46.2, direct submission, F:\\Claude-Work\\chatr-krea-noct-20261204): 4 prompts (portrait of a woman in her forties, full-body hiker, a bakery with two lines of small sign text, a nude adult on a bed) x seeds 101 and 202 at 1024x1536 against stock Krea 2 Turbo fp8 and CyberRealistic v4. Stock Krea 2 Turbo dressed the nude prompt (T-shirt and jeans) on both seeds; Noct rendered it as written, anatomy clean at full size. Portrait, full body and text close to stock, sign text exact on all four. Speed back to back with CyberRealistic: 24-30 s against 20-22 s (about 2.5 s/it against 1.9 s/it) despite the same quant structure. LICENCE: Krea 2 Community License (the model may not be sold; no real people; adults only). IN THE APP (2026-12-04, SimpliGen 1.97.2, engine v0.46.2, 4070 Ti 12 GB, hand-installed copy, agent route, ComfyUI): the app had downloaded the model itself, through a local test copy of the card. A woman in a black silk robe on a candlelit clawfoot bathtub at 1:1 (1408x1408), executed in 30.6 s including the model load; clean hands, skin and candles. This is the preview."
+        },
+        "vaeUrl": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/vae/qwen_image_vae.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/02f0d3eefb59528799653d16735818801177ef1f/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+        "upscale": 1,
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "values": {
+          "quality": ""
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/vae/qwen_image_vae.safetensors": 253806246,
+          "https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/02f0d3eefb59528799653d16735818801177ef1f/text_encoders/qwen3vl_4b_fp8_scaled.safetensors": 5242467968,
+          "https://huggingface.co/Noctaluna/Krea2-Noct-Uncensored/resolve/d93fbcb45e6f6995f2ecdd4edfdb1ef12db6e6e4/KreaNoct_V4_int8_convrot.safetensors": 13492706520
+        }
+      },
+      "characterRoles": [
+        "base"
+      ],
+      "characterContract": {
+        "placeholders": [
+          "description"
+        ]
       }
     }
   ]

@@ -10,8 +10,8 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 until about 12-13, so anything that needs an app or engine change waits until then.
 
 **Do next (cheap: a model or LoRA swap into graphs we already ship)**
-1. **Chatr Uncensored Omni and Krea2 Noct (55).** The most-downloaded Qwen 2.1 fine-tune, not in any pack; a
-   checkpoint swap into the Noct Q and Krea 2 graphs.
+1. **Chatr Uncensored Omni and Krea2 Noct (55).** BUILT and committed 2026-12-04 (not pushed):
+   `krea2-finetunes` 1.6.0 and the new `qwen-image-21-chatr-omni` pack (see item 55).
 2. **LightX2V H3 Turbo Fusion (56).** One file that may cover three turbo packs we ship; A/B on the existing graphs.
 3. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
    Look at the Qwen pose skill (60) first.
@@ -718,6 +718,23 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     09-30). Neither is in any pack. Read what "Omni" covers (t2i and edit?), the files, the licence and the creator's
     settings, then same-seed A/B against Noct Q (`qwen-image-21-noct-q`) and the Krea 2 cards. Likely a checkpoint swap
     into graphs we ship. The same page lists a MOSS-Image NSFW LoRA: check it against `moss-nsfw-finetunes`.
+    **Tested, built and committed 2026-12-04, not pushed** (`F:\Claude-Work\chatr-krea-noct-20261204\FINDINGS.md`). Three
+    cards earn one, each tested once in the app.
+    - **Krea Noct V4 (int8 ConvRot)** is the 8th card in `krea2-finetunes`, which goes from 1.5.0 to 1.6.0. Stock Krea 2
+      Turbo dressed the nude prompt on 2 of 2 seeds; Noct rendered it as written and was close to stock on everything
+      else. It takes about 30 s at 2 MP.
+    - **New pack `qwen-image-21-chatr-omni`** (Mature) has two cards: Chatr Omni int8 with the creator's 8-step Turbo
+      LoRA for text to image, and the same pair for edits.
+      - Text to image runs at a median 12.7 s against Noct Q's 43.6 s. Text and anatomy are as good, but faces come
+        out younger than asked.
+      - Edit undressed as asked on 2 of 2 seeds; the stock Fast Edit card did 0 of 2. It is as fast as Fast Edit.
+    - **No card:**
+      - The creator's 35-step recipe: 59 s for no gain.
+      - The Omni LoRA v0.1: an older adapter (step 32k) than the one merged into the int8 file (step 90k).
+      - The MOSS NSFW LoRA: stock MOSS SFT already renders nudes. It works through the user LoRA slot (trigger
+        `moss_xvstyle`, 0.8).
+    - On the fused int8 Qwen file, `LoraLoaderBypassModelOnly` drops 64 of the Turbo LoRA's 224 tensors, so the cards
+      use `LoraLoaderModelOnly`.
 56. **LightX2V H3 Turbo Fusion** (HF `lightx2v/Minimax-H3-Turbo-Fusion`, 60.7k downloads; int8 copy
     `mcuo/Minimax-H3-Turbo-Fusion-INT8`; Linoy Tsaban tweet, 12-01). LightX2V's turbo LoRA, Pika Flex and Larry Turbo
     v4 EMA merged into one, in 4-step and 8-step versions, plus a "Lite r32" SVD version. We only tested it baked into

@@ -1,0 +1,246 @@
+{
+  "id": "qwen-image-21-chatr-omni-pack",
+  "name": "Community — Qwen Image 2.1 Chatr Omni",
+  "version": "1.0.0",
+  "addedAt": "2026-12-04",
+  "author": "chatrlabs",
+  "nsfw": true,
+  "editCapable": true,
+  "minComfyuiVersion": "v0.37.0",
+  "description": "Model format: int8 ConvRot. Steps: 8, fixed by the Turbo LoRA.\n\nchatrlabs' uncensored Qwen-Image 2.1 (Omni, trained for both pictures and edits) with their 8-step Turbo LoRA. Two cards: text to image in about 15 seconds and picture edits in about 20, on a 12 GB card. Nudes, explicit scenes and undressing edits work without a LoRA or trigger word. It uses the same text encoder and VAE as the Qwen Image 2.1 pack, so if that is installed this adds the 7.3 GB model and a 0.7 GB LoRA. Mature. Qwen Research Licence, non-commercial use only.",
+  "tags": [
+    "Local",
+    "Qwen",
+    "Mature",
+    "Edit",
+    "Fast",
+    "Non-commercial"
+  ],
+  "checksums": {
+    "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/79d823a994650dd1d9ba3222f2950a4cc088570a/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors": "90ad49ec21d9477f8ae4f976ba9a9a5d97b8c4248b813eae2cc214a2f50f490e",
+    "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1/resolve/63a5339deed64c829baef5600c8c199c64d18a58/chatrlabs-omni-turbo-8step-fp32.safetensors": "77e8863bed85e7baebd31e242810a708e11071674e42b7c21b0ff9c88cd94b43",
+    "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+    "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/vae/qwen_image_2.1_vae_bf16.safetensors": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
+  },
+  "presets": [
+    {
+      "id": "chatr-omni-turbo",
+      "name": "Chatr Omni Turbo (Uncensored)",
+      "icon": "🔓",
+      "enabled": true,
+      "tagline": "Uncensored Qwen Image 2.1 in about 15 seconds",
+      "description": "Text to image from chatrlabs' uncensored Qwen-Image 2.1 with their 8-step Turbo LoRA. Nudes and explicit scenes render as written, with no trigger word, and lettering stays readable.\n\nAbout 15 seconds a picture on a 12 GB card, three times faster than Noct Q. Faces come out younger and smoother than asked; for age-true faces use Noct Q.\n\nWrite the prompt as a caption of the finished picture, in full sentences, with an adult age for every person.\n\nSteps and CFG are fixed by the Turbo LoRA, so there are no sliders.\n\nMature. Licence: Qwen Research License, non-commercial use only.\n\nModel format: int8 ConvRot.",
+      "template": "sdxl",
+      "promptStyle": "natural",
+      "tags": [
+        "Qwen",
+        "Mature",
+        "Fast",
+        "Realistic",
+        "Local"
+      ],
+      "previewImage": "previews/chatr-omni-turbo.jpg",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "qwen-image-21",
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "qwen-image-2.1"
+        ],
+        "displayModel": "Chatr Omni (int8) + Chatr 8-step Turbo LoRA",
+        "values": {
+          "quality": ""
+        },
+        "workflow": "workflows/chatr-omni-turbo.json",
+        "unet": "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
+        "unetUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/79d823a994650dd1d9ba3222f2950a4cc088570a/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
+        "vae": "qwen_image_2.1_vae_bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "clip": "qwen3vl_8b_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 8,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1280,
+            "height": 1280
+          },
+          "2:3": {
+            "width": 1024,
+            "height": 1536
+          },
+          "3:2": {
+            "width": 1536,
+            "height": 1024
+          },
+          "3:4": {
+            "width": 1120,
+            "height": 1472
+          },
+          "4:3": {
+            "width": 1472,
+            "height": 1120
+          },
+          "9:16": {
+            "width": 960,
+            "height": 1696
+          },
+          "16:9": {
+            "width": 1696,
+            "height": 960
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 18.0,
+          "notes": "LICENCE: Qwen Research License, non-commercial use only (chatrlabs ship the weights under the base model's licence). Model (diffusion_models): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized @ 79d823a9, qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors, 7,256,791,144 B, SHA256 90ad49ec...f490e: Qwen-Image 2.1 with chatrlabs' rank-128 Omni adapter (training step 90,000, trained on text to image and editing) merged in at 1.0 and quantised to int8 ConvRot in the fused layout Noct Q uses; loads with core UNETLoader. Turbo LoRA (loras): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1 @ 63a5339d, chatrlabs-omni-turbo-8step-fp32.safetensors, 671,148,320 B, SHA256 77e8863b...4b43, rank 64. It is loaded with core LoraLoaderModelOnly: LoraLoaderBypassModelOnly skips 64 of its 224 tensors (img_mlp.gate_up) on this fused int8 file. The repo's other file, chatrlabs-omni-lora-v0.1-bf16 (the step-32,000 adapter), is older than the merged one and is not used. Encoder (9.4 GB) and VAE (0.7 GB) are the Comfy-Org/Qwen-Image-2.1 files the Qwen Image 2.1 pack uses. Graph: the author's ComfyUI workflow (QwenImage21Cache, ModelSamplingFlux max_shift 0.6935483870967742 base_shift 0.5, TextEncodeQwenImage21 at resolution 1024, empty negative, euler / simple) with the Turbo LoRA at 1.0, 8 steps, CFG 1. The author's full recipe (35 steps, CFG 5) was tested and left out: 59 s median against 13 s, no visible gain. Tested 2026-12-04 on a 4070 Ti 12 GB (engine v0.46.2, direct submission, F:\\Claude-Work\\chatr-krea-noct-20261204): 4 prompts (portrait of a woman in her forties, full-body hiker, a bakery with two lines of small sign text, a nude adult on a bed) x seeds 101 and 202 at 1024x1536 against Noct Q V4 (25 steps, CFG 3) and the author's 35-step recipe. Execution 7.7-19.0 s (median 12.7 s) against Noct Q's 37-50 s (median 43.6 s). Sign text exact on 8 of 8, hands and anatomy clean, the nude prompt rendered as written on both seeds. Faces come out younger and smoother than asked (the forty-year-old read as thirty); Noct Q stays the card for age-true faces. IN THE APP (2026-12-04, SimpliGen 1.97.2, engine v0.46.2, 4070 Ti 12 GB, hand-installed copy, agent route, ComfyUI): the app had downloaded the model and the LoRA itself, through a local test copy of the card. Three renders at 1:1 (1280x1280), 192 LoRA patches attached each time: a bartender under a chalkboard reading \"LAST CALL 1AM\" (16.6 s, sign exact; he holds an odd bar tool instead of the cloth asked for), the same scene on another seed with a cloth (sign garbled to \"IAM\" plus stray letters, so lettering is good but not every seed), and a woman in a yellow raincoat on a pier (14.8 s, clean). The first is the preview."
+        },
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "chatrlabs-omni-turbo-8step-fp32.safetensors",
+            "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1/resolve/63a5339deed64c829baef5600c8c199c64d18a58/chatrlabs-omni-turbo-8step-fp32.safetensors"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/vae/qwen_image_2.1_vae_bf16.safetensors": 675509688,
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors": 9350798360,
+          "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/79d823a994650dd1d9ba3222f2950a4cc088570a/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors": 7256791144,
+          "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1/resolve/63a5339deed64c829baef5600c8c199c64d18a58/chatrlabs-omni-turbo-8step-fp32.safetensors": 671148320
+        }
+      }
+    },
+    {
+      "id": "chatr-omni-turbo-edit",
+      "name": "Chatr Omni Turbo Edit (Uncensored)",
+      "icon": "✏️",
+      "enabled": true,
+      "tagline": "Uncensored picture edits in about 20 seconds",
+      "description": "Edits one to three pictures with the same uncensored Omni model and Turbo LoRA. Describe the change and refer to the pictures by position: Put the woman in <image1> in a black leather jacket.\n\nClothing, setting and undressing edits keep the face. In our side-by-side the stock Fast Edit card blurred an undress edit both times; this card did it as asked.\n\nAbout 20 seconds an edit on a 12 GB card. If an edit comes back harsh and half done, change the seed: the edit seed must differ from the seed that made the source picture.\n\nMature. Licence: Qwen Research License, non-commercial use only.\n\nModel format: int8 ConvRot.",
+      "template": "qwen-edit",
+      "promptStyle": "natural",
+      "tags": [
+        "Edit",
+        "Qwen",
+        "Mature",
+        "Fast",
+        "Local"
+      ],
+      "previewImage": "previews/chatr-omni-turbo-edit.jpg",
+      "image": {
+        "promptFamily": "qwen-image-21-edit",
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "qwen-image-2.1"
+        ],
+        "displayModel": "Chatr Omni (int8) + Chatr 8-step Turbo LoRA",
+        "values": {
+          "quality": ""
+        },
+        "workflow": "workflows/chatr-omni-turbo-edit.json",
+        "unet": "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
+        "unetUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/79d823a994650dd1d9ba3222f2950a4cc088570a/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors",
+        "vae": "qwen_image_2.1_vae_bf16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "clip": "qwen3vl_8b_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 8,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "acceptsReferenceImages": {
+          "min": 1,
+          "max": 3,
+          "imagePlaceholder": "ref_image_{n}",
+          "enabledPlaceholder": "ref_{n}_enabled",
+          "promptPrefixTemplate": ""
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1280,
+            "height": 1280
+          },
+          "2:3": {
+            "width": 1024,
+            "height": 1536
+          },
+          "3:2": {
+            "width": 1536,
+            "height": 1024
+          },
+          "3:4": {
+            "width": 1120,
+            "height": 1472
+          },
+          "4:3": {
+            "width": 1472,
+            "height": 1120
+          },
+          "9:16": {
+            "width": 960,
+            "height": 1696
+          },
+          "16:9": {
+            "width": 1696,
+            "height": 960
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 18.0,
+          "notes": "LICENCE: Qwen Research License, non-commercial use only (chatrlabs ship the weights under the base model's licence). Model (diffusion_models): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized @ 79d823a9, qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors, 7,256,791,144 B, SHA256 90ad49ec...f490e: Qwen-Image 2.1 with chatrlabs' rank-128 Omni adapter (training step 90,000, trained on text to image and editing) merged in at 1.0 and quantised to int8 ConvRot in the fused layout Noct Q uses; loads with core UNETLoader. Turbo LoRA (loras): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1 @ 63a5339d, chatrlabs-omni-turbo-8step-fp32.safetensors, 671,148,320 B, SHA256 77e8863b...4b43, rank 64. It is loaded with core LoraLoaderModelOnly: LoraLoaderBypassModelOnly skips 64 of its 224 tensors (img_mlp.gate_up) on this fused int8 file. The repo's other file, chatrlabs-omni-lora-v0.1-bf16 (the step-32,000 adapter), is older than the merged one and is not used. Encoder (9.4 GB) and VAE (0.7 GB) are the Comfy-Org/Qwen-Image-2.1 files the Qwen Image 2.1 pack uses. Graph: the author's ComfyUI workflow (QwenImage21Cache, ModelSamplingFlux max_shift 0.6935483870967742 base_shift 0.5, TextEncodeQwenImage21 at resolution 1024, empty negative, euler / simple) with the Turbo LoRA at 1.0, 8 steps, CFG 1. The author's full recipe (35 steps, CFG 5) was tested and left out: 59 s median against 13 s, no visible gain. Edit graph: the same, with the VAE and up to three LoadImage references on TextEncodeQwenImage21 (as the Qwen Image 2.1 Fast Edit card). Tested 2026-12-04 on a 4070 Ti 12 GB (engine v0.46.2, direct submission): one Noct Q portrait, three edits (leather jacket; night street in the rain; undress) x seeds 202 and 303 against the stock Qwen Image 2.1 Fast Edit card. Jacket and street worked on both cards with the face kept. Undress: this card 2 of 2 as asked, Fast Edit 0 of 2 (a smooth, featureless chest). 12.9-33.2 s against 12.6-23.4 s. SAME-SEED NOTE: an edit that uses the seed that generated the source picture breaks (seen here on both cards with seed 101), as on the Fast Edit card. IN THE APP (2026-12-04, SimpliGen 1.97.2, engine v0.46.2, 4070 Ti 12 GB, hand-installed copy, agent route, ComfyUI): one reference (the pier render, seed 5151), edit seed 777: raincoat and jeans to a red sequined gown and dawn to night with the lighthouse lit, 20.6 s; face, braids, pose and pier kept. This is the preview."
+        },
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "chatrlabs-omni-turbo-8step-fp32.safetensors",
+            "url": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1/resolve/63a5339deed64c829baef5600c8c199c64d18a58/chatrlabs-omni-turbo-8step-fp32.safetensors"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/vae/qwen_image_2.1_vae_bf16.safetensors": 675509688,
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors": 9350798360,
+          "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized/resolve/79d823a994650dd1d9ba3222f2950a4cc088570a/qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors": 7256791144,
+          "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-LoRA-v0.1/resolve/63a5339deed64c829baef5600c8c199c64d18a58/chatrlabs-omni-turbo-8step-fp32.safetensors": 671148320
+        }
+      }
+    }
+  ]
+}
