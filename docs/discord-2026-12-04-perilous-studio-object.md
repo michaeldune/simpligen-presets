@@ -1,0 +1,7 @@
+There's no dedicated object slot in the Video Studio (Products from Product Studio only feed the product recipes), but your idea works: make it a character.
+
+**1. Cast the object as a character.** Make a new character with "Upload your own" and a clean photo of the object, and in its Description write what it is ("a small teal enamel teapot with orange polka dots, a brass lid and a black handle"). Add it to the clip's cast with the people and @ it in the shot: "@Rosa tosses @Teapot underarm to @Sam, who catches it". I tested exactly that on MiniMax H3 just now: 2 of 2 takes kept the real teapot (colour, dots, lid, handle), she threw it, he caught it, and it never grew a face. The Studio describes every cast member to H3 as "the person in Picture N", so it's a bit of a hack, but H3 drew it as an object both times. It also uses one of the cast slots. Tip: give the shots a line each ("Catch, Sam!" / "Got it!"). With no dialogue H3 mumbled made-up words over the clip; with the lines it said only those.
+
+**2. Put the object in the start image.** Make a still of the scene with your character already holding the object (an image edit card with both pictures, e.g. Qwen Image 2.1 Edit), give the clip that still as its start image, and write the throw in the shot. H3 opens on that exact picture.
+
+**3. Make the shot on the Generate page.** The MiniMax H3 Reference to Video card takes up to 9 reference pictures and you write the whole prompt yourself ("<Picture 2> is the teapot she throws"), then bring the finished video into your film as an imported clip.
