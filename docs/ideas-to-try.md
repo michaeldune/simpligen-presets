@@ -43,6 +43,10 @@ until about 12-13, so anything that needs an app or engine change waits until th
 18. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
 19. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
 
+**Standing habits (not one-off tasks)**
+- Film our Studio packs when a Studio release changes how clips render (65); log every studioPreview push here until
+  it is filmed and public (66).
+
 **Parked until something changes**
 20. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
     StudioYebisu speed-up (62): RTX 50 parts and engine work, a note for Shar after 12-13.
@@ -809,6 +813,23 @@ Not added from this sweep:
 - Already settled: compressed Inkling-2-Mini (item 40 is done).
 - Not packs: Artegra Enhancer (Windows app), Vivix (API), OpenMotion, a Krea 2 editorial post, Seedream faces, and
   the Claude, plugin and scraping posts.
+
+### From the Video Studio fixes (2026-12-05)
+
+Two bugs today were found by users, not by us: saddypadaddy hit "Continue the movement" failing on every community
+H3 R2V card (missing `guide_tail` nodes, fixed in db4ea4e), and eXBonez could not pick TriPrism because it, Sulphur 3
+and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed and made public the same day).
+
+65. **Film our Studio packs when Shar ships a Studio feature.** The day a Video Studio release adds or changes a way
+    of rendering (a new link type, cast handling, a new shot mode), film one short clip on that feature for each of
+    our Studio packs, or at least one card per graph shape, and fix what fails before users find it. Use the
+    three-clip film (T2V with a line, motion R2V, frame-continue I2V with a line) and the checks in
+    `F:\Claude-Work\simpligen-1973-20261205\` (`motion_cut.py`, `match_start.py`, `strip3.py`, `transcribe.py`,
+    `vad_check.py`). About 10 minutes of renders per pack.
+66. **Put "film it" on this list after every studioPreview push.** When a pack goes into the Studio in preview, add a
+    one-line entry here naming the pack, the version and the push date, and remove it when the pack is filmed and
+    public. Preview cards are visible only to Michael's and Shar's accounts, so a forgotten one is invisible to
+    everyone else and nobody reports it.
 
 ## Done / dropped
 
