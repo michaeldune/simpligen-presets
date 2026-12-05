@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-sulphur3-pack",
   "name": "MiniMax H3 (Sulphur 3)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "SulphurAI",
   "nsfw": true,
   "description": "Model format: W4A8 (4-bit weights, group size 16) with ConvRot. Steps: 20 by default.\n\nSulphur 3 for MiniMax H3: SulphurAI's uncensored finetune on the FL2VA base, in the author's 11.4 GB W4A8 file. Text to video, image to video and reference to video on Euler at 20 steps, CFG 1. Slower than the turbo checkpoints, but in our image-to-video test it held the camera steadiest and came out the sharpest. A download of its own, separate from the 10Eros packs.",
@@ -44,7 +44,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -355,7 +354,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -674,7 +672,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
