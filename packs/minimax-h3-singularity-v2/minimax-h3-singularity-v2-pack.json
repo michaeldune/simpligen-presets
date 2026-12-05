@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-singularity-v2-pack",
   "name": "Community — MiniMax H3 (Singularity v2)",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "WarmBloodAban (AIGC-Singularity)",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -46,7 +46,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -360,7 +359,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -682,7 +680,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
@@ -1029,7 +1026,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
