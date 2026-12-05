@@ -12,7 +12,8 @@ until about 12-13, so anything that needs an app or engine change waits until th
 **Do next (cheap: a model or LoRA swap into graphs we already ship)**
 1. **Chatr Uncensored Omni and Krea2 Noct (55).** BUILT and committed 2026-12-04 (not pushed):
    `krea2-finetunes` 1.6.0 and the new `qwen-image-21-chatr-omni` pack (see item 55).
-2. **LightX2V H3 Turbo Fusion (56).** One file that may cover three turbo packs we ship; A/B on the existing graphs.
+2. **LightX2V H3 Turbo Fusion (56).** TESTED 2026-12-04: no t2v/i2v card (Ref2VA-only); as R2V, Lite 4-step is 27%
+   faster than Pika Flex R2V at the same quality. BUILT and committed as a fourth Pika Flex card (see item 56).
 3. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
    Look at the Qwen pose skill (60) first.
 4. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
@@ -741,6 +742,19 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     TriPrism (11-27: no faster, softer). On stock H3 it may do the job of three turbo packs we ship
     (`minimax-h3-turbo-accelerated`, `minimax-h3-pika-flex`, `minimax-h3-turbo-larryvrh`): A/B against them at their
     own step counts, on faces, motion and the spoken line.
+    - TESTED 2026-12-04 (`F:\Claude-Work\h3-turbo-fusion-20261204\FINDINGS.md`, 90 clips, 480p 5 s, two seeds):
+      no t2v/i2v card. It is a Ref2VA-only LoRA (the `pruned/` files match our Ref2VA int8 base), so our FL2VA
+      t2v/i2v turbo cards cannot load it, and on the Ref2VA base it is softer than all three packs. A control showed
+      that is the base, not the LoRA: Pika Flex R2V with no references is just as soft. The spoken line was right on
+      every arm. Lite 4-step is 27% faster than Pika Flex on the same base (51 s against 70 s) at about the same
+      sharpness, so it is a candidate only for the Pika Flex R2V card. 8-step files are slower than everything we
+      ship. The int8 copy is pickled Diffusers shards with no licence: not usable.
+    - R2V A/B with reference pictures, same evening (12 clips, Lite 4-step against the store Pika Flex R2V card):
+      27% faster (56 s against 77 s), the same identity hold (one and two people), the same lines and motion,
+      slightly sharper; it framed the solo shot looser than asked. Michael: add it beside Pika Flex R2V, in the
+      Video Studio. BUILT and committed 2026-12-04 (not pushed): `minimax-h3-pika-flex` 1.1.0, card
+      `minimax-h3-turbo-fusion-r2v` with `shotModes: ["r2v"]` + `studioPreview`; generated twice from the installed
+      card (57-60 s, line exact). After the push: film it in the Studio, then drop `studioPreview`.
 57. **Pruna decoder-free heads (DWD)** (HF `PrunaAI/P-Q-Image-2.1-DWD` and `P-Flux-2-Klein-4B-DWD`; Pruna tweet, 12-02).
     A 0.98B head writes the last step straight to pixels, with no VAE decode: Qwen 2.1 Turbo up to 1.16x faster and
     24 GB less memory at 2K, Klein 4B 1.35x faster end to end, editing kept, "finest textures slightly softer". It is
