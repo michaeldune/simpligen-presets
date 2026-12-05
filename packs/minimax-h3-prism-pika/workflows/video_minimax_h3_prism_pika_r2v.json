@@ -567,5 +567,59 @@
     "_meta": {
       "title": "Frame Length"
     }
+  },
+  "sgopt_guide_tail__load": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "{{guide_tail}}"
+    },
+    "_meta": {
+      "title": "Scene guide tail (previous scene)"
+    }
+  },
+  "sgopt_guide_tail__components": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "sgopt_guide_tail__load",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Scene guide tail frames + sound"
+    }
+  },
+  "sgopt_guide_tail__addguide": {
+    "class_type": "MiniMaxH3AddGuide",
+    "inputs": {
+      "positive": [
+        "h3_conditioning",
+        0
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "audio_vae": [
+        "h3_audio_vae",
+        0
+      ],
+      "latent": [
+        "h3_conditioning",
+        1
+      ],
+      "image": [
+        "sgopt_guide_tail__components",
+        0
+      ],
+      "audio": [
+        "sgopt_guide_tail__components",
+        1
+      ],
+      "frame_idx": 0
+    },
+    "_meta": {
+      "title": "Anchor previous scene tail"
+    }
   }
 }

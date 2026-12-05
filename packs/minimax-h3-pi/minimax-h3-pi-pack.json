@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-pi-pack",
   "name": "Community — MiniMax H3 (pi-H3 2-Step)",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minComfyuiVersion": "v0.45.0",
   "author": "Lakonik (pi-H3 adapters and ComfyUI-piFlow)",
   "nsfw": false,

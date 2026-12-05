@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-10eros-v1-pack",
   "name": "MiniMax H3 (10Eros Max 1.0)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "TenStrip",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\n10Eros Max 1.0 for MiniMax H3: TenStrip's mix of beta5, beta7 and Sulphur 3 on a hybrid FL2VA base, turbo built in, 22.9 GB INT8 HQ. Text to video, image to video, reference to video and two 768p two-pass cards, on LCM at 8 steps. The author made it for explicit animation and suggests plain H3 for anything else. Runs dense rather than the author's sparse attention; the card text says why. A separate download from the beta5, beta6 and beta7 fix1 packs.",
