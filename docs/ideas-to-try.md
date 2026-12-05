@@ -752,9 +752,10 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     - R2V A/B with reference pictures, same evening (12 clips, Lite 4-step against the store Pika Flex R2V card):
       27% faster (56 s against 77 s), the same identity hold (one and two people), the same lines and motion,
       slightly sharper; it framed the solo shot looser than asked. Michael: add it beside Pika Flex R2V, in the
-      Video Studio. BUILT and committed 2026-12-04 (not pushed): `minimax-h3-pika-flex` 1.1.0, card
+      Video Studio. BUILT and pushed 2026-12-04 (27b3609): `minimax-h3-pika-flex` 1.1.0, card
       `minimax-h3-turbo-fusion-r2v` with `shotModes: ["r2v"]` + `studioPreview`; generated twice from the installed
-      card (57-60 s, line exact). After the push: film it in the Studio, then drop `studioPreview`.
+      card (57-60 s, line exact). FILMED in the Studio 2026-12-05 (one Rosa clip, 480p 5 s: medium framing held,
+      identity held, line word exact, 93 s). 1.1.1 drops `studioPreview` to make it public (2050c4b).
 57. **Pruna decoder-free heads (DWD)** (HF `PrunaAI/P-Q-Image-2.1-DWD` and `P-Flux-2-Klein-4B-DWD`; Pruna tweet, 12-02).
     A 0.98B head writes the last step straight to pixels, with no VAE decode: Qwen 2.1 Turbo up to 1.16x faster and
     24 GB less memory at 2K, Klein 4B 1.35x faster end to end, editing kept, "finest textures slightly softer". It is
