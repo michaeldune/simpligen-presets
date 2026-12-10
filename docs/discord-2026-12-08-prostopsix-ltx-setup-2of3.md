@@ -1,0 +1,7 @@
+**How much RAM it really uses.** I logged memory once a second while one 8-second Multi-Reference clip rendered, first at 720p and then at 1080p. My PC already had about 20 GB in use (Windows plus the apps I keep open) before each render, so a cleaner PC starts lower.
+
+- **720p (1280x704):** RAM in use went from 20.9 GB to a peak of 29.8 GB, so about 9 GB for the render. Free RAM dropped to 1.3 GB for a few seconds at the final decode. Graphics memory peaked at 11.6 GB. Time: 6 min 22 s, including loading the model.
+- **1080p (1920x1088):** it does run on a 12 GB card. RAM went from 20.3 GB to 30.8 GB, about 10.5 GB for the render, and free RAM fell to 0.3 GB at the final decode. Graphics memory 11.9 GB. Time: 34 minutes for the one clip.
+- **The page file:** very little was actually written to it. Its use grew by about 1.4 GB at 720p and 0.6 GB at 1080p. But the memory Windows had to reserve for the render grew much more than the RAM it used: about 14 GB at 720p and 16.5 GB at 1080p. Windows counts reserved memory against RAM plus page file, so a small or switched-off page file can stop a render with an out-of-memory error even when RAM looks free. In short: the render does not live in the page file, but keep the page file on and large. The docs give the sizes (32 GB initial, 64 GB maximum): <https://www.simpligen.io/docs/troubleshooting/page-file>
+
+Each figure is one run on my PC, with "Reduce system RAM usage" on and "Balanced VRAM Mode" and "Low Memory Mode" both off.
