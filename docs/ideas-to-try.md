@@ -10,8 +10,10 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 until about 12-13, so anything that needs an app or engine change waits until then.
 
 **Do next**
-1. **CodecOPSD on our R2V cards (67).** Up to 3.4x faster R2V on a 12 GB card, on the same Pika Flex R2V graph we
-   ship. Test in vanilla ComfyUI first. The code licence is research-only, so settle that before any public card.
+1. **CodecOPSD on our R2V cards (67).** Tested 12-10 in vanilla: 3.6x faster when a reference video is attached
+   (our R2V cards accept up to 3), no gain with pictures only; same on PRISM and Midnight. Michael emailed the
+   authors and messaged Shar on 12-10 (licence, engine install, card shape); waiting on both before a card.
+   See item 67.
 2. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
    Look at the Qwen pose skill (60) first.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
@@ -867,6 +869,28 @@ and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed an
       authors and Shar before shipping; a local test is fine.
     - First test: vanilla ComfyUI, their `CodecOPSD_anime_karate_flex6` Standard workflow against the stock template
       at 480p, then two of our own R2V test prompts (identity, a spoken line). Ask Michael before installing the node.
+    - **Tested 2026-12-10** (`F:\Claude-Work\codecopsd-r2v-20261210\FINDINGS.md`; vanilla v0.45.0, 4070 Ti
+      12 GB, 31 GB RAM, one seed per case):
+      - Their karate example (2 pictures plus a reference video, 832x480): stock 597/589 s end to end (denoise 507/501
+        s), Standard 172/159 s (121/115 s): 3.6x end to end, 4.3x denoise. Extra 81 s (7.3x); Extreme 43 s (13.8x),
+        but it flickers about 4x more on a static wall.
+      - Our picture-only R2V prompts (Anastasia and the lighthouse keeper, 864x480, one picture and one line):
+        Standard was 0% to 12% slower than stock (91 vs 91 s, 98 vs 87 s). Pruning drops only 6-8% of the tokens,
+        because the output video is most of them, and the node enlarges the picture to a 1024 px short edge.
+      - Extra was 1.75x faster on both (51 and 53 s), but that comes from Sage, Sol-Attn, TAEH3 and the Sol VAE, not
+        from CodecOPSD. Test those parts alone, without the research-only code, if we want that speed.
+      - Quality the same in every arm: identity held at native pixels, both lines word for word (Whisper, not heard by
+        ear), loudness within 0.4 dB. Silent-audio training cost no dialogue here.
+      - RAM: every arm, stock included, used all the free RAM; graphics memory peaked at 11.4-11.7 GB.
+      - It matters for any R2V job with a reference video: 48 of our R2V manifests accept 0-3
+        (`acceptsReferenceVideos`). A video makes stock about 6.5x slower than one picture (593 vs about 90 s), and
+        CodecOPSD cuts that by 3.6x.
+      - Most jobs, and every Video Studio clip, are picture-only, and a card cannot switch nodes depending on
+        whether a video is attached. So the shape is a separate R2V-with-reference-video card, or a CodecOPSD
+        version beside the existing R2V, after the licence talk with the authors and Shar.
+      - Same day on PRISM DMAD PDMD and Midnight (each card's own chain plus the CodecOPSD LoRA): karate 742 to
+        178 s (4.2x) and 790 to 205 s (3.8x); pictures only 3-14% slower. Same picture and both lines word for
+        word, so it is not tied to the Pika Flex base.
 68. **H3 prompt extender** (HF `Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend`, Apache-2.0; hiwise_aigc tweet,
     12-05). Gemma 4 12B fine-tuned (plus an abliterated twin) to turn a short idea into a full H3 prompt with camera,
     sound, first/last frames and reference numbering. One set of weights for FL2VA (t2v, i2v, first-last) and
