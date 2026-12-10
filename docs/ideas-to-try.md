@@ -3,22 +3,22 @@
 Running backlog. Each entry: what to try, why, rough cost, source. Move an entry to "Done / dropped" with the
 result when it is settled.
 
-## Priority order (2026-12-04)
+## Priority order (2026-12-10)
 
 Ranked first to last. Numbers are the item numbers below; unnumbered sections are named. Ranking weighs what it does
 for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine. Sharmystic is away
 until about 12-13, so anything that needs an app or engine change waits until then.
 
-**Do next (cheap: a model or LoRA swap into graphs we already ship)**
-1. **Chatr Uncensored Omni and Krea2 Noct (55).** BUILT and committed 2026-12-04 (not pushed):
-   `krea2-finetunes` 1.6.0 and the new `qwen-image-21-chatr-omni` pack (see item 55).
-2. **LightX2V H3 Turbo Fusion (56).** TESTED 2026-12-04: no t2v/i2v card (Ref2VA-only); as R2V, Lite 4-step is 27%
-   faster than Pika Flex R2V at the same quality. BUILT and committed as a fourth Pika Flex card (see item 56).
-3. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
+**Do next**
+1. **CodecOPSD on our R2V cards (67).** Up to 3.4x faster R2V on a 12 GB card, on the same Pika Flex R2V graph we
+   ship. Test in vanilla ComfyUI first. The code licence is research-only, so settle that before any public card.
+2. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
    Look at the Qwen pose skill (60) first.
-4. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
+3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
    Micro, PH3-Manga, H3-Remix.
-5. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
+4. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
+5. **H3 prompt extender (68):** read Wuli-art's comparison page, then one A/B against prompts from our
+   minimax-h3-prompt skill before deciding on a card.
 
 **New cards (a day or so each)**
 6. **MOSS add-ons (46):** 4-step distill and CharRef.
@@ -26,40 +26,54 @@ until about 12-13, so anything that needs an app or engine change waits until th
 8. **Multi-shot H3 face refine (53)**: open the RunningHub workflow first; fixes clips with cuts.
 9. **Pruna DWD heads (57)**: one crop test against the 11-23 pixel-head verdict before anything else.
 10. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
+11. **Side-by-side character swap (70)**: one 8 s piece on 12 GB, no chaining, against our Character Swap pack.
 
 **Long clips and music video (one session, they overlap)**
-11. **TimelineDirector card design (24, step d)**, with the Context-Loop check (35). Tested working 2026-09-26;
-    weigh it against the MV Chain and Continue Clip cards shipped since.
-12. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
-13. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
+12. **Long-clip card.** Kijai's sequential context windows (69) are core ComfyUI, so a card would need no custom
+    nodes; test them as soon as the engine has them, against the TimelineDirector design (24, step d) and the
+    Context-Loop check (35). TimelineDirector was tested working 2026-09-26; weigh both against the MV Chain and
+    Continue Clip cards shipped since.
+13. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
+14. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
     about a third.
-14. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder.
+15. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder. Derivative Work's sources (74) go
+    in the same reading.
 
 **Small tests and reading (fit between bigger jobs)**
-15. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
-16. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
-    and H3 add-on lists (31, 32), unread saves (34).
-17. Audio tools: Splitsies (54), LibriVox character voices (64).
-18. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
-19. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
+16. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
+17. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
+    and H3 add-on lists (31, 32), unread saves (34), direction and style references (74).
+18. Audio tools: Splitsies (54), LibriVox character voices (64).
+19. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
+20. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
+21. Anime framing by cropping wide renders (73): a tutorial idea, not a card.
 
 **Standing habits (not one-off tasks)**
 - Film our Studio packs when a Studio release changes how clips render (65); log every studioPreview push here until
   it is filmed and public (66).
 
+**Waits on an engine update (Shar is back about 12-13)**
+22. The engine is ComfyUI v0.46.2. Kijai's sequential context windows (69) and Ideogram 4.6 need a newer one;
+    StudioYebisu's speed-up (62) is RTX 50 parts plus engine work, a note for Shar.
+
 **Parked until something changes**
-20. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
-    StudioYebisu speed-up (62): RTX 50 parts and engine work, a note for Shar after 12-13.
-21. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38): waits for a ComfyUI port. H3 Planner (23):
-    only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes design, app side).
-22. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+23. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
+    TriPrism TurboFusion Tiny W4A8 (71): only if low-RAM users ask.
+24. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
+    port. H3 Planner (23): only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes
+    design, app side).
+25. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
 
 **Settled since the 2026-11-30 list (entries not moved yet):**
 - Shipped: FLUX 3 Klein Outpaint (39, `flux3-klein-outpaint` 1.0.0), H3-Image clean-up (42, `minimax-h3-image-open`
-  1.3.0), LTX2.5 Realism Remix (49, 1.0.1, public in the Video Studio), Ming-Image 0.2 (41, `ming-image` 1.1.0).
+  1.3.0), LTX2.5 Realism Remix (49, 1.0.1, public in the Video Studio), Ming-Image 0.2 (41, `ming-image` 1.1.0),
+  Chatr Omni and Krea2 Noct (55, `qwen-image-21-chatr-omni` 1.0.0 and `krea2-finetunes` 1.6.0), Turbo Fusion R2V
+  Lite (56, `minimax-h3-pika-flex` 1.1.1, public in the Video Studio).
 - Tested, no change: H3 text-encoder swap (40). H3 Style Transfer (44) needs no card: it works as a user LoRA on the
   r2v cards.
-- Not a backlog item, shipped: pi-H3 1.5 (`minimax-h3-pi` 1.2.0).
+- Not backlog items: pi-H3 1.5 shipped (`minimax-h3-pi` 1.2.0); S3 x 10Eros merge tested 12-09, no pack; H3 Midnight
+  V3.2_B tested 12-04, no gain; Sulphur 3, 10Eros v1, TriPrism and Singularity v2 public in the Video Studio after
+  the "Continue the movement" fix (db4ea4e).
 
 **Settled since written, moved to "Done / dropped" 2026-11-30:** Ray Krea2 (shipped in krea2-art-styles, 2026-11-06),
 Singularity v2 (pack `minimax-h3-singularity-v2`), DaSiWa v4 (pack shipped, v5 since), HyperFlow (25, pack
@@ -830,6 +844,87 @@ and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed an
     one-line entry here naming the pack, the version and the push date, and remove it when the pack is filmed and
     public. Preview cards are visible only to Michael's and Shar's accounts, so a forgotten one is invisible to
     everyone else and nobody reports it.
+
+### From the Karakeep sweep (2026-12-10, bookmarks 12-04 evening to 12-09)
+
+67. **CodecOPSD: faster H3 reference-to-video** (Adobe Research and University of Virginia; tweets from
+    eternityspring 12-07 and superfang119 12-06). LoRA on HF `HikariDawn/CodecOPSD-H3-Ref2VA` (2.6 GB, MiniMax H3
+    Community License); code and ComfyUI nodes on GitHub `Kiteretsu77/CodecOPSD` (main @ c714689, `comfyui/` folder,
+    Windows since 12-03). It re-encodes each reference with H.264 on the CPU, drops the tokens the codec spends
+    nothing on (about 70% of them), and the LoRA keeps the quality on what is left.
+    - It swaps two nodes in ComfyUI's Pika H3 Flex Reference to Video template, the graph our Pika Flex R2V cards
+      already use: an encode node with codec pruning, and a CodecOPSD LoRA node.
+    - Their numbers on a 12 GB laptop RTX 5070 Ti with 32 GB RAM, 480p, 124 frames: template 796 s, Standard 235 s
+      (3.4x), Extra Accelerated 141 s (adds TAEH3 encode and Sol-VAE decode), Extreme 84 s (adds pi-H3 2-step,
+      for drafts, less stable). Extra needs ComfyUI v0.44 or newer and Extreme v0.45; the engine is v0.46.2.
+    - The gain grows with more and longer references (up to 8.4x with three reference videos). An H3-Image version
+      exists too (since 12-08), about 2x faster with many reference pictures.
+    - Catches: minimum 32 GB of CPU memory (we have 31); it changes the reference sizes (videos at the output size,
+      pictures at a short edge of 1024-2048), which costs RAM; the node pip-installs its own codec reader and pins
+      imageio-ffmpeg 0.7.0; superfang119 says the LoRA was trained on silent audio, so check dialogue and sound.
+    - **Licence:** the LoRA follows the H3 licence, but the code is research-only, and commercial use needs a
+      separate licence from the authors. A public card would make every SimpliGen user run that code. Ask the
+      authors and Shar before shipping; a local test is fine.
+    - First test: vanilla ComfyUI, their `CodecOPSD_anime_karate_flex6` Standard workflow against the stock template
+      at 480p, then two of our own R2V test prompts (identity, a spoken line). Ask Michael before installing the node.
+68. **H3 prompt extender** (HF `Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend`, Apache-2.0; hiwise_aigc tweet,
+    12-05). Gemma 4 12B fine-tuned (plus an abliterated twin) to turn a short idea into a full H3 prompt with camera,
+    sound, first/last frames and reference numbering. One set of weights for FL2VA (t2v, i2v, first-last) and
+    Ref2VA, with a ComfyUI workflow for each, in BF16, FP8 and Int8. It runs before H3's own text encoder, so on
+    12 GB it must unload before H3 loads (the tweet's 8 GB card took 20 min for the whole workflow). Their demo page
+    compares raw prompts, stock Gemma 4, MiniMax's official prompt enhancer, the lightx2v rewriter and theirs.
+    Read that first, then A/B it against prompts written with our minimax-h3-prompt skill. If it wins, the choice is
+    between a card option and a note for Shar (the app has its own prompt help). Gemma4 Creative (Reddit r/comfyui,
+    12-08) is the same idea as an Ollama system prompt, not trained; skip it.
+69. **Kijai's sequential context windows for long H3 clips** (ComfyUI PR #17993, merged as 4fecde5; sep_is_heim
+    tweet, 12-06). The MiniMax H3 Context Windows node gets `sequential_steps` and `carry_frames`: for the first
+    steps each window is sampled in turn and holds the last frames and audio of the one before, then the rest run
+    jointly. Kijai's tests: 60 s and 3 min single-prompt shots with no cuts at the joins, and one prompt per window
+    (`split_conds_to_windows`) with each action in its window. No extra models and no custom nodes. Related merged
+    PRs: #17989 (slice the reference video per window), #18298 (lower H3 peak VRAM), #18317 (sparse attention on
+    references only). Checked 2026-12-10: the engine's `comfy/context_windows.py` (v0.46.2) has none of it, so this
+    waits on an engine update. Then test a 30 s single-take clip at 480p and weigh it against TimelineDirector (24).
+70. **Side-by-side character swap** (GitHub `LucianoCirino/h3-side-by-side-chain`, 12-05). No character LoRA, no
+    masking: the original video sits pinned in a strip at the top of a 1472x1280 canvas (noise mask 0), H3 draws
+    the swapped character below while copying its motion and camera, and only the bottom is kept. The prompt
+    describes both halves with timestamps. Long videos chain through Geiru Context (the last 22 latent frames,
+    needs Geiru PR #10 from 12-01) and Keystone against darkening; those save latents to disk, so the chain is not
+    packable (as with item 9). A single piece uses core nodes, VHS and KJNodes. 16 GB RTX 5070 Ti: 10-16 min per
+    8 s piece, lcm 6 steps with Pika Flex FL2VA. Test one piece on 12 GB against our Character Swap pack.
+71. **TriPrism TurboFusion Tiny W4A8** (SD_Tutorial tweet, 12-06): OliviaRossi's file
+    `Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_h3tiny17b_w4a8_mixed.safetensors`, about 10 GB.
+    The int8 Tiny was tested 11-27 (6-13% faster, softer, no pack) and W4A8 drifted on DaSiWa, so this is only worth
+    one test if users with little RAM ask. A reply under the tweet calls these merges slop.
+72. **SANA-Video 2.5** (GitHub `NVlabs/Sana`, 12-05): 16B text-to-video with synchronized stereo audio, 768p, up
+    to 15 s, with 4- and 8-step models; their table puts the 8-step ahead of LTX-2.5 distilled. No ComfyUI support
+    for it yet: NVlabs' ComfyUI nodes cover only the image models, and frutiemax92's `feature_sana` branch is image
+    SANA on stock nodes, with no PR open. Weights licence not checked. Wait for a port, as with T3-Video (38).
+73. **Anime framing from wide renders** (tazmannner tweet, 12-04). Render extra-wide or extra-tall H3 frames, then
+    crop and pan in the edit, splitting characters, foreground and background into layers; no pans in the prompt.
+    The workflow is not published. A tutorial idea; the LTX 2.5 Alpha-Gen matte could make the layers.
+74. **Direction and style references** (reading, licences not checked):
+    - Derivative Work (GitHub org, 12-08): 14 repos with the lyrics, prompts, shot lists and render code behind
+      weekly AI music videos; code MIT, media CC BY-NC-SA. Read with item 58 against our music-video pipeline.
+    - Melies cinematic techniques (melies.co, 12-06): 424 camera, lighting and editing techniques, each with a
+      prompt. Vocabulary for the ai-filmmaker-director and minimax-h3-prompt skills.
+    - Odysseus (GitHub `shihaanhussain/odysseus`, 12-07): about 4,800 animation and image styles, each with a prompt,
+      negative prompt and video plan, installable as a skill. Compare with the artist-tag reference before using.
+
+Not added from this sweep:
+- Reddit posts known by title only. Reddit answered every read with its "blocked by network security" page
+  (HTTP 403): the Browser pane, agent-reach's public route and its browser route (2026-12-10). Worth reading when
+  one can be opened:
+  - r/comfyui `1yd6ctz` "I benchmarked every 8-step MiniMax H3 merge": compare with our merge tests (TriPrism,
+    S3 x 10Eros, Hybrid, PRISM).
+  - r/comfyui `1ycr3p2` "H3 Continuity Studio v2.2, biggest update so far": a long-clip tool, for item 12.
+  - r/StableDiffusion `1yfddj4` "Use character sheet pose with image edit models": for the pose card (51, 60).
+  - r/aifilmmaking `1yf7um9` "Writing a full shot list before generating": prompt and skill reading (16).
+  - r/StableDiffusion `1ya9l56` "Character swaps with H3, no LoRAs, no Viggle": the post for item 70.
+  - Not SimpliGen: r/claudeskills `1yfeuqq` (Librarian skill), r/ObsidianMD `1yf34n9` (a plugin).
+- Already covered: pi-H3 (no change on HF since 1.5, which we ship).
+- Not packs: the three.js cinematic skill and tornado post, a prompting guide, glass-design and blueprint skills,
+  a Qwen4 35B language model, Open Sourcebook, Conduit for Hermes, InvokeAI 7, a Bitcoin Seinfeld video, and the
+  12-08 hermesagent watchdog alert.
 
 ## Done / dropped
 
