@@ -14,8 +14,9 @@ until about 12-13, so anything that needs an app or engine change waits until th
    (our R2V cards accept up to 3), no gain with pictures only; same on PRISM and Midnight. Michael emailed the
    authors and messaged Shar on 12-10 (licence, engine install, card shape); waiting on both before a card.
    See item 67.
-2. **H3-Image Pose Transfer LoRA (51)**, a new edit card in `minimax-h3-image-open` on the Character Swap template.
-   Look at the Qwen pose skill (60) first.
+2. **H3-Image Pose Transfer LoRA (51)**: built and tested on 12-10 as `minimax-h3-image-open` 1.4.0. Pose taken in
+   18 of 18 runs, with identity and outfit held. Verdict: ship, with the LoRA from the Z4z3 mirror (Michael, 12-10).
+   Not pushed yet. See item 51.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
    Micro, PH3-Manga, H3-Remix.
 4. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
@@ -717,6 +718,31 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     Two pictures: Picture 1 is the pose, Picture 2 the person and background; no trigger word, fixed instruction "Put
     the person/character from Picture 2 into the reference pose shown in Picture 1. Preserve the background from
     Picture 2." A "Pose Transfer" edit card beside Character Swap; the H3-Image route to the parked VNCCS pose plan.
+    - **Route (12-10):** this is the best fit for a card. It is one LoRA on the H3-Image graph we already ship, and it
+      takes any pose picture: a photo, a stick figure or a doll from our pose gallery. Item 60 (GitHub
+      `Arekejoker/qwen21-nsfw-pose-skill`) is an agent skill, not a card: author prompts, an NSFW LoRA and the same
+      VNCCS doll poses our `qwen-image-21-pose-studio` card already uses. The parked VNCCS plan stays parked. Reddit
+      `1yfddj4` ("Use character sheet pose with image edit models"): title only, not read.
+    - **Source:** the author's repo was no longer public on 12-10 (the API refuses it, and the user page lists no
+      models). The only public copy is the mirror `Z4z3/Minimax-H3-Image-Pose-Transfer-Lora` (commit fade097),
+      and the card pins that. File `minimax-h3-image_pose-transfer_v2.safetensors`: 298 MB, rank 32, trained with
+      fizgig on H3-Image at 1024 px, 40 epochs. Author workflow: LoRA at 1.0, 6 steps, cfg 1, lcm/simple, both
+      pictures at 4 MP.
+    - **Built 12-10:** `minimax-h3-image-open` 1.4.0, card "MiniMax H3-Image Pose Transfer", 7th in the pack.
+      Picture 1 is the person (so a saved character fills it) and Picture 2 is the pose; the workflow swaps them back
+      into the trained order. The person picture sets the output size. No `sizes` block (existing pack). Preview: a
+      new subject, a forest ranger with her arms raised. Not pushed. The test copy `h3imagepose-test-pack` is
+      installed in SimpliGen.
+    - **Tested 12-10 in SimpliGen**, 18 runs with an empty prompt (`F:\Claude-Work\h3-image-pose-transfer-20261210\FINDINGS.md`):
+      - Pose taken 18 of 18. People: photos of four women and a man, and an anime character. Poses: seven gallery
+        dolls including a side kick and a high kick, a stick figure, and a photo of another woman in a yellow
+        leotard.
+      - Face, hair, clothes and background held 18 of 18. The leotard never carried over (0 of 3).
+      - Dropped: a held lantern 2 of 2 (both poses needed that hand), a backpack strap 1 of 3, a sleeve patch 2 of 2.
+        One seed turned a neutral face into a smile.
+      - About 60-80 s per picture at about 4 MP.
+      - **Verdict: ship.** Michael decided on 12-10 to keep the Z4z3 mirror as the download source (Apache-2.0
+        allows it), with the URL pinned to commit fade097 and the SHA256 in the pack checksums.
 52. **Kandinsky ImageSR 2.0 Prune 2.7B** (HF `lvladikov/Kandinsky-ImageSR-2.0-Prune-2.7B`, R@aiaicreate tweet,
     11-30). Pruned and distilled version of the upscaler in our `kandinsky-sr-upscale` pack: claims about 44% less
     weight VRAM and 16% faster per image at the same 2x/4x detail. The model shape changed, so it ships its own

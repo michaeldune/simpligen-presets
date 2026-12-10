@@ -1,0 +1,282 @@
+{
+  "sg_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load MiniMax H3-Image"
+    }
+  },
+  "sg_pose_lora": {
+    "inputs": {
+      "model": [
+        "sg_unet",
+        0
+      ],
+      "lora_name": "minimax-h3-image_pose-transfer_v2.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Pose Transfer LoRA v2 (fixed, 1.0)"
+    }
+  },
+  "simpligen_lora_1": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "sg_pose_lora",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    }
+  },
+  "sg_te": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load H3 text encoder (32B nvfp4)"
+    }
+  },
+  "sg_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load H3-Image VAE"
+    }
+  },
+  "sgopt_ref_image_1__load": {
+    "inputs": {
+      "image": "{{ref_image_1}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 1 (the person)"
+    }
+  },
+  "sgopt_ref_image_1__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 4.0,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 (the person) at 4 MP"
+    }
+  },
+  "sgopt_ref_image_1__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__scale",
+        0
+      ],
+      "resize_type": "scale to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 (the person) to a multiple of 32"
+    }
+  },
+  "sgopt_ref_image_2__load": {
+    "inputs": {
+      "image": "{{ref_image_2}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 2 (the pose)"
+    }
+  },
+  "sgopt_ref_image_2__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 4.0,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 (the pose) at 4 MP"
+    }
+  },
+  "sgopt_ref_image_2__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__scale",
+        0
+      ],
+      "resize_type": "scale to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "area"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 (the pose) to a multiple of 32"
+    }
+  },
+  "sg_size": {
+    "inputs": {
+      "image": [
+        "sgopt_ref_image_1__fit",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Person picture size (sets the output)"
+    }
+  },
+  "sg_brief": {
+    "inputs": {
+      "value": "Put the person/character from Picture 2 into the reference pose shown in Picture 1.\n\nPreserve the background from Picture 2."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Pose transfer instruction (the LoRA's own wording)"
+    }
+  },
+  "sg_request": {
+    "inputs": {
+      "string_a": [
+        "sg_brief",
+        0
+      ],
+      "string_b": "{{prompt}}",
+      "delimiter": "\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Instruction + your notes"
+    }
+  },
+  "sg_cond": {
+    "inputs": {
+      "clip": [
+        "sg_te",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ],
+      "prompt": [
+        "sg_request",
+        0
+      ],
+      "width": [
+        "sg_size",
+        0
+      ],
+      "height": [
+        "sg_size",
+        1
+      ],
+      "images.image_1": [
+        "sgopt_ref_image_2__fit",
+        0
+      ],
+      "images.image_2": [
+        "sgopt_ref_image_1__fit",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ImageConditioning",
+    "_meta": {
+      "title": "MiniMax H3 Image Conditioning (pose first, person second)"
+    }
+  },
+  "sg_neg": {
+    "inputs": {
+      "conditioning": [
+        "sg_cond",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative (zeroed)"
+    }
+  },
+  "sg_ksampler": {
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "positive": [
+        "sg_cond",
+        0
+      ],
+      "negative": [
+        "sg_neg",
+        0
+      ],
+      "latent_image": [
+        "sg_cond",
+        1
+      ],
+      "seed": {{seed}},
+      "steps": 6,
+      "cfg": 1.0,
+      "sampler_name": "lcm",
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (6 steps, cfg 1, lcm)"
+    }
+  },
+  "sg_decode": {
+    "inputs": {
+      "samples": [
+        "sg_ksampler",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "sg_save": {
+    "inputs": {
+      "images": [
+        "sg_decode",
+        0
+      ],
+      "filename_prefix": "minimax_h3_image_pose_transfer"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save"
+    }
+  }
+}

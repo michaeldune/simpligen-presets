@@ -1,13 +1,13 @@
 {
   "id": "minimax-h3-image-open-pack",
   "name": "Community — MiniMax H3-Image (open weights)",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "addedAt": "2026-11-11",
   "author": "michaeldune",
   "nsfw": false,
   "editCapable": true,
   "minComfyuiVersion": "v0.45.0",
-  "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nMiniMax's open-weight H3-Image model: text to image at 4 or 16 megapixels and editing with up to four pictures at 4 or 16 megapixels, through a built-in prompt writer, plus a five-view character sheet from one picture and a character swap that puts your character in place of one person in a picture. Runs on a 12 GB card. Reuses the H3 text encoder the H3 video packs already download, plus about 29 GB of its own files. Needs SimpliGen's engine at ComfyUI v0.45.0 or newer.",
+  "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nMiniMax's open-weight H3-Image model: text to image at 4 or 16 megapixels and editing with up to four pictures at 4 or 16 megapixels, through a built-in prompt writer, plus a five-view character sheet from one picture and a character swap that puts your character in place of one person in a picture, and a pose transfer that moves a person into the pose from another picture. Runs on a 12 GB card. Reuses the H3 text encoder the H3 video packs already download, plus about 29 GB of its own files. Needs SimpliGen's engine at ComfyUI v0.45.0 or newer.",
   "tags": [
     "Local",
     "H3",
@@ -19,7 +19,8 @@
     "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
     "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
     "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors": "8f2c3c3eba161df8d0c6099598b4730f641f5ce01e04cd16d2427cff8a35218f",
-    "https://huggingface.co/ostris/ostris_h3_image_vae/resolve/98d01c458011fb20f48c27a81ec260729daf4a3f/ostris_h3_image_vae_fp16.safetensors": "4df6e2d4f36682c1c3c61bb11fcf862467a1ac261033cd520ec9a873d73a029c"
+    "https://huggingface.co/ostris/ostris_h3_image_vae/resolve/98d01c458011fb20f48c27a81ec260729daf4a3f/ostris_h3_image_vae_fp16.safetensors": "4df6e2d4f36682c1c3c61bb11fcf862467a1ac261033cd520ec9a873d73a029c",
+    "https://huggingface.co/Z4z3/Minimax-H3-Image-Pose-Transfer-Lora/resolve/fade0973a1a8532f2a46e35e1c04e534a9cff956/minimax-h3-image_pose-transfer_v2.safetensors": "0bb3f6ffbe31acbf6f7ace31d3f6afac80df67a4f6ca1abdd322e433578a61de"
   },
   "presets": [
     {
@@ -559,6 +560,86 @@
             "filename": "h3_character_swap_v1.5.safetensors",
             "url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/96ea3407b230b6f7df71c58c70e31df96bd7e533/h3_character_swap_v1.5.safetensors",
             "description": "akatz-ai H3 Character Swap V1.5 LoRA (MiniMax H3 Community License), 155 MB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimax-h3-image-open-pose-transfer",
+      "name": "MiniMax H3-Image Pose Transfer",
+      "icon": "🤸",
+      "enabled": true,
+      "tagline": "Put a person into the pose from another picture",
+      "description": "Moves the person in Picture 1 into the pose shown in Picture 2, and keeps their face, hair, clothes and background.\n\nPicture 1 is the person: a photo, a drawing, or a saved character. Picture 2 is the pose: a photo of anyone in that pose, a stick figure, or a 3D doll from the free pose gallery (https://michaeldune.github.io/simpligen-pose-gallery/). The result keeps Picture 1's shape at about 4 megapixels; the aspect ratio setting is ignored.\n\nWhat to type: nothing. The instruction is built in, so the prompt box is only for an extra note.\n\nIn 18 test runs it took the pose every time and kept the face, hair, clothes and background; a photo of someone else in another outfit works as the pose. It can drop something held in a hand the new pose needs (a lantern), and small details such as a sleeve patch. About 60-80 seconds on a 12 GB card.\n\nBuilt in: the H3-Image Pose Transfer LoRA by supermansundies (Apache-2.0), at a fixed 1.0.\n\nModel format: int8 ConvRot.",
+      "promptStyle": "natural",
+      "tags": [
+        "H3",
+        "Edit",
+        "Character",
+        "Local"
+      ],
+      "previewImage": "previews/minimax-h3-image-open-pose-transfer.jpg",
+      "image": {
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "minimax-h3-image"
+        ],
+        "displayModel": "MiniMax H3-Image (int8) + Pose Transfer LoRA",
+        "workflow": "workflows/image_minimax_h3_image_open_pose_transfer.json",
+        "values": {
+          "quality": ""
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "unet": "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+        "vae": "minimax_h3_image_vae_fp16.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/0bb149f51e3156ed4b90dd45d5620346bfe1df8f/vae/minimax_h3_image_vae_fp16.safetensors",
+        "clips": [
+          {
+            "filename": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+          }
+        ],
+        "steps": 6,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 38.2,
+          "notes": "Weights from Comfy-Org/MiniMax-H3-Image (commit 0bb149f): the 33B H3-Image transformer, pruned int8 (21.0 GB) and its single-frame VAE (1.2 GB); the 32B nvfp4 text encoder (15.7 GB) is the one the H3 video packs already use; plus supermansundies' H3-Image Pose Transfer LoRA v2 (298 MB, rank 32, trained with fizgig on H3-Image at 1024 px, Apache-2.0) at a fixed 1.0 ahead of the user-LoRA slot. The author's repo (supermansundies/Minimax-H3-Image-Pose-Transfer-Lora) was no longer public on 2026-12-10; the file comes from the Z4z3 mirror, pinned to commit fade097, and its SHA256 is in the pack checksums. No prompt writer: the LoRA's trained instruction ('Put the person/character from Picture 2 into the reference pose shown in Picture 1. Preserve the background from Picture 2.') plus the user's text on a new line goes straight into MiniMaxH3ImageConditioning. The trained order is pose first, so the workflow sends app picture 2 (the pose) as the model's Picture 1 and app picture 1 (the person) as Picture 2; the app order puts the person first so a saved character fills slot 1. Both pictures scaled to 4 MP (multiple of 32); the person picture sets the output size (the author's workflow defaults to the pose picture's size; the person's shape keeps the background whole). 6 steps, cfg 1, lcm/simple, zeroed negative, as in the author's workflow. Tested 2026-12-10 in SimpliGen (4070 Ti 12 GB), 18 runs, empty prompt: six people (photos of four women and a man, one woman holding a lantern, and an anime character) into 3D gallery dolls (boxing stance, cross-legged, kneeling on one knee, hand on hip, high kick, side kick, arms raised), a drawn stick figure (lunge and punch) and a photo of another woman reclining in a yellow leotard. Pose taken 18 of 18 (including the side-view kick and the profile turn the stick figure implied); face, hair, outfit and background held 18 of 18 apart from the small items below; leotard leak 0 of 3. Dropped: the lantern 2 of 2 (both poses needed that hand), a backpack strap 1 of 3, a sleeve patch 2 of 2; one seed changed a neutral face to a smile. 58-78 s a run back to back, 65 s for the first run after the engine restart."
+        },
+        "acceptsReferenceImages": {
+          "min": 2,
+          "max": 2,
+          "imagePlaceholder": "ref_image_{n}",
+          "enabledPlaceholder": "ref_{n}_enabled",
+          "promptPrefixTemplate": "",
+          "slotLabels": [
+            "The person",
+            "The pose"
+          ]
+        },
+        "promptOptional": true,
+        "promptFamily": "minimax-h3-image-edit",
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "minimax-h3-image_pose-transfer_v2.safetensors",
+            "url": "https://huggingface.co/Z4z3/Minimax-H3-Image-Pose-Transfer-Lora/resolve/fade0973a1a8532f2a46e35e1c04e534a9cff956/minimax-h3-image_pose-transfer_v2.safetensors",
+            "description": "H3-Image Pose Transfer LoRA v2 by supermansundies (Apache-2.0), 298 MB"
           }
         ]
       }
