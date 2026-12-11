@@ -1,7 +1,7 @@
 {
   "id": "ltx-2-5-realism-remix-pack",
   "name": "LTX 2.5 Realism Remix",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "KOVA Research Environment (model) + michaeldune (pack)",
   "nsfw": true,
   "addedAt": "2026-11-30",
@@ -164,7 +164,7 @@
             "name": "ComfyUI-KJNodes",
             "url": "https://github.com/kijai/ComfyUI-KJNodes.git",
             "description": "VRAM_Debug: the reclaims between the two stages (TASK-995) and before the decode (TASK-516)",
-            "pinnedCommit": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18"
+            "pinnedCommit": "3f20054214fec9f9234fd3841ae6f1e4287948f6"
           },
           {
             "name": "ComfyUI-LTXVideo",
@@ -370,7 +370,7 @@
             "name": "ComfyUI-KJNodes",
             "url": "https://github.com/kijai/ComfyUI-KJNodes.git",
             "description": "VRAM_Debug: the reclaims between the two stages (TASK-995) and before the decode (TASK-516)",
-            "pinnedCommit": "ab72eda7ffad6280422d71ab7d54d3fb87c0ba18"
+            "pinnedCommit": "3f20054214fec9f9234fd3841ae6f1e4287948f6"
           },
           {
             "name": "ComfyUI-LTXVideo",
