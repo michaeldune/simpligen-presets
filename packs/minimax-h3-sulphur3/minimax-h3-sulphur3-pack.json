@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-sulphur3-pack",
   "name": "MiniMax H3 (Sulphur 3)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "SulphurAI",
   "nsfw": true,
   "description": "Model format: W4A8 (4-bit weights, group size 16) with ConvRot. Steps: 20 by default.\n\nSulphur 3 for MiniMax H3: SulphurAI's uncensored finetune on the FL2VA base, in the author's 11.4 GB W4A8 file. Text to video, image to video and reference to video on Euler at 20 steps, CFG 1. Slower than the turbo checkpoints, but in our image-to-video test it held the camera steadiest and came out the sharpest. A download of its own, separate from the 10Eros packs.",
@@ -56,6 +56,7 @@
         "reclaimVramBeforeDecode": true,
         "workflow": "workflows/video_minimax_h3_sulphur3_t2v.json",
         "supportsSage": true,
+        "supportsLoop": true,
         "duration": {
           "type": "slider",
           "min": 5,
@@ -961,6 +962,7 @@
           "notes": "One 11.4 GB W4A8 checkpoint (SulphurAI/Sulphur-3 @988224b9, quantized/s3_w4a8.safetensors, asym_w4a8_int8 group 16 ConvRot 256, saved as sulphur3_s3_w4a8.safetensors) plus the shared H3 text encoder and VAEs. euler / simple, 20 steps, CFG 1 (BasicGuider, one forward per step), sigma shift 12 video / 3 audio set in the workflow; no corrector. MEASURED 2026-11-23 against the engine (RTX 4070 Ti 12 GB, 31 GB RAM, 864x480, 5 s, I2V, three seeds, kitchen attention, engine 0.45.0): 131-137 s per clip; background slide 0-9 px (10Eros 1.0: 6-27, beta7 fix1: 50-107), flicker 1.3-2.2, mid-frame sharpness 462-530 (10Eros 1.0: 358-370), first-frame match 23.3-23.5 dB, scripted line in 6 of 6 clips (3 with the author's JSON caption form, which only made the audio louder). In the app (1.92, engine 0.46.2, seed 4242, 5 s at 480p, Faster Attention on) this card took 160 s. Sage helps here: the same I2V run with Faster Attention off took 201 s (9.2 s per step against 7.0)."
         },
         "supportsSage": true,
+        "supportsLoop": true,
         "checksums": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",

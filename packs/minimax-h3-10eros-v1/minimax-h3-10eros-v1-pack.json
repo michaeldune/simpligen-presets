@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-10eros-v1-pack",
   "name": "MiniMax H3 (10Eros Max 1.0)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "TenStrip",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\n10Eros Max 1.0 for MiniMax H3: TenStrip's mix of beta5, beta7 and Sulphur 3 on a hybrid FL2VA base, turbo built in, 22.9 GB INT8 HQ. Text to video, image to video, reference to video and two 768p two-pass cards, on LCM at 8 steps. The author made it for explicit animation and suggests plain H3 for anything else. Runs dense rather than the author's sparse attention; the card text says why. A separate download from the beta5, beta6 and beta7 fix1 packs.",
@@ -56,6 +56,7 @@
         "reclaimVramBeforeDecode": true,
         "workflow": "workflows/video_minimax_h3_10eros_v1_t2v.json",
         "supportsSage": true,
+        "supportsLoop": true,
         "duration": {
           "type": "slider",
           "min": 5,
@@ -961,6 +962,7 @@
           "notes": "One 22.9 GB INT8 HQ checkpoint (TenStrip/10Eros-Max @875036a9) with the turbo baked in, plus the shared H3 text encoder and VAEs. lcm / simple, 8 steps, sigma shift 12 video / 3 audio set in the workflow. The file carries two tensors, adaln_basis and adaln_mean, that the engine does not read (logged as 'unet unexpected'); the test clips looked normal without them. MEASURED 2026-11-23 against the engine (RTX 4070 Ti 12 GB, 31 GB RAM, 864x480, 5 s, I2V, three seeds, kitchen attention, engine 0.45.0): 80 s per clip dense; VSA at 10% (no gate layers, so no coarse branch) 73 s and about 30% softer (Laplacian 240-273 against 358-370); er_sde/sgm_uniform looked and timed much the same as lcm/simple. Against beta7 fix1 on the same picture, prompt and seeds: background slide 6-36 px against 50-107 px, flicker 2.2-2.5 against 3.9-4.6, mid-frame sharpness 358-370 against 209-270, first-frame match 22.8-23.0 dB against 23.4-23.5, scripted line in 9 of 9 clips. In the app (1.92, engine 0.46.2, seed 4242, 5 s at the card's default size) this card took 93 s."
         },
         "supportsSage": true,
+        "supportsLoop": true,
         "checksums": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
