@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-sparseref15-pack",
   "name": "Community — MiniMax H3 (SparseRef15)",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "author": "Aki7777777",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -54,6 +54,7 @@
         "workflow": "workflows/video_minimax_h3_sparseref15_t2v.json",
         "supportsSage": true,
         "supportsSpectrum": true,
+        "supportsLoop": true,
         "supportsSolAttn": true,
         "duration": {
           "type": "slider",

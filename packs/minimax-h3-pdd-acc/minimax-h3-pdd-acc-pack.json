@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-pdd-acc-pack",
   "name": "Community — MiniMax H3 (PDD Acc 8-Step)",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "author": "alibaba-pai + Jalen-Brunson",
   "nsfw": false,
   "minComfyuiVersion": "v0.33.0",
@@ -329,7 +329,8 @@
           "sizeGB": 41,
           "notes": "Same base weights as SimpliGen's official MiniMax H3 pack plus a 1.28 GB PDD file in models/pdd_acc/. Needs ComfyUI v0.33.0 or newer; the node fails closed with an update message on older cores. Measured at 864x480, 5 s on a 12 GB card with faster attention on: 114.3 s in an earlier run; in the app T2V 106 s, I2V 113 s, R2V 117 s. For scale, the same machine ran the official 20-step recipe at 420.8 s and this pack's graph at 266.4 s on stock ComfyUI without faster attention, and the Community Fully Accelerated pack at 111.7 s. Low-motion shot, same image region: 0.033 against 7.684."
         },
-        "supportsSage": true
+        "supportsSage": true,
+        "supportsLoop": true
       }
     },
     {
@@ -983,7 +984,8 @@
           "sizeGB": 41,
           "notes": "Same base weights as SimpliGen's official MiniMax H3 pack plus a 1.28 GB PDD file in models/pdd_acc/. Needs ComfyUI v0.33.0 or newer; the node fails closed with an update message on older cores. Measured at 864x480, 5 s on a 12 GB card with faster attention on: 114.3 s in an earlier run; in the app T2V 106 s, I2V 113 s, R2V 117 s. For scale, the same machine ran the official 20-step recipe at 420.8 s and this pack's graph at 266.4 s on stock ComfyUI without faster attention, and the Community Fully Accelerated pack at 111.7 s. Low-motion shot, same image region: 0.033 against 7.684."
         },
-        "supportsSage": true
+        "supportsSage": true,
+        "supportsLoop": true
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-fasth3-pack",
   "name": "Community — MiniMax H3 (FastH3 8-Step V2)",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "minAppVersion": "1.63.0",
   "minComfyuiVersion": "v0.36.0",
   "author": "FastVideo (hao-ai-lab); Comfy-Org repack",
@@ -55,6 +55,7 @@
         "workflow": "workflows/video_minimax_h3_fasth3_t2v.json",
         "supportsSage": false,
         "supportsSpectrum": false,
+        "supportsLoop": true,
         "supportsSolAttn": false,
         "duration": {
           "type": "slider",
@@ -710,6 +711,7 @@
         "workflow": "workflows/video_minimax_h3_fasth3_t2v.json",
         "supportsSage": false,
         "supportsSpectrum": false,
+        "supportsLoop": true,
         "supportsSolAttn": false,
         "duration": {
           "type": "slider",

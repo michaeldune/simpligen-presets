@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-singularity-pack",
   "name": "Community — MiniMax H3 (Singularity)",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "author": "WarmBloodAban (AIGC-Singularity)",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -54,6 +54,7 @@
         "workflow": "workflows/video_minimax_h3_singularity_t2v.json",
         "supportsSage": true,
         "supportsSpectrum": true,
+        "supportsLoop": true,
         "supportsSolAttn": true,
         "duration": {
           "type": "slider",
@@ -684,6 +685,7 @@
         "workflow": "workflows/video_minimax_h3_singularity_r2v.json",
         "supportsSage": true,
         "supportsSpectrum": true,
+        "supportsLoop": true,
         "supportsSolAttn": true,
         "acceptsReferenceImages": {
           "min": 0,

@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-10eros-turbo-pack",
   "name": "Community — MiniMax H3 (10Eros Max, Turbo)",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "author": "DmitryDB",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nMiniMax H3 on the 10Eros Max finetune with larryvrh's Turbo LoRA: six steps instead of twenty. Text-to-video, image-to-video and reference-to-video. Uses the same 10Eros Max weights as the plain pack, plus the Turbo LoRA - if you have the plain pack installed this costs one extra file.",
@@ -320,6 +320,7 @@
         },
         "supportsSage": true,
         "supportsSpectrum": true,
+        "supportsLoop": true,
         "supportsSolAttn": true,
         "description": ""
       }
@@ -948,6 +949,7 @@
         },
         "supportsSage": true,
         "supportsSpectrum": true,
+        "supportsLoop": true,
         "supportsSolAttn": true,
         "description": "Keep a person's appearance across a brand new shot, at six steps with the Turbo LoRA. Supply one to three reference pictures of the SAME person; the reference never appears in the video, so the prompt must describe the whole shot - setting, action and camera.",
         "acceptsReferenceImages": {
