@@ -1,0 +1,460 @@
+{
+  "sg_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Ideogram 4.6"
+    }
+  },
+  "simpligen_lora_1": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "sg_unet",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    }
+  },
+  "sg_te": {
+    "inputs": {
+      "clip_name": "{{clip}}",
+      "type": "ideogram4",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load Qwen3-VL 8B text encoder"
+    }
+  },
+  "sg_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Flux 2 VAE"
+    }
+  },
+  "sg_prompt": {
+    "inputs": {
+      "value": "{{prompt}}"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Your edit request"
+    }
+  },
+  "sg_mp_lora": {
+    "inputs": {
+      "model": [
+        "sg_unet",
+        0
+      ],
+      "clip": [
+        "sg_te",
+        0
+      ],
+      "lora_name": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+      "strength_model": 0.0,
+      "strength_clip": 1.0
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Magic Prompt LoRA (text encoder only)"
+    }
+  },
+  "sgopt_ref_image_1__load": {
+    "inputs": {
+      "image": "{{ref_image_1}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 1"
+    }
+  },
+  "sgopt_ref_image_1__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 1.5,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 at 1.5 MP"
+    }
+  },
+  "sgopt_ref_image_1__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_1__scale",
+        0
+      ],
+      "resize_type": "stretch to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 1 to a multiple of 32"
+    }
+  },
+  "sgopt_ref_image_2__load": {
+    "inputs": {
+      "image": "{{ref_image_2}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 2"
+    }
+  },
+  "sgopt_ref_image_2__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 1.0,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 at 1.0 MP"
+    }
+  },
+  "sgopt_ref_image_2__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_2__scale",
+        0
+      ],
+      "resize_type": "stretch to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 2 to a multiple of 32"
+    }
+  },
+  "sgopt_ref_image_3__load": {
+    "inputs": {
+      "image": "{{ref_image_3}}"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Picture 3"
+    }
+  },
+  "sgopt_ref_image_3__scale": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_3__load",
+        0
+      ],
+      "resize_type": "scale total pixels",
+      "resize_type.megapixels": 1.0,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 3 at 1.0 MP"
+    }
+  },
+  "sgopt_ref_image_3__fit": {
+    "inputs": {
+      "input": [
+        "sgopt_ref_image_3__scale",
+        0
+      ],
+      "resize_type": "stretch to multiple",
+      "resize_type.multiple": 32,
+      "scale_method": "lanczos"
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Picture 3 to a multiple of 32"
+    }
+  },
+  "sg_magic": {
+    "inputs": {
+      "clip": [
+        "sg_mp_lora",
+        1
+      ],
+      "prompt": [
+        "sg_prompt",
+        0
+      ],
+      "seed": {{seed}},
+      "max_length": 8192,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "images.image1": [
+        "sgopt_ref_image_1__fit",
+        0
+      ],
+      "images.image2": [
+        "sgopt_ref_image_2__fit",
+        0
+      ],
+      "images.image3": [
+        "sgopt_ref_image_3__fit",
+        0
+      ]
+    },
+    "class_type": "Ideogram46MagicPrompt",
+    "_meta": {
+      "title": "Ideogram 4.6 Magic Prompt (edit caption)"
+    }
+  },
+  "sg_text": {
+    "inputs": {
+      "switch": "{{magic_prompt}}",
+      "on_true": [
+        "sg_magic",
+        0
+      ],
+      "on_false": [
+        "sg_prompt",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Magic Prompt on or off"
+    }
+  },
+  "sg_text_preview": {
+    "inputs": {
+      "source": [
+        "sg_text",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Caption the model reads"
+    }
+  },
+  "sg_cond": {
+    "inputs": {
+      "text": [
+        "sg_text",
+        0
+      ],
+      "clip": [
+        "sg_te",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Encode (without the Magic Prompt LoRA)"
+    }
+  },
+  "sg_ref": {
+    "inputs": {
+      "positive": [
+        "sg_cond",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ],
+      "resolution": "keep resolution",
+      "images.image0": [
+        "sgopt_ref_image_1__fit",
+        0
+      ],
+      "images.image1": [
+        "sgopt_ref_image_2__fit",
+        0
+      ],
+      "images.image2": [
+        "sgopt_ref_image_3__fit",
+        0
+      ]
+    },
+    "class_type": "ReferenceMultiLatent",
+    "_meta": {
+      "title": "Reference pictures (picture 1 sets the size)"
+    }
+  },
+  "sg_size": {
+    "inputs": {
+      "image": [
+        "sgopt_ref_image_1__fit",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Picture 1 size"
+    }
+  },
+  "sg_guider": {
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "conditioning": [
+        "sg_ref",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guider (no CFG)"
+    }
+  },
+  "sg_sampler": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "euler"
+    }
+  },
+  "sg_noise": {
+    "inputs": {
+      "noise_seed": {{seed}}
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Noise"
+    }
+  },
+  "sg_sigmas": {
+    "inputs": {
+      "steps": {{steps}},
+      "width": [
+        "sg_size",
+        0
+      ],
+      "height": [
+        "sg_size",
+        1
+      ],
+      "mu": 1.25,
+      "std": 2.25,
+      "alpha": 0.25
+    },
+    "class_type": "Ideogram4Scheduler",
+    "_meta": {
+      "title": "Ideogram 4.6 schedule (V4_6_TURBO_12)"
+    }
+  },
+  "sg_sample": {
+    "inputs": {
+      "noise": [
+        "sg_noise",
+        0
+      ],
+      "guider": [
+        "sg_guider",
+        0
+      ],
+      "sampler": [
+        "sg_sampler",
+        0
+      ],
+      "sigmas": [
+        "sg_sigmas",
+        0
+      ],
+      "latent_image": [
+        "sg_ref",
+        2
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sample"
+    }
+  },
+  "sg_decode": {
+    "inputs": {
+      "samples": [
+        "sg_sample",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "sg_snap": {
+    "inputs": {
+      "image": [
+        "sg_decode",
+        0
+      ],
+      "reference": [
+        "sgopt_ref_image_1__fit",
+        0
+      ],
+      "change_threshold": 15.0,
+      "blur": 8.0,
+      "feather": 60.0,
+      "shade_match": true
+    },
+    "class_type": "Ideogram46Snapback",
+    "_meta": {
+      "title": "Snapback: restore untouched pixels from picture 1"
+    }
+  },
+  "sg_out": {
+    "inputs": {
+      "switch": "{{snapback}}",
+      "on_true": [
+        "sg_snap",
+        0
+      ],
+      "on_false": [
+        "sg_decode",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Snapback on or off"
+    }
+  },
+  "sg_save": {
+    "inputs": {
+      "images": [
+        "sg_out",
+        0
+      ],
+      "filename_prefix": "ideogram46_edit"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save"
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "sg_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Ideogram 4.6"
+    }
+  },
+  "simpligen_lora_1": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "sg_unet",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    }
+  },
+  "sg_te": {
+    "inputs": {
+      "clip_name": "{{clip}}",
+      "type": "ideogram4",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load Qwen3-VL 8B text encoder"
+    }
+  },
+  "sg_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Flux 2 VAE"
+    }
+  },
+  "sg_prompt": {
+    "inputs": {
+      "value": "{{prompt}}"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Your prompt"
+    }
+  },
+  "sg_mp_lora": {
+    "inputs": {
+      "model": [
+        "sg_unet",
+        0
+      ],
+      "clip": [
+        "sg_te",
+        0
+      ],
+      "lora_name": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+      "strength_model": 0.0,
+      "strength_clip": 1.0
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Magic Prompt LoRA (text encoder only)"
+    }
+  },
+  "sg_magic": {
+    "inputs": {
+      "clip": [
+        "sg_mp_lora",
+        1
+      ],
+      "prompt": [
+        "sg_prompt",
+        0
+      ],
+      "width": {{width}},
+      "height": {{height}},
+      "seed": {{seed}},
+      "max_length": 8192,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "class_type": "Ideogram46MagicPrompt",
+    "_meta": {
+      "title": "Ideogram 4.6 Magic Prompt"
+    }
+  },
+  "sg_magic_preview": {
+    "inputs": {
+      "source": [
+        "sg_text",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Caption the model reads"
+    }
+  },
+  "sg_text": {
+    "inputs": {
+      "switch": "{{magic_prompt}}",
+      "on_true": [
+        "sg_magic",
+        0
+      ],
+      "on_false": [
+        "sg_prompt",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Magic Prompt on or off"
+    }
+  },
+  "sg_cond": {
+    "inputs": {
+      "text": [
+        "sg_text",
+        0
+      ],
+      "clip": [
+        "sg_te",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Encode (without the Magic Prompt LoRA)"
+    }
+  },
+  "sg_guider": {
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "conditioning": [
+        "sg_cond",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guider (no CFG)"
+    }
+  },
+  "sg_sampler": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "euler"
+    }
+  },
+  "sg_noise": {
+    "inputs": {
+      "noise_seed": {{seed}}
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Noise"
+    }
+  },
+  "sg_sigmas": {
+    "inputs": {
+      "steps": {{steps}},
+      "width": {{width}},
+      "height": {{height}},
+      "mu": 1.25,
+      "std": 2.25,
+      "alpha": 0.25
+    },
+    "class_type": "Ideogram4Scheduler",
+    "_meta": {
+      "title": "Ideogram 4.6 schedule (V4_6_TURBO_12)"
+    }
+  },
+  "sg_latent": {
+    "inputs": {
+      "width": {{width}},
+      "height": {{height}},
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Output size"
+    }
+  },
+  "sg_sample": {
+    "inputs": {
+      "noise": [
+        "sg_noise",
+        0
+      ],
+      "guider": [
+        "sg_guider",
+        0
+      ],
+      "sampler": [
+        "sg_sampler",
+        0
+      ],
+      "sigmas": [
+        "sg_sigmas",
+        0
+      ],
+      "latent_image": [
+        "sg_latent",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sample"
+    }
+  },
+  "sg_decode": {
+    "inputs": {
+      "samples": [
+        "sg_sample",
+        0
+      ],
+      "vae": [
+        "sg_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "sg_save": {
+    "inputs": {
+      "images": [
+        "sg_decode",
+        0
+      ],
+      "filename_prefix": "ideogram46_t2i"
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save"
+    }
+  }
+}

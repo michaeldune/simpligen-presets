@@ -1,0 +1,233 @@
+{
+  "id": "ideogram-46-pack",
+  "name": "Community — Ideogram 4.6",
+  "version": "1.0.0",
+  "addedAt": "2026-12-11",
+  "author": "michaeldune",
+  "nsfw": false,
+  "editCapable": true,
+  "minComfyuiVersion": "v0.48.0",
+  "minAppVersion": "1.77.0",
+  "description": "Model format: int8 ConvRot. Steps: 12 by default.\n\nIdeogram 4.6 dev, Ideogram's open-weight model from December 2026, on a 12 GB card: text to image with strong lettering, and precise editing that changes what you ask for and keeps the rest of the picture. Both cards can rewrite your request with Ideogram's Magic Prompt first. Unlike Ideogram 4, it has no safety filter that blocks ordinary pictures. The model and the Magic Prompt LoRA are a gated download from Hugging Face: before installing, open huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy, accept the licence with your Hugging Face account, and put a Hugging Face read token from that account in SimpliGen's Settings. About 20 GB of downloads, 10 GB of it shared with the Qwen Image 2.1 cards. Needs SimpliGen's engine at ComfyUI v0.48 or newer. Ideogram's licence allows non-commercial use, and commercial use for anyone under US$1M a year in revenue.",
+  "tags": [
+    "Local",
+    "Ideogram",
+    "Text",
+    "Edit"
+  ],
+  "presets": [
+    {
+      "id": "ideogram46-t2i",
+      "name": "Ideogram 4.6",
+      "icon": "🔠",
+      "enabled": true,
+      "tagline": "Open Ideogram 4.6: clean lettering, 12 steps",
+      "description": "Text to image with Ideogram 4.6 dev. Strong on signs, posters, covers and any picture with words in it, and good at natural photos. Twelve steps with no CFG, about 15-20 seconds per picture on a 12 GB card once loaded.\n\nMagic Prompt is on by default: it turns your request into the detailed structured caption the model was trained on, which improves layout and text and adds about 30 seconds. It may add small details of its own, such as a date under a shop name. Turn it off under More Advanced Options to send your words as written.\n\nWhat to type: a plain description of the picture. Put any words that should appear in the picture in quotation marks and say where they go, for example: a bakery window with \"OPEN 7 DAYS\" painted on the glass. With Magic Prompt off you can also write Ideogram's JSON caption yourself.\n\nThere is no negative prompt.\n\nModel format: int8 ConvRot.",
+      "promptStyle": "natural",
+      "tags": [
+        "Ideogram",
+        "Text",
+        "Poster",
+        "Local"
+      ],
+      "previewImage": "previews/ideogram46-t2i.jpg",
+      "image": {
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "ideogram4.6"
+        ],
+        "values": {
+          "quality": ""
+        },
+        "unet": "ideogram_4.6_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/diffusion_models/ideogram_4.6_int8_convrot.safetensors",
+        "clip": "qwen3vl_8b_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors"
+          }
+        ],
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 12,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "magic_prompt": true,
+        "displayModel": "Ideogram 4.6 dev (int8) + Magic Prompt",
+        "workflow": "workflows/image_ideogram46_t2i.json",
+        "controls": {
+          "steps": {
+            "min": 8,
+            "max": 20,
+            "step": 1,
+            "default": 12,
+            "affectsCost": true
+          },
+          "magic_prompt": {
+            "type": "boolean",
+            "default": true,
+            "note": "Magic Prompt rewrites your request into the structured caption Ideogram 4.6 was trained on, using the same text encoder with Ideogram's LoRA. Better layout and text; adds about 30 seconds. Off sends your words to the model as written."
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1152
+          },
+          "4:3": {
+            "width": 1152,
+            "height": 896
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1360
+          },
+          "16:9": {
+            "width": 1360,
+            "height": 768
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 20.2,
+          "notes": "Weights: ideogram_4.6_int8_convrot (9.6 GB, int8 ConvRot) and the Magic Prompt LoRA (0.84 GB, applied to the text encoder only) from the gated ideogram-ai/Ideogram-4.6-dev-Comfy (commit d93b247); qwen3vl_8b_int8_convrot (9.35 GB) from Comfy-Org/Qwen-Image-2.1, byte-identical to the copy in Ideogram's repo and shared with the Qwen Image 2.1 cards; flux2-vae from Comfy-Org/flux2-dev, shared with the Flux 2 and Ideogram 4 cards. Needs ComfyUI v0.48 (Ideogram 4.6 support, ComfyUI #18322). Graph per the official ComfyUI templates: 12 steps, euler, Ideogram4Scheduler mu 1.25 / std 2.25 / alpha 0.25 (Ideogram's V4_6_TURBO_12 preset), BasicGuider, no CFG. Licence: Ideogram 4.6 Non-Commercial (non-commercial use, plus commercial use under US$1M annual revenue). Tested 2026-12-11 on a 4070 Ti 12 GB with 31 GB RAM, engine-direct: 6 of 6 text-to-image prompts clean (no safety-filter blocks, unlike Ideogram 4), 12-21 s per 1 MP picture warm, about 30 s more with Magic Prompt; first run about 6.5 minutes while both models load. User LoRA slot (rgthree Power Lora Loader) on the diffusion model."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors": 9350798360,
+          "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/diffusion_models/ideogram_4.6_int8_convrot.safetensors": 9588217306,
+          "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors": 840052936
+        }
+      }
+    },
+    {
+      "id": "ideogram46-edit",
+      "name": "Ideogram 4.6 Edit",
+      "icon": "✏️",
+      "enabled": true,
+      "tagline": "Change one thing, keep the rest",
+      "description": "Edit a picture with Ideogram 4.6 dev by describing one change: recolour or restyle a piece of clothing, swap a material, rewrite the text on a sign, change the light or the setting. Picture 1 is the one that changes; the result keeps its shape at about 1.5 megapixels. Pictures 2 and 3 are optional, for bringing in a product, a person or a style.\n\nWhat to type: one sentence saying what to change and what to keep, for example: Change her sweater to a deep green cable knit, keep everything else the same. Refer to extra pictures as image 2 and image 3, for example: Put the jacket from image 2 on the man in image 1. Quote any new text exactly. For several changes, make one edit at a time and use each result as picture 1 for the next.\n\nMagic Prompt (on by default) looks at your pictures and writes the edit instruction the model was trained on; it adds about 30 seconds. Snapback (on by default) copies back every part of picture 1 the edit did not touch, so repeated edits do not drift. Turn Snapback off for changes to the whole picture, such as weather, season or time of day, because it can undo part of them. Both switches are under More Advanced Options.\n\nThere is no mask: the model decides where the change goes from your sentence.\n\nModel format: int8 ConvRot.",
+      "promptStyle": "natural",
+      "tags": [
+        "Ideogram",
+        "Edit",
+        "Local"
+      ],
+      "previewImage": "previews/ideogram46-edit.jpg",
+      "image": {
+        "provider": "comfyui",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "ideogram4.6"
+        ],
+        "values": {
+          "quality": ""
+        },
+        "unet": "ideogram_4.6_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/diffusion_models/ideogram_4.6_int8_convrot.safetensors",
+        "clip": "qwen3vl_8b_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "extraModels": [
+          {
+            "dir": "loras",
+            "filename": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+            "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors"
+          }
+        ],
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "description": "Power Lora Loader, used by SimpliGen's own LoRA slot. Usually pre-installed."
+          }
+        ],
+        "steps": 12,
+        "cfg": 1,
+        "denoise": 1,
+        "negativePrompt": "",
+        "magic_prompt": true,
+        "displayModel": "Ideogram 4.6 dev (int8) edit + Magic Prompt",
+        "workflow": "workflows/image_ideogram46_edit.json",
+        "snapback": true,
+        "controls": {
+          "steps": {
+            "min": 8,
+            "max": 20,
+            "step": 1,
+            "default": 12,
+            "affectsCost": true
+          },
+          "magic_prompt": {
+            "type": "boolean",
+            "default": true,
+            "note": "Magic Prompt rewrites your request into the structured caption Ideogram 4.6 was trained on, using the same text encoder with Ideogram's LoRA. Better layout and text; adds about 30 seconds. Off sends your words to the model as written."
+          },
+          "snapback": {
+            "type": "boolean",
+            "default": true,
+            "note": "Copies back every part of picture 1 the edit did not change, so repeated edits do not drift. Turn it off for whole-picture changes (weather, season, light), which it can partly undo."
+          }
+        },
+        "acceptsReferenceImages": {
+          "min": 1,
+          "max": 3,
+          "imagePlaceholder": "ref_image_{n}",
+          "enabledPlaceholder": "ref_{n}_enabled",
+          "promptPrefixTemplate": "",
+          "slotLabels": [
+            "Picture 1 (the one to edit)",
+            "Picture 2 (image 2)",
+            "Picture 3 (image 3)"
+          ]
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 20.2,
+          "notes": "Weights: ideogram_4.6_int8_convrot (9.6 GB, int8 ConvRot) and the Magic Prompt LoRA (0.84 GB, applied to the text encoder only) from the gated ideogram-ai/Ideogram-4.6-dev-Comfy (commit d93b247); qwen3vl_8b_int8_convrot (9.35 GB) from Comfy-Org/Qwen-Image-2.1, byte-identical to the copy in Ideogram's repo and shared with the Qwen Image 2.1 cards; flux2-vae from Comfy-Org/flux2-dev, shared with the Flux 2 and Ideogram 4 cards. Needs ComfyUI v0.48 (Ideogram 4.6 support, ComfyUI #18322). Graph per the official ComfyUI templates: 12 steps, euler, Ideogram4Scheduler mu 1.25 / std 2.25 / alpha 0.25 (Ideogram's V4_6_TURBO_12 preset), BasicGuider, no CFG. Licence: Ideogram 4.6 Non-Commercial (non-commercial use, plus commercial use under US$1M annual revenue). Tested 2026-12-11 on a 4070 Ti 12 GB with 31 GB RAM, engine-direct: 6 of 6 text-to-image prompts clean (no safety-filter blocks, unlike Ideogram 4), 12-21 s per 1 MP picture warm, about 30 s more with Magic Prompt; first run about 6.5 minutes while both models load. Edit graph per the official edit template (ReferenceMultiLatent, picture 1 sets the output size, Ideogram46Snapback), with picture 1 scaled to 1.5 MP and pictures 2-3 to 1 MP, each stretched to a multiple of 32. Engine-direct edits 2026-12-11: sweater recolour and sign rewrite changed only the named part; a whole-scene snow edit was weak, and Snapback removed part of it. User LoRA slot (rgthree Power Lora Loader) on the diffusion model."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/6ba8d44168a20144423d886669a4eb524fc14b02/text_encoders/qwen3vl_8b_int8_convrot.safetensors": 9350798360,
+          "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/diffusion_models/ideogram_4.6_int8_convrot.safetensors": 9588217306,
+          "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors": 840052936
+        }
+      }
+    }
+  ]
+}

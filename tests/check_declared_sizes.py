@@ -17,7 +17,7 @@ Usage, from the repo root:
 
 Sizes come from the download host: Hugging Face's X-Linked-Size header, else the
 final Content-Length, else a one-byte ranged GET. A Civitai URL uses the token in
-CIVITAI_API_TOKEN when set. Exit 0 = every declared file has a size that matches the
+CIVITAI_API_TOKEN when set, and a gated Hugging Face URL the token in HF_TOKEN. Exit 0 = every declared file has a size that matches the
 host; 1 = missing or mismatched sizes (or a host that would not answer).
 """
 import json
@@ -71,6 +71,9 @@ def headers_for(url):
     token = os.environ.get("CIVITAI_API_TOKEN")
     if token and urlparse(url).hostname and urlparse(url).hostname.endswith("civitai.com"):
         h["Authorization"] = f"Bearer {token}"
+    hf = os.environ.get("HF_TOKEN")
+    if hf and urlparse(url).hostname == "huggingface.co":
+        h["Authorization"] = f"Bearer {hf}"
     return h
 
 
