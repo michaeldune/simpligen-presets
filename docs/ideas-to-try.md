@@ -16,7 +16,7 @@ until about 12-13, so anything that needs an app or engine change waits until th
    See item 67.
 2. **H3-Image Pose Transfer LoRA (51)**: built and tested on 12-10 as `minimax-h3-image-open` 1.4.0. Pose taken in
    18 of 18 runs, with identity and outfit held. Verdict: ship, with the LoRA from the Z4z3 mirror (Michael, 12-10).
-   Not pushed yet. See item 51.
+   Pushed (56d72bd) and in the store from the 12-10 7:01 PM sync. See item 51.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
    Micro, PH3-Manga, H3-Remix.
 4. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
@@ -731,8 +731,8 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     - **Built 12-10:** `minimax-h3-image-open` 1.4.0, card "MiniMax H3-Image Pose Transfer", 7th in the pack.
       Picture 1 is the person (so a saved character fills it) and Picture 2 is the pose; the workflow swaps them back
       into the trained order. The person picture sets the output size. No `sizes` block (existing pack). Preview: a
-      new subject, a forest ranger with her arms raised. Not pushed. The test copy `h3imagepose-test-pack` is
-      installed in SimpliGen.
+      new subject, a forest ranger with her arms raised. Pushed 12-10 (56d72bd); the store copy reached the app at
+      the 7:01 PM sync, and the test copy `h3imagepose-test-pack` was removed that evening.
     - **Tested 12-10 in SimpliGen**, 18 runs with an empty prompt (`F:\Claude-Work\h3-image-pose-transfer-20261210\FINDINGS.md`):
       - Pose taken 18 of 18. People: photos of four women and a man, and an anime character. Poses: seven gallery
         dolls including a side kick and a high kick, a stick figure, and a photo of another woman in a yellow
