@@ -8,6 +8,10 @@
   "editCapable": true,
   "minComfyuiVersion": "v0.48.0",
   "minAppVersion": "1.77.0",
+  "checksums": {
+    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/diffusion_models/ideogram_4.6_int8_convrot.safetensors": "065b12b2ccd96cf7a79a89d8bb8bd932e7fd756b24ed249c980d1a712042d5af",
+    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/resolve/d93b2476272e07ca999f8931ed950b7d8691c2ac/loras/qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors": "6619532aa6cd3ee869a5efeb7f808b35fbdf48c0e96e52bcba24fdcedf2670c0"
+  },
   "description": "Model format: int8 ConvRot. Steps: 12 by default.\n\nIdeogram 4.6 dev, Ideogram's open-weight model from December 2026, on a 12 GB card: text to image with strong lettering, and precise editing that changes what you ask for and keeps the rest of the picture. Both cards can rewrite your request with Ideogram's Magic Prompt first. Unlike Ideogram 4, it has no safety filter that blocks ordinary pictures. The model and the Magic Prompt LoRA are a gated download from Hugging Face: before installing, open huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy, accept the licence with your Hugging Face account, and put a Hugging Face read token from that account in SimpliGen's Settings. About 20 GB of downloads, 10 GB of it shared with the Qwen Image 2.1 cards. Needs SimpliGen's engine at ComfyUI v0.48 or newer. Ideogram's licence allows non-commercial use, and commercial use for anyone under US$1M a year in revenue.",
   "tags": [
     "Local",
