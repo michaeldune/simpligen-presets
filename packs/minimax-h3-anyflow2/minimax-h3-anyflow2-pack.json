@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-anyflow2-pack",
   "name": "Community — MiniMax H3 (AnyFlow 2.0 4-Step)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "NVIDIA (AnyFlow 2.0 LoRA and ComfyUI nodes)",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 4 by default.\n\nNVIDIA's AnyFlow 2.0 four-step distillation of MiniMax H3, on the standard H3 FL2VA weights. One text to video card. Of our fast text-to-video cards it is the sharpest, close to Pika Flex in about three quarters of the time; pi-H3 is faster but softer. Same base weights as the other H3 packs, so with one of them installed only the 2.8 GB LoRA and NVIDIA's AnyFlow nodes download. LoRA: Apache 2.0; MiniMax H3 community licence.",
@@ -38,7 +38,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
