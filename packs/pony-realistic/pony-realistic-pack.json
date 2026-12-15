@@ -1,7 +1,7 @@
 {
   "id": "pony-realistic-pack",
   "name": "Community — Pony Realistic",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "author": "various",
   "nsfw": false,
   "description": "Model format: fp16, not quantized. Steps: 25 to 30 by default, depending on the card.\n\nPony-based SDXL checkpoints tuned for photorealistic and semi-realistic output.",
@@ -315,7 +315,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Realism By Stable Yogi by Stable_Yogi",
+          "url": "https://civitai.com/models/166609"
+        }
+      ]
     }
   ]
 }

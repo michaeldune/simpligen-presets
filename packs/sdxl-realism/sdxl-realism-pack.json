@@ -1,7 +1,7 @@
 {
   "id": "sdxl-realism-pack",
   "name": "Community — SDXL Realism",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "author": "various",
   "nsfw": false,
   "description": "Model format: fp16, not quantized. Steps: 30 to 35 by default, depending on the card.\n\nGeneral SDXL 1.0 photoreal checkpoints for lifelike people and scenes.",
@@ -110,7 +110,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Triple Headed Monkey's Realism by Triple_Headed_Monkey",
+          "url": "https://civitai.com/models/237793"
+        }
+      ]
     },
     {
       "id": "epicrealism-xl",
@@ -178,7 +184,13 @@
           }
         ]
       },
-      "tagline": "Photoreal SDXL realism"
+      "tagline": "Photoreal SDXL realism",
+      "credits": [
+        {
+          "label": "epiCRealism XL by epinikion",
+          "url": "https://civitai.com/models/277058"
+        }
+      ]
     },
     {
       "id": "juggernaut-xl-ragnarok",
@@ -247,7 +259,13 @@
           }
         ]
       },
-      "tagline": "Versatile photoreal SDXL"
+      "tagline": "Versatile photoreal SDXL",
+      "credits": [
+        {
+          "label": "Juggernaut XL by KandooAI",
+          "url": "https://civitai.com/models/133005"
+        }
+      ]
     },
     {
       "id": "realvisxl-v50",
@@ -433,7 +451,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Pure Tukano NSFW by Tukanazo1966",
+          "url": "https://civitai.com/models/2784467"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "community-ideogram-4",
   "name": "Community — Ideogram 4",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "author": "Michael Pate (community)",
   "nsfw": false,
   "minComfyuiVersion": "v0.28.0",
@@ -119,7 +119,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Lenovo UltraReal by Danrisi",
+          "url": "https://civitai.com/models/1662740"
+        }
+      ]
     },
     {
       "id": "ideogram4-instant-graphic",
@@ -228,7 +234,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Lenovo UltraReal by Danrisi",
+          "url": "https://civitai.com/models/1662740"
+        }
+      ]
     }
   ]
 }

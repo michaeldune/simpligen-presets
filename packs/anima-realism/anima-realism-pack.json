@@ -1,7 +1,7 @@
 {
   "id": "anima-realism-pack",
   "name": "Community — Anima Realism",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "author": "various",
   "nsfw": false,
   "description": "Model format: not quantized (bf16 or fp16, depending on the card). Steps: 12 to 30 by default, depending on the card.\n\nAnima (Cosmos) photoreal checkpoints.",
@@ -219,7 +219,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Photanima by liftweights",
+          "url": "https://civitai.com/models/2645333"
+        }
+      ]
     },
     {
       "id": "jedpointreal-anima-v1",

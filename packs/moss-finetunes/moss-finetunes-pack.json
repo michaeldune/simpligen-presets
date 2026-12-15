@@ -1,7 +1,7 @@
 {
   "id": "moss-finetunes-pack",
   "name": "Community — MOSS-Image Finetunes",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "addedAt": "2026-10-19",
   "author": "toya_san / catlover1937 / lodestones / malcolmrey / lonecatone23 / nuko_masshigura / _HaDeS_ / VeritasNovem (pack: michaeldune)",
   "nsfw": false,
@@ -231,7 +231,13 @@
             "description": "Power Lora Loader (user LoRA slot)"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Moody Moss Mix by catlover1937",
+          "url": "https://civitai.com/models/3007871"
+        }
+      ]
     },
     {
       "id": "moss-ft-kromoss-turbo",
@@ -550,7 +556,13 @@
             "description": "Power Lora Loader (user LoRA slot)"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "AniMOSSity by lonecatone23",
+          "url": "https://civitai.com/models/3010746"
+        }
+      ]
     },
     {
       "id": "moss-ft-cat-tower",
@@ -763,7 +775,13 @@
             "description": "Power Lora Loader (user LoRA slot)"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "MOSS Ad Infinitum Press by AriaMaiven",
+          "url": "https://civitai.com/models/3046306"
+        }
+      ]
     },
     {
       "id": "moss-ft-shutter8-v20",
@@ -885,7 +903,13 @@
           "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
           "https://civitai.com/api/download/models/3515934?fileId=3432846": 5413698798
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "SHUTTER8 by _HaDeS_",
+          "url": "https://civitai.com/models/3070803"
+        }
+      ]
     },
     {
       "id": "moss-ft-aet-v10",

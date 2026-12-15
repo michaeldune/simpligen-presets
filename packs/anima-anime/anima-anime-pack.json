@@ -1,7 +1,7 @@
 {
   "id": "anima-anime-pack",
   "name": "Anima Anime",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": "various",
   "nsfw": false,
   "description": "Model format: not quantized (bf16 or fp16, depending on the card). Steps: 10 to 35 by default, depending on the card.\n\nAnima (Cosmos) anime checkpoints: the official models and the fast cards. Anima Base v1.0 (the widest range of styles), the official Anima Turbo v1.1 (10 steps, about 6 s) and the official Anima-2.9B v1 preview, plus VXP Anima Turbo, the two RDBT distills and Diving v8 (flat TV-anime cel shading). Since 2.1.0, Anima Cat Tower v1.1 (soft, polished portraits from plain sentences) and Vanima v2.0 (Anima Base with bolder outlines). Since 2.0.0 the other cards are in Anima Large (the 2.9B and 3.8B fine-tunes), Anima Anime Mixes (clean, bright mixes) and Anima Art & Styles (soft, 2.5D and painterly looks). Prompt with Danbooru tags, except Cat Tower, which takes plain sentences. All Anima cards share the Qwen 0.6B text encoder and Qwen-Image VAE.",
@@ -316,7 +316,13 @@
           }
         ]
       },
-      "tagline": "Distilled Anima illustration"
+      "tagline": "Distilled Anima illustration",
+      "credits": [
+        {
+          "label": "RDBT by reakaakasky",
+          "url": "https://civitai.com/models/2356447"
+        }
+      ]
     },
     {
       "id": "rdbt-anima-v23-16s",
@@ -421,7 +427,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "RDBT by reakaakasky",
+          "url": "https://civitai.com/models/2356447"
+        }
+      ]
     },
     {
       "id": "diving-anima-v8",

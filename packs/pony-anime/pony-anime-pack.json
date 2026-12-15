@@ -1,7 +1,7 @@
 {
   "id": "pony-anime-pack",
   "name": "Community — Pony Anime",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "author": "various",
   "nsfw": false,
   "description": "Model format: fp16, not quantized. Steps: 25 to 30 by default, depending on the card.\n\nPony-based SDXL checkpoints for anime, illustration, and stylized characters.",
@@ -216,7 +216,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "AniVerse Pony XL by Samael1976",
+          "url": "https://civitai.com/models/594253"
+        }
+      ]
     },
     {
       "id": "prefect-pony-xl-v6",
@@ -319,7 +325,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Prefect Pony XL by Goofy_Ai",
+          "url": "https://civitai.com/models/439889"
+        }
+      ]
     },
     {
       "id": "autismmix-sdxl-confetti",
@@ -527,7 +539,13 @@
         "values": {
           "quality": ""
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "Osorubeshi-Ultra by OsorubeshiAI",
+          "url": "https://civitai.com/models/596501"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "anima-large-pack",
   "name": "Anima Large",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "various",
   "nsfw": false,
   "description": "Model format: bf16, not quantized. Steps: 25 to 30 by default, depending on the card.\n\nAnima fine-tunes on the bigger bases: the 40-layer Anima 2.9B (Nova Orange, Nova Anime, Delta Mix v7 Flat, KodoraAN, CC-Dream Island Mature, One Obsession 2.9B v2) and the 52-layer 3.8B (Delta Mix V8). Finer detail and fuller backgrounds than the regular Anima cards, at about 20-40 s a picture on a 12 GB card and a 7-9 GB download each. These cards came from Anima Anime when it was split on 2026-11-10; the official Anima-2.9B v1 preview stays in Anima Anime. Pawhibited v1.0 was retired in 1.0.3 after its author deleted it from Civitai. Prompt with Danbooru tags. All Anima cards share the Qwen 0.6B text encoder and Qwen-Image VAE.",
@@ -221,7 +221,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Anima Delta Mix 2.9B by _Luner_",
+          "url": "https://civitai.com/models/2898169"
+        }
+      ]
     },
     {
       "id": "kodoraan-v5",
@@ -326,7 +332,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "KodoraAN by Kodora",
+          "url": "https://civitai.com/models/2798955"
+        }
+      ]
     },
     {
       "id": "ccdream-island-29b-mature",
@@ -644,7 +656,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "One obsession by maxfeifei8",
+          "url": "https://civitai.com/models/1318945"
+        }
+      ]
     },
     {
       "id": "anima-delta-mix-38b-v8",
@@ -750,7 +768,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Anima Delta Mix 3.8B Qwen 0.6B by _Luner_",
+          "url": "https://civitai.com/models/2896329"
+        }
+      ]
     }
   ]
 }

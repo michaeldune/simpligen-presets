@@ -1,7 +1,7 @@
 {
   "id": "moody-real-mix-pack",
   "name": "Community — Moody Models",
-  "version": "7.5.7",
+  "version": "7.5.8",
   "author": "catlover1937",
   "nsfw": false,
   "description": "Model format: fp8. Steps: 4 to 40 by default, depending on the card.\n\nLocal Moody model variants collected into one selectable preset group.",
@@ -106,7 +106,13 @@
           }
         ]
       },
-      "tagline": "Z-Image photoreal portraits"
+      "tagline": "Z-Image photoreal portraits",
+      "credits": [
+        {
+          "label": "Moody Real Mix by catlover1937",
+          "url": "https://civitai.com/models/621441"
+        }
+      ]
     },
     {
       "id": "moody-real-v7-global-fp8",
@@ -203,7 +209,13 @@
           }
         ]
       },
-      "tagline": "Z-Image photoreal, global lighting"
+      "tagline": "Z-Image photoreal, global lighting",
+      "credits": [
+        {
+          "label": "Moody Real Mix by catlover1937",
+          "url": "https://civitai.com/models/621441"
+        }
+      ]
     },
     {
       "id": "moody-wild-v4-base-fp8",
@@ -300,7 +312,13 @@
           }
         ]
       },
-      "tagline": "Z-Image expressive realism"
+      "tagline": "Z-Image expressive realism",
+      "credits": [
+        {
+          "label": "Moody Wild Mix by catlover1937",
+          "url": "https://civitai.com/models/2384856"
+        }
+      ]
     },
     {
       "id": "moody-desire-v2-pro-fp8",
@@ -389,7 +407,13 @@
           "sizeGB": 18
         }
       },
-      "tagline": "Flux-based photoreal (uncensored)"
+      "tagline": "Flux-based photoreal (uncensored)",
+      "credits": [
+        {
+          "label": "Moody Desire Mix by catlover1937",
+          "url": "https://civitai.com/models/2519616"
+        }
+      ]
     },
     {
       "id": "moody-pro-v13-fp8",
@@ -485,7 +509,13 @@
           }
         ]
       },
-      "tagline": "Z-Image balanced photoreal"
+      "tagline": "Z-Image balanced photoreal",
+      "credits": [
+        {
+          "label": "Moody Pro Mix by catlover1937",
+          "url": "https://civitai.com/models/620406"
+        }
+      ]
     }
   ]
 }

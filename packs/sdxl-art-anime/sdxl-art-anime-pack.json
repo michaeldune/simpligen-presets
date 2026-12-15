@@ -1,7 +1,7 @@
 {
   "id": "sdxl-art-anime-pack",
   "name": "Community — SDXL Art & Anime",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "author": "various",
   "nsfw": false,
   "description": "Model format: fp16, not quantized. Steps: 28 to 30 by default, depending on the card.\n\nStylized, artistic, and anime SDXL 1.0 checkpoints.",
@@ -109,7 +109,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "SDXL Unstable Diffusers YamerMIX by Yamer",
+          "url": "https://civitai.com/models/84040"
+        }
+      ]
     },
     {
       "id": "sdxl-niji-seven",
@@ -209,7 +215,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "SDXL_Niji_Seven by Stan_Katayama",
+          "url": "https://civitai.com/models/120765"
+        }
+      ]
     },
     {
       "id": "cheyenne-v16",
@@ -379,7 +391,13 @@
           }
         ]
       },
-      "tagline": "Versatile stylized SDXL"
+      "tagline": "Versatile stylized SDXL",
+      "credits": [
+        {
+          "label": "LEOSAM's HelloWorld XL by LEOSAM",
+          "url": "https://civitai.com/models/43977"
+        }
+      ]
     },
     {
       "id": "legacy-atelier-v10",
@@ -583,7 +601,13 @@
         "values": {
           "quality": ""
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "Gock So Anime Love Song by GockSo",
+          "url": "https://civitai.com/models/768580"
+        }
+      ]
     },
     {
       "id": "animagine-xl-40",

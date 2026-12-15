@@ -1,7 +1,7 @@
 {
   "id": "anima-art-styles-pack",
   "name": "Anima Art & Styles",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "various",
   "nsfw": false,
   "description": "Model format: not quantized (bf16 or fp16, depending on the card), except BlueberryMix TURBO T6 (int8). Steps: 8 to 30 by default, depending on the card.\n\nAnima checkpoints with a softer or moodier look of their own: MiaoMiao Harem (expression and skin detail), Pie Models Cream v2 (soft, glowing 2.5D), Riaku Lab (painterly atmosphere and complex light), Pearly Unknown (muted, moody, semi-real, deep backgrounds), MyGoo (soft 2.5D with warm, photo-like light), Fn-Moment v4.1 (cinematic anime with cool dusk light and warm rim light) and, since 1.2.0, SlivaniMix v2.0 (a steady style across seeds, at about 1.6 MP) and BlueberryMix TURBO T6 (Mature: 8 steps, int8, for older cards). The first five came from Anima Anime when it was split on 2026-11-10. For photoreal people use Anima Realism. Prompt with Danbooru tags. All Anima cards share the Qwen 0.6B text encoder and Qwen-Image VAE.",
@@ -118,7 +118,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "MiaoMiao Harem by MIAOKA",
+          "url": "https://civitai.com/models/934764"
+        }
+      ]
     },
     {
       "id": "pie-models-anima-cream-v2",
@@ -224,7 +230,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Pie Models Anima by mommymia",
+          "url": "https://civitai.com/models/2757117"
+        }
+      ]
     },
     {
       "id": "riaku-lab-v1",
@@ -542,7 +554,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "mygoo_v005 by forest919",
+          "url": "https://civitai.com/models/2695108"
+        }
+      ]
     },
     {
       "id": "fn-moment-anima-v41",
@@ -648,7 +666,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Fn-Moment Anima-Turbo by fannon",
+          "url": "https://civitai.com/models/2733842"
+        }
+      ]
     },
     {
       "id": "slivanimix-v20",

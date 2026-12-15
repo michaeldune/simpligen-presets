@@ -1,7 +1,7 @@
 {
   "id": "illustrious-realism-pack",
   "name": "Community — Illustrious Realism",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "author": "various",
   "nsfw": false,
   "description": "Model format: fp16, not quantized. Steps: 8 to 30 by default, depending on the card.\n\nA collection of Illustrious-based photoreal SDXL checkpoints for lifelike output.",
@@ -113,7 +113,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Illustrious Realism by llikswonskcalb",
+          "url": "https://civitai.com/models/2354628"
+        }
+      ]
     },
     {
       "id": "catpony-real-v60",
@@ -515,7 +521,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Semi-Real by mommymia",
+          "url": "https://civitai.com/models/1945811"
+        }
+      ]
     },
     {
       "id": "babes-illustrious-v55-fp16",
@@ -622,7 +634,13 @@
             "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Babes Illustrious By Stable Yogi by Stable_Yogi",
+          "url": "https://civitai.com/models/1134825"
+        }
+      ]
     }
   ]
 }

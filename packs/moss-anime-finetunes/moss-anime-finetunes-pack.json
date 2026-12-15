@@ -1,7 +1,7 @@
 {
   "id": "moss-anime-finetunes-pack",
   "name": "Community — MOSS-Image Anime Finetunes",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "addedAt": "2026-11-22",
   "author": "CitronLegacy / uraoto / Ikena / maxfeifei8 / ZoeJoe / aueki4g467 (pack: michaeldune)",
   "nsfw": false,
@@ -343,7 +343,13 @@
             "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "Hassaku MOSS by Ikena",
+          "url": "https://civitai.com/models/3042737"
+        }
+      ]
     },
     {
       "id": "moss-anime-one-obsession-v2",
@@ -464,7 +470,13 @@
           "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
           "https://civitai.com/api/download/models/3515058?fileId=3431735": 5413706205
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "One obsession_MOSS by maxfeifei8",
+          "url": "https://civitai.com/models/3039453"
+        }
+      ]
     },
     {
       "id": "moss-anime-animos-v2b",
@@ -586,7 +598,13 @@
           "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
           "https://civitai.com/api/download/models/3503381?fileId=3416723": 5413698934
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "AniMos by ZoeJoe",
+          "url": "https://civitai.com/models/3072903"
+        }
+      ]
     },
     {
       "id": "moss-anime-moss-fet-v10",

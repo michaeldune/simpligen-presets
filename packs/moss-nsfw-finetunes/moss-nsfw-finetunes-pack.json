@@ -1,7 +1,7 @@
 {
   "id": "moss-nsfw-finetunes-pack",
   "name": "Community — MOSS-Image Figure Finetunes",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "addedAt": "2026-10-19",
   "author": "iamddtla / neuroshaman / J1B / CrHasher / pahpah / Langzaigg (pack: michaeldune)",
   "nsfw": true,
@@ -125,7 +125,13 @@
             "description": "Power Lora Loader (user LoRA slot)"
           }
         ]
-      }
+      },
+      "credits": [
+        {
+          "label": "PornMaster Moss by iamddtla",
+          "url": "https://civitai.com/models/3008033"
+        }
+      ]
     },
     {
       "id": "moss-nsfw-artius",

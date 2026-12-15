@@ -1,7 +1,7 @@
 {
   "id": "krea2-december-pack",
   "name": "Community — Krea 2 December",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "addedAt": "2026-12-14",
   "author": "770020801 / bonkaiii187 / Viliant_AI (pack: michaeldune)",
   "nsfw": false,
@@ -252,7 +252,13 @@
           "https://huggingface.co/Comfy-Org/Qwen3-VL/resolve/02f0d3eefb59528799653d16735818801177ef1f/text_encoders/qwen3vl_4b_fp8_scaled.safetensors": 5242467968,
           "https://civitai.com/api/download/models/3288209?fileId=3187573": 25640201240
         }
-      }
+      },
+      "credits": [
+        {
+          "label": "Bonkaiii Clean Krea2 by bonkaiii187",
+          "url": "https://civitai.com/models/2907451"
+        }
+      ]
     },
     {
       "id": "unrealvision-krea2-fp8-turbo",

@@ -1,7 +1,7 @@
 {
   "id": "pie-models-pack",
   "name": "Pie Models",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "addedAt": "2026-11-09",
   "author": "mommymia",
   "nsfw": false,
@@ -125,7 +125,13 @@
           }
         ]
       },
-      "tagline": "Soft, glossy anime with bright pink eyes"
+      "tagline": "Soft, glossy anime with bright pink eyes",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-nutella",
@@ -228,7 +234,13 @@
           }
         ]
       },
-      "tagline": "Sharp anime line work and smooth shading"
+      "tagline": "Sharp anime line work and smooth shading",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-jam",
@@ -331,7 +343,13 @@
           }
         ]
       },
-      "tagline": "Warm, stylized anime with amber eyes"
+      "tagline": "Warm, stylized anime with amber eyes",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-cherry",
@@ -434,7 +452,13 @@
           }
         ]
       },
-      "tagline": "Anime mixed with Western comic style"
+      "tagline": "Anime mixed with Western comic style",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-mango",
@@ -537,7 +561,13 @@
           }
         ]
       },
-      "tagline": "Glossy, vibrant semi-real anime"
+      "tagline": "Glossy, vibrant semi-real anime",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-key-lime",
@@ -639,7 +669,13 @@
           }
         ]
       },
-      "tagline": "Polished semi-real look with soft lustre"
+      "tagline": "Polished semi-real look with soft lustre",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-impossible",
@@ -742,7 +778,13 @@
           }
         ]
       },
-      "tagline": "The most realistic Pie: near-photo faces"
+      "tagline": "The most realistic Pie: near-photo faces",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     },
     {
       "id": "pie-raspberry",
@@ -845,7 +887,13 @@
           }
         ]
       },
-      "tagline": "Bold line art and darker, muted colour"
+      "tagline": "Bold line art and darker, muted colour",
+      "credits": [
+        {
+          "label": "Pie Models by mommymia",
+          "url": "https://civitai.com/models/1593793"
+        }
+      ]
     }
   ]
 }
