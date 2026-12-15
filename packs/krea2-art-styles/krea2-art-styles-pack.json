@@ -976,6 +976,7 @@
         "unetUrl": "https://civitai.com/api/download/models/3450821?fileId=3350844",
         "clip": "qwen3vl_4b_fp8_scaled.safetensors",
         "vae": "qwen_image_vae.safetensors",
+        "volt": "off",
         "steps": 12,
         "cfg": 1,
         "denoise": 1,
