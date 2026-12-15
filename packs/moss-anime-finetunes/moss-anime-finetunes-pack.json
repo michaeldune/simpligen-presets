@@ -1,13 +1,13 @@
 {
   "id": "moss-anime-finetunes-pack",
   "name": "Community — MOSS-Image Anime Finetunes",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "addedAt": "2026-11-22",
-  "author": "CitronLegacy / uraoto / Ikena (pack: michaeldune)",
+  "author": "CitronLegacy / uraoto / Ikena / maxfeifei8 / ZoeJoe / aueki4g467 (pack: michaeldune)",
   "nsfw": false,
   "minAppVersion": "1.74.0",
   "minComfyuiVersion": "v0.43.0",
-  "description": "Model format and default steps by card: Galena CAT: bf16 at 25 steps; CottonMoss: int8 at 12 steps; Hassaku MOSS v0.1: int8 ConvRot at 30 steps.\n\nAnime finetunes of MOSS-Image from Civitai, requested on the SimpliGen Discord. Galena CAT: soft, cute anime with a retro touch. CottonMoss: a fast 12-step anime merge, still experimental. Hassaku MOSS: the Hassaku look, best with Danbooru tags. For the most polished MOSS anime, see MOSS Cat Tower in MOSS-Image Finetunes. They share the MOSS-Image text encoder and autoencoder, so each card adds only its own 5-10 GB if you already have the MOSS-Image pack. Needs a SimpliGen engine with MOSS-Image support, which today means the beta engine (Settings > Updates > beta).",
+  "description": "Model format and default steps by card: Galena CAT: bf16 at 25 steps; CottonMoss: int8 at 12 steps; Hassaku MOSS v0.1: int8 ConvRot at 30 steps; One Obsession MOSS BASE v2: plain int8 (no ConvRot) at 30 steps; AniMos v2b: int8 ConvRot at 50 steps; MOSS-FET v1.0: int8 ConvRot at 8 steps.\n\nAnime finetunes of MOSS-Image from Civitai, requested on the SimpliGen Discord. Galena CAT: soft, cute anime with a retro touch. CottonMoss: a fast 12-step anime merge, still experimental. Hassaku MOSS: the Hassaku look, best with Danbooru tags. Since 1.1.0: One Obsession (polished, glamorous anime), AniMos v2b (clean modern illustration, keeps MOSS lettering, with Skip Layer Guidance) and MOSS-FET (fast, dramatic, 8 steps). For the most polished MOSS anime, see MOSS Cat Tower in MOSS-Image Finetunes. They share the MOSS-Image text encoder and autoencoder, so each card adds only its own 5-10 GB if you already have the MOSS-Image pack. Needs a SimpliGen engine with MOSS-Image support, which today means the beta engine (Settings > Updates > beta).",
   "tags": [
     "Image",
     "MOSS",
@@ -19,7 +19,10 @@
     "https://civitai.com/api/download/models/3437076?fileId=3334385": "e4c528e52ceff2178c264b0fc409ad049c58c8120c4bafacb02fd8f16e8be4a9",
     "https://civitai.com/api/download/models/3458685?fileId=3360477": "fd19fcfbb2ffeabaa34add02ee3ec25852385499bc74ad4dc303b63b3d7b6eac",
     "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
-    "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5"
+    "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5",
+    "https://civitai.com/api/download/models/3515058?fileId=3431735": "56cd8d80bbfb8a21aec457b6ab3d4d628d0f91c16948dfaee85540f21185842f",
+    "https://civitai.com/api/download/models/3503381?fileId=3416723": "70ee1b9ee4e66b9c7f30154c1cae63b215de2020e158414635f3c3bbb4796c08",
+    "https://civitai.com/api/download/models/3502247?fileId=3415108": "af94146a8349e8f2212e57feb1d26ff49c42325051db92b60533ca2abbc9ccfa"
   },
   "presets": [
     {
@@ -340,6 +343,371 @@
             "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
           }
         ]
+      }
+    },
+    {
+      "id": "moss-anime-one-obsession-v2",
+      "name": "One Obsession MOSS BASE v2",
+      "tagline": "Polished, glamorous anime on MOSS-Image",
+      "icon": "💖",
+      "previewImage": "previews/moss-anime-one-obsession-v2.jpg",
+      "description": "Polished, glamorous anime: big bright eyes, glossy hair and strong contrast. maxfeifei8 brought the One Obsession look from Illustrious and Anima to MOSS-Image. It pulls every prompt toward anime glamour, even a photo prompt or a gruff old man.\n\nDescribe the picture in full sentences or Danbooru tags. The card adds the author's quality tags and negative prompt. The negative includes \"english text\", so lettering is weaker than on the MOSS-Image card; clear the negative if you need words.\n\nThis card uses the author's Euler with the SGM Uniform schedule at 30 steps and CFG 4, about 35 seconds a picture on a 12 GB card.\n\nModel format: plain int8, without ConvRot.",
+      "tags": [
+        "Image",
+        "MOSS",
+        "Anime",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "moss-image",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "moss-image"
+        ],
+        "minEngineVersion": "v0.43.0",
+        "provider": "comfyui",
+        "promptStyle": "natural",
+        "negativePrompt": "deformed hands, extra fingers, bad hands, mutated fingers, extra toes, lowres, (bad), text, error, fewer, extra, missing, worst quality, jpeg artifacts, low quality, watermark, unfinished, displeasing, oldest, early, signature, artistic error, username, bad feet, scan, [abstract], english text, shiny hair",
+        "displayModel": "One Obsession MOSS BASE v2 (int8)",
+        "workflow": "workflows/moss-anime-one-obsession-v2.json",
+        "unet": "oneObsessionMoss_baseV2Int8.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3515058?fileId=3431735",
+        "clip": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "steps": 30,
+        "cfg": 4,
+        "values": {
+          "quality": ""
+        },
+        "controls": {
+          "steps": {
+            "min": 25,
+            "max": 50,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 3,
+            "max": 5,
+            "step": 0.5
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 12.9,
+          "notes": "MOSS-Image DiT (diffusion_models) + Qwen3.5 9B w4a8 encoder + FLUX.2 VAE, shared with the MOSS-Image cards. No shift node: the engine's MOSS default is already shift 5, the value the authors give. Civitai model 'One obsession_MOSS' by maxfeifei8, model 3039453 / version 3515058 'BASE v2' / fileId 3431735 (primary file OneObsession_BASE_v2-INT8.safetensors, 5.04 GB, sha256 56cd8d80bbfb8a21aec457b6ab3d4d628d0f91c16948dfaee85540f21185842f). Header read 2026-12-14: int8_tensorwise without ConvRot, F16 rest, 'model.' prefix. Author: Euler sgm_uniform/simple, 30-50 steps, CFG 3-5, positive 'masterpiece, best quality, very aesthetic, ultra-detailed, high contrast,', negative as on the card (a full-width comma replaced). Bake: everything pulled toward polished anime glamour, even the gothic man; about 42 s engine-direct at 832x1248. Baked 2026-12-14 on a 4070 Ti 12 GB (SimpliGen engine, ComfyUI 0.48.2, direct submission) at 1024x1536 on 5 prompts x seeds 1003/2718 against stock MOSS-Image (er_sde, 25 steps, CFG 2.5), duplicate control pixel-identical (F:\\Claude-Work\\december-wishlist-20261214). Requested on the SimpliGen Discord (December checkpoint wishlist) or picked by Michael."
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
+          "https://civitai.com/api/download/models/3515058?fileId=3431735": 5413706205
+        }
+      }
+    },
+    {
+      "id": "moss-anime-animos-v2b",
+      "name": "AniMos v2b (MOSS)",
+      "tagline": "Clean modern anime illustration, MOSS lettering kept",
+      "icon": "🌸",
+      "previewImage": "previews/moss-anime-animos-v2b.jpg",
+      "description": "Clean, modern 2D anime illustration that keeps MOSS-Image's lettering and its handling of several characters in one scene. ZoeJoe trained it fully on MOSS-Image-heal. Photo prompts come out soft and dark, so use it for illustration.\n\nDescribe the picture in full sentences; leave the negative empty. For a bare one- or two-word prompt, the author suggests this negative: monochrome, sketch, simple background, white background, comic, text, watermark, lowres, blurry.\n\nThis card runs the author's graph: Euler at 50 steps, CFG 3, with Skip Layer Guidance on layer 22, about 33 seconds a picture on a 12 GB card.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Image",
+        "MOSS",
+        "Anime",
+        "Text",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "moss-image",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "moss-image"
+        ],
+        "minEngineVersion": "v0.43.0",
+        "provider": "comfyui",
+        "promptStyle": "natural",
+        "negativePrompt": "",
+        "displayModel": "AniMos v2b EMA (int8 ConvRot)",
+        "workflow": "workflows/moss-anime-animos-v2b.json",
+        "unet": "animos_v2b_ema_int8_convrot.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3503381?fileId=3416723",
+        "clip": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "steps": 50,
+        "cfg": 3,
+        "values": {
+          "quality": ""
+        },
+        "controls": {
+          "steps": {
+            "min": 30,
+            "max": 60,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 2.5,
+            "max": 4,
+            "step": 0.5
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 12.9,
+          "notes": "MOSS-Image DiT (diffusion_models) + Qwen3.5 9B w4a8 encoder + FLUX.2 VAE, shared with the MOSS-Image cards. No shift node: the engine's MOSS default is already shift 5, the value the authors give. Civitai model 'AniMos [MOSS Image]' by ZoeJoe, model 3072903 / version 3503381 'v2b (INT8 ConvRot EMA, 16GB)' / fileId 3416723 (primary file animos_v2b_ema_int8_convrot.safetensors, 5.04 GB, sha256 70ee1b9ee4e66b9c7f30154c1cae63b215de2020e158414635f3c3bbb4796c08). Header read 2026-12-14: int8_tensorwise ConvRot. Author graph: ModelSamplingAuraFlow shift 5 (= engine default, so no node) -> SkipLayerGuidanceDiTSimple single_layers 22, end 1.0 -> euler / simple, 50 steps, CFG 3; empty negative for descriptive prompts. The author pairs it with qwen3.5_9b_bf16 and flux2-vae_small; the card uses the shared MOSS-Image files. Bake (without SLG): clean anime, photos soft and dark, 28 s engine-direct. Baked 2026-12-14 on a 4070 Ti 12 GB (SimpliGen engine, ComfyUI 0.48.2, direct submission) at 1024x1536 on 5 prompts x seeds 1003/2718 against stock MOSS-Image (er_sde, 25 steps, CFG 2.5), duplicate control pixel-identical (F:\\Claude-Work\\december-wishlist-20261214). Requested on the SimpliGen Discord (December checkpoint wishlist) or picked by Michael."
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
+          "https://civitai.com/api/download/models/3503381?fileId=3416723": 5413698934
+        }
+      }
+    },
+    {
+      "id": "moss-anime-moss-fet-v10",
+      "name": "MOSS-FET v1.0 (turbo)",
+      "tagline": "Fast, dramatic anime in 8 steps",
+      "icon": "⚡",
+      "previewImage": "previews/moss-anime-moss-fet-v10.jpg",
+      "description": "Fast anime with a cool, dramatic look: 8 steps, about 11 seconds a picture on a 12 GB card, the fastest MOSS card. aueki4g467 calls the series an experimental test of full finetuning; expressions lean cool rather than cheerful.\n\nDescribe the picture in full sentences.\n\nThis card uses the author's settings: Res Multistep at 8 steps and CFG 1.5.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Image",
+        "MOSS",
+        "Anime",
+        "Turbo",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "moss-image",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "moss-image"
+        ],
+        "minEngineVersion": "v0.43.0",
+        "provider": "comfyui",
+        "promptStyle": "natural",
+        "negativePrompt": "",
+        "displayModel": "MOSS-FET v1.0 INT8 turbo",
+        "workflow": "workflows/moss-anime-moss-fet-v10.json",
+        "unet": "mossFet_v10Int8Turbo.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3502247?fileId=3415108",
+        "clip": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "steps": 8,
+        "cfg": 1.5,
+        "values": {
+          "quality": ""
+        },
+        "controls": {
+          "steps": {
+            "min": 6,
+            "max": 12,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 1,
+            "max": 2.5,
+            "step": 0.5
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 12.9,
+          "notes": "MOSS-Image DiT (diffusion_models) + Qwen3.5 9B w4a8 encoder + FLUX.2 VAE, shared with the MOSS-Image cards. No shift node: the engine's MOSS default is already shift 5, the value the authors give. Civitai model 'MOSS-FET' by aueki4g467, model 3024984 / version 3502247 'v1.0' / fileId 3415108 (primary file MOSS-FET_V10_INT8turbo.safetensors, 5.04 GB, sha256 af94146a8349e8f2212e57feb1d26ff49c42325051db92b60533ca2abbc9ccfa). Header read 2026-12-14: int8_tensorwise ConvRot; the file name says turbo. An NVFP4 file of the version is for RTX 50 cards and not primary. Author sample PNGs: res_multistep / simple, 8 steps, CFG 1.5, denoise 0.97 with a DMD2 LoRA at 0.72 (the card runs the file alone, denoise 1). Bake: dramatic, clean anime, 6 s a picture engine-direct. Baked 2026-12-14 on a 4070 Ti 12 GB (SimpliGen engine, ComfyUI 0.48.2, direct submission) at 1024x1536 on 5 prompts x seeds 1003/2718 against stock MOSS-Image (er_sde, 25 steps, CFG 2.5), duplicate control pixel-identical (F:\\Claude-Work\\december-wishlist-20261214). Requested on the SimpliGen Discord (December checkpoint wishlist) or picked by Michael."
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
+          "https://civitai.com/api/download/models/3502247?fileId=3415108": 5413698814
+        }
       }
     }
   ]

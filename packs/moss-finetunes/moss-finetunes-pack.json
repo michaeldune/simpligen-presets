@@ -1,13 +1,13 @@
 {
   "id": "moss-finetunes-pack",
   "name": "Community — MOSS-Image Finetunes",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "addedAt": "2026-10-19",
-  "author": "toya_san / catlover1937 / lodestones / malcolmrey / lonecatone23 / nuko_masshigura (pack: michaeldune)",
+  "author": "toya_san / catlover1937 / lodestones / malcolmrey / lonecatone23 / nuko_masshigura / _HaDeS_ / VeritasNovem (pack: michaeldune)",
   "nsfw": false,
   "minAppVersion": "1.74.0",
   "minComfyuiVersion": "v0.42.0",
-  "description": "Model format and default steps by card: Sam_MOSS Turbo: int8 at 8 steps; Moody Moss Mix and Moss Serenity v1.0: int8 ConvRot at 25 steps; Kromoss Turbo: int8 ConvRot at 8 steps; AniMOSSity v1.0 (bf16): bf16 (not quantized) at 25 steps; MOSS Cat Tower v1.0: int8 ConvRot at 50 steps; MOSS Ad Infinitum Press (Classic): int8 ConvRot at 30 steps.\n\nSeven MOSS-Image finetunes, each tested side by side against the MOSS-Image pack. Sam_MOSS Turbo (Civitai): natural-looking pictures in 8 steps, about 12 seconds on a 12 GB card. Moody Moss Mix (Civitai): deeper contrast and richer colour, 25 steps, about 27 seconds. Kromoss Turbo (lodestones, since 1.1.0): a full fine-tune of MOSS-Image Base with an 8-step LoRA, about 4 seconds, more variety and more literal layouts, but less reliable small lettering. Since 1.2.0, three the community asked for: Moss Serenity (brighter and flatter, about 23 seconds), AniMOSSity (deepest colour and contrast, bf16 only, about 53 seconds) and MOSS Cat Tower (the most polished anime, 50 steps with Skip Layer Guidance, about 34 seconds, engine v0.43.0 or later). Since 1.3.0, MOSS Ad Infinitum Press (Classic): vintage advertising posters from 1885 to 1948, about 26 seconds, engine v0.43.0 or later. Put every word you want on the picture in quotes. They share the MOSS-Image text encoder and autoencoder, so each card adds only its own 5-10 GB if you already have the MOSS-Image pack. Like that pack, it needs a SimpliGen engine with MOSS-Image support, which today means the beta engine (Settings > Updates > beta).",
+  "description": "Model format and default steps by card: Sam_MOSS Turbo: int8 at 8 steps; Moody Moss Mix and Moss Serenity v1.0: int8 ConvRot at 25 steps; Kromoss Turbo: int8 ConvRot at 8 steps; AniMOSSity v1.0 (bf16): bf16 (not quantized) at 25 steps; MOSS Cat Tower v1.0: int8 ConvRot at 50 steps; MOSS Ad Infinitum Press (Classic): int8 ConvRot at 30 steps; Shutter8 v2.0: int8 ConvRot at 25 steps; A.E.T. v1.0: bf16 (not quantized) at 30 steps.\n\nNine MOSS-Image finetunes, each tested side by side against the MOSS-Image pack. Sam_MOSS Turbo (Civitai): natural-looking pictures in 8 steps, about 12 seconds on a 12 GB card. Moody Moss Mix (Civitai): deeper contrast and richer colour, 25 steps, about 27 seconds. Kromoss Turbo (lodestones, since 1.1.0): a full fine-tune of MOSS-Image Base with an 8-step LoRA, about 4 seconds, more variety and more literal layouts, but less reliable small lettering. Since 1.2.0, three the community asked for: Moss Serenity (brighter and flatter, about 23 seconds), AniMOSSity (deepest colour and contrast, bf16 only, about 53 seconds) and MOSS Cat Tower (the most polished anime, 50 steps with Skip Layer Guidance, about 34 seconds, engine v0.43.0 or later). Since 1.3.0, MOSS Ad Infinitum Press (Classic): vintage advertising posters from 1885 to 1948, about 26 seconds, engine v0.43.0 or later. Since 1.4.0, Shutter8 v2.0 (natural, unretouched photographs) and A.E.T. v1.0 (sharp, glamorous sci-fi and fantasy characters, bf16). Put every word you want on the picture in quotes. They share the MOSS-Image text encoder and autoencoder, so each card adds only its own 5-10 GB if you already have the MOSS-Image pack. Like that pack, it needs a SimpliGen engine with MOSS-Image support, which today means the beta engine (Settings > Updates > beta).",
   "tags": [
     "Image",
     "Text",
@@ -23,7 +23,9 @@
     "https://civitai.com/api/download/models/3432032?fileId=3328199": "d5fc52c117d6da0975ed9135ba75cadb443caa1df8ac7b0e7162b9a4d9d0ce17",
     "https://civitai.com/api/download/models/3416779?fileId=3309934": "053e93a581d8274bf9d268eaad36e771389c6d63e38a4c3abe3f60c30129e851",
     "https://civitai.com/api/download/models/3426780?fileId=3321854": "ad39fb65e1609e2c6584ac76ad80fcef8028c50e3d023b8da9ae0949074aedef",
-    "https://civitai.com/api/download/models/3463292?fileId=3366195": "24b6af1480c8cfe32149747bc25b6caeb2008c64b49cdbacc7ca17e4a870f14a"
+    "https://civitai.com/api/download/models/3463292?fileId=3366195": "24b6af1480c8cfe32149747bc25b6caeb2008c64b49cdbacc7ca17e4a870f14a",
+    "https://civitai.com/api/download/models/3515934?fileId=3432846": "7eac27a6437ecd2f223b281859344b9b78674e6897e424017a527023400c4f42",
+    "https://civitai.com/api/download/models/3479797?fileId=3386098": "9857d2dfd05f8194862013d6c55af83ce6e2d3af063b7d601c9e4f1a7b51f091"
   },
   "presets": [
     {
@@ -761,6 +763,250 @@
             "description": "Power Lora Loader (user LoRA slot)"
           }
         ]
+      }
+    },
+    {
+      "id": "moss-ft-shutter8-v20",
+      "name": "Shutter8 v2.0 (MOSS)",
+      "tagline": "Natural, unretouched photographs",
+      "icon": "📸",
+      "previewImage": "previews/moss-ft-shutter8-v20.jpg",
+      "description": "Natural, unretouched photographs: real skin, fabric and hair detail, believable light and a candid feel. _HaDeS_ trained it on MOSS-Image Base as part of the HaDeS MOSS suite; v2.0 also improves lettering and editorial layouts.\n\nDescribe the picture in full sentences, with the light and lens if you want a softer portrait. Do not pile up skin-texture words: v2.0 already adds detail, and harsh light plus those words overdoes it.\n\nThis card uses the author's settings: Euler at 25 steps and CFG 2.5, about 19 seconds a picture on a 12 GB card. The author renders at 1344x1792 and larger; this card stays at about 1 MP like the other MOSS cards.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Image",
+        "MOSS",
+        "Realistic",
+        "Text",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "moss-image",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "moss-image"
+        ],
+        "minEngineVersion": "v0.43.0",
+        "provider": "comfyui",
+        "promptStyle": "natural",
+        "negativePrompt": "",
+        "displayModel": "Shutter8 v2.0 Full (int8 ConvRot)",
+        "workflow": "workflows/moss-ft-shutter8-v20.json",
+        "unet": "shutter8_v20Int8.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3515934?fileId=3432846",
+        "clip": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "steps": 25,
+        "cfg": 2.5,
+        "values": {
+          "quality": ""
+        },
+        "controls": {
+          "steps": {
+            "min": 20,
+            "max": 50,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 2,
+            "max": 4,
+            "step": 0.5
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 12.9,
+          "notes": "MOSS-Image DiT (diffusion_models) + Qwen3.5 9B w4a8 encoder + FLUX.2 VAE, shared with the MOSS-Image cards. No shift node: the engine's MOSS default is already shift 5, the value the authors give. Civitai model 'SHUTTER8' by _HaDeS_, model 3070803 / version 3515934 'v2.0 - Full' / fileId 3432846 (primary file Shutter v2.0_A_INT8.safetensors, 5.04 GB, sha256 7eac27a6437ecd2f223b281859344b9b78674e6897e424017a527023400c4f42). Header read 2026-12-14: int8_tensorwise ConvRot. Author: Euler / Simple, 25-50 steps, CFG 2.5, flow shift 5 (= engine default), 1344x1792 / 1472x1920; an optional external Turbo LoRA (8 steps) is not baked in. Bake: natural photo look, 14 s engine-direct. Baked 2026-12-14 on a 4070 Ti 12 GB (SimpliGen engine, ComfyUI 0.48.2, direct submission) at 1024x1536 on 5 prompts x seeds 1003/2718 against stock MOSS-Image (er_sde, 25 steps, CFG 2.5), duplicate control pixel-identical (F:\\Claude-Work\\december-wishlist-20261214). Requested on the SimpliGen Discord (December checkpoint wishlist) or picked by Michael."
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
+          "https://civitai.com/api/download/models/3515934?fileId=3432846": 5413698798
+        }
+      }
+    },
+    {
+      "id": "moss-ft-aet-v10",
+      "name": "A.E.T. v1.0 (MOSS)",
+      "tagline": "Sharp, glamorous sci-fi and fantasy characters",
+      "icon": "🛡️",
+      "previewImage": "previews/moss-ft-aet-v10.jpg",
+      "description": "Sharper, more glamorous characters than MOSS-Image, with a dark, moody grade: fitted suits, polished armour, striking faces. VeritasNovem tagged it for sci-fi, cyberpunk, fantasy and realistic women. Staging stays close to MOSS-Image.\n\nDescribe the picture in full sentences. It is the full bf16 file: a 10.2 GB download and the slowest MOSS card.\n\nThis card uses the author's ER SDE at 30 steps and CFG 3, about 55 seconds a picture on a 12 GB card.\n\nModel format: bf16, not quantized.",
+      "tags": [
+        "Image",
+        "MOSS",
+        "Realistic",
+        "Fantasy",
+        "Local"
+      ],
+      "enabled": true,
+      "promptStyle": "natural",
+      "template": "sdxl",
+      "ui": {
+        "visibleFields": [
+          "content",
+          "aspectRatio",
+          "shotType",
+          "environment",
+          "lightingSource",
+          "atmosphere"
+        ]
+      },
+      "image": {
+        "promptFamily": "moss-image",
+        "supports": [
+          "local"
+        ],
+        "baseModels": [
+          "moss-image"
+        ],
+        "minEngineVersion": "v0.43.0",
+        "provider": "comfyui",
+        "promptStyle": "natural",
+        "negativePrompt": "",
+        "displayModel": "A.E.T. MOSS v1.0 (bf16)",
+        "workflow": "workflows/moss-ft-aet-v10.json",
+        "unet": "aetMoss_v10Bf16.safetensors",
+        "unetUrl": "https://civitai.com/api/download/models/3479797?fileId=3386098",
+        "clip": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "vae": "flux2-vae.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors",
+        "steps": 30,
+        "cfg": 3,
+        "values": {
+          "quality": ""
+        },
+        "controls": {
+          "steps": {
+            "min": 25,
+            "max": 50,
+            "step": 1,
+            "affectsCost": true
+          },
+          "cfg": {
+            "min": 2,
+            "max": 4,
+            "step": 0.5
+          }
+        },
+        "resolutionOverrides": {
+          "1:1": {
+            "width": 1024,
+            "height": 1024
+          },
+          "16:9": {
+            "width": 1344,
+            "height": 768
+          },
+          "9:16": {
+            "width": 768,
+            "height": 1344
+          },
+          "4:3": {
+            "width": 1184,
+            "height": 896
+          },
+          "3:4": {
+            "width": 896,
+            "height": 1184
+          },
+          "21:9": {
+            "width": 1536,
+            "height": 656
+          },
+          "3:2": {
+            "width": 1248,
+            "height": 832
+          },
+          "2:3": {
+            "width": 832,
+            "height": 1248
+          }
+        },
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 17.6,
+          "notes": "MOSS-Image DiT (diffusion_models) + Qwen3.5 9B w4a8 encoder + FLUX.2 VAE, shared with the MOSS-Image cards. No shift node: the engine's MOSS default is already shift 5, the value the authors give. Civitai model 'A.E.T. [MOSS]' by VeritasNovem, model 3058359 / version 3479797 'v1.0' / fileId 3386098 (primary file Aet-MOSS_v1.0_bf16.safetensors, 9.47 GB, sha256 9857d2dfd05f8194862013d6c55af83ce6e2d3af063b7d601c9e4f1a7b51f091). Header read 2026-12-14: 100% BF16. An int8 file of the version exists but is not primary, and the store serves the primary file. Author: er_sde or euler, about 25-50 steps, CFG about 3. Bake: dark, moody, near stock on general prompts, about 58 s engine-direct; targeted test (sci-fi pilot and fantasy archer, 2 seeds): sharper, more glamorous characters than stock, same staging. Baked 2026-12-14 on a 4070 Ti 12 GB (SimpliGen engine, ComfyUI 0.48.2, direct submission) at 1024x1536 on 5 prompts x seeds 1003/2718 against stock MOSS-Image (er_sde, 25 steps, CFG 2.5), duplicate control pixel-identical (F:\\Claude-Work\\december-wishlist-20261214). Requested on the SimpliGen Discord (December checkpoint wishlist) or picked by Michael."
+        },
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "description": "Power Lora Loader (user LoRA slot)",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4",
+            "commit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/flux2-dev/resolve/ed33133cd56476eac818c0943b6f9419b3e4a3a1/split_files/vae/flux2-vae.safetensors": 336213556,
+          "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors": 7343591088,
+          "https://civitai.com/api/download/models/3479797?fileId=3386098": 10164663992
+        }
       }
     }
   ]
