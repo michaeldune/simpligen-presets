@@ -1,0 +1,96 @@
+{
+  "id": "ace-music-pack",
+  "name": "ACE Music",
+  "version": "1.0.0",
+  "addedAt": "2026-12-16",
+  "author": "ACE Music (pack: michaeldune)",
+  "nsfw": false,
+  "minAppVersion": "1.101.0",
+  "minComfyuiVersion": "v0.49.0",
+  "credits": [
+    {
+      "label": "ACE Music",
+      "url": "https://acemusic.ai"
+    }
+  ],
+  "checksums": {
+    "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/2af5ac7828712fb1cffb6aece3b57726e5cb9e3d/checkpoints/ace_music_v1_flash_int8_convrot.safetensors": "488199ccb20e60b094a89b4f0a1e3a1d490a474e82eafe81ccb7c8baaa7fa71f"
+  },
+  "description": "Whole songs from a style description and optional lyrics with ACE Music V1 Flash: up to 10 minutes of 48 kHz stereo, sung in about 30 languages, or instrumental when the lyrics box is empty. It writes a plan and a score first, then the song. On a 4070 Ti 12 GB a 5.5-minute song took about 2 minutes. Runs only on your own GPU. Needs SimpliGen 1.101.0 and the engine at ComfyUI v0.49 or newer. ACE Music's licence allows commercial use under US$500k a year in revenue.\n\nModel format: int8 ConvRot, one 6.9 GB checkpoint.",
+  "tags": [
+    "Local",
+    "Audio",
+    "Music"
+  ],
+  "presets": [
+    {
+      "id": "ace-music-flash",
+      "name": "ACE Music Flash",
+      "icon": "🎵",
+      "enabled": true,
+      "tagline": "Whole songs with vocals or instrumental, from a style and lyrics",
+      "description": "Describe the style (language first, then genre, voice, instruments, mood and tempo) and add lyrics with section tags. Leave the lyrics empty for an instrumental. Set the length close to the song you want: the song can end early, but a limit far past the lyrics can make it sing the song again from the top.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Music",
+        "Audio",
+        "Local"
+      ],
+      "previewImage": "previews/ace-music-flash.jpg",
+      "audio": {
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "ACE Music V1 Flash (int8 ConvRot)",
+        "workflow": "workflows/audio_ace_music_flash.json",
+        "checkpoint": "ace_music_v1_flash_int8_convrot.safetensors",
+        "checkpointUrl": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/2af5ac7828712fb1cffb6aece3b57726e5cb9e3d/checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+        "ui": {
+          "promptLabel": "Style",
+          "negativePrompt": false
+        },
+        "controls": {
+          "seconds": {
+            "min": 10,
+            "max": 600,
+            "step": 5,
+            "default": 120,
+            "label": "Maximum length (seconds)",
+            "note": "The song can finish earlier. Far past the lyrics, it may start the song again."
+          },
+          "lyrics": {
+            "kind": "text",
+            "multiline": true,
+            "maxLength": 4000,
+            "label": "Lyrics",
+            "placeholder": "Leave empty for an instrumental",
+            "note": "Tap a tag to add it on its own line, or type any [tag] yourself. Name the language in the style if the lyrics are not English.",
+            "default": "",
+            "inserts": [
+              "[Intro]",
+              "[Verse]",
+              "[Pre-Chorus]",
+              "[Chorus]",
+              "[Bridge]",
+              "[Instrumental]",
+              "[Outro]"
+            ]
+          }
+        },
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 6.9,
+          "notes": "One checkpoint, ace_music_v1_flash_int8_convrot (6.9 GB) from Comfy-Org/ACE-Music-V1-Flash (commit 2af5ac7). 8.5 GB VRAM peak measured on a cloud L4; 8 GB cards are tight."
+        },
+        "checksums": {
+          "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/2af5ac7828712fb1cffb6aece3b57726e5cb9e3d/checkpoints/ace_music_v1_flash_int8_convrot.safetensors": "488199ccb20e60b094a89b4f0a1e3a1d490a474e82eafe81ccb7c8baaa7fa71f"
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/2af5ac7828712fb1cffb6aece3b57726e5cb9e3d/checkpoints/ace_music_v1_flash_int8_convrot.safetensors": 6916029163
+        }
+      }
+    }
+  ]
+}
