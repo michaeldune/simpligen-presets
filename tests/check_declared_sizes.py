@@ -123,7 +123,7 @@ def main(argv):
         manifest = json.loads(text)
         changed = False
         for p in manifest.get("presets", []):
-            kind = "video" if "video" in p else "image" if "image" in p else None
+            kind = next((k for k in ("video", "image", "audio") if k in p), None)
             if not kind:
                 continue
             c = p[kind]

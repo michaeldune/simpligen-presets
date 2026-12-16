@@ -1,0 +1,285 @@
+{
+  "id": "indextts-speech-pack",
+  "name": "IndexTTS Speech",
+  "version": "1.0.0",
+  "addedAt": "2026-12-16",
+  "author": "IndexTeam + T8mars (pack: michaeldune)",
+  "nsfw": false,
+  "minAppVersion": "1.101.0",
+  "minComfyuiVersion": "v0.49.0",
+  "credits": [
+    {
+      "label": "IndexTTS (IndexTeam)",
+      "url": "https://github.com/index-tts/index-tts"
+    },
+    {
+      "label": "IndexTTS 2.5 ComfyUI nodes (T8mars)",
+      "url": "https://github.com/T8mars/comfyui-indextts25-T8"
+    }
+  ],
+  "description": "Speech in a voice you supply: type the words, attach a few seconds of someone speaking, and IndexTTS 2.5 says it in that voice, with an emotion you describe in plain words. English, Chinese, Japanese, Spanish and Arabic. Runs only on your own GPU. Uses the same IndexTTS 2.5 weights and node as the H3 Emotion TTS Lip-Sync cards, so if you have those installed there is nothing new to download. Read the IndexTTS model licence before commercial use.\n\nModel format: IndexTTS 2.5 (PyTorch weights, 7.7 GB in 26 files).",
+  "tags": [
+    "Local",
+    "Audio",
+    "TTS",
+    "Speech",
+    "Voice clone"
+  ],
+  "presets": [
+    {
+      "id": "indextts-speech",
+      "name": "IndexTTS Speech",
+      "icon": "🗣️",
+      "enabled": true,
+      "tagline": "Your words spoken in any voice from a short sample, with the emotion you name",
+      "description": "Type what should be said, attach a voice sample, and get it spoken in that voice. IndexTTS 2.5 clones the voice from the sample; nothing is trained.\n\nVoice sample: 3 to 10 seconds of one person speaking clearly, no music or other voices. It can be in any language.\n\nText: the words to speak. Full stops give natural pauses; do not write \"um\" or \"uh\", they are read as plain words.\n\nEmotion (optional): plain words such as angry and clipped, sad and tired, or bright and happy. Empty, the delivery follows the voice sample. For a comic or sharp line, name the feeling behind it (exasperated) rather than a style (flat, deadpan), which can come out slow and over-careful.\n\nThe result is an MP3 you can use as the voice track of the H3 Lip-Sync cards.\n\nModel format: IndexTTS 2.5 (PyTorch weights, 26 files).",
+      "tags": [
+        "Speech",
+        "TTS",
+        "Audio",
+        "Local"
+      ],
+      "previewImage": "previews/indextts-speech.jpg",
+      "audio": {
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "IndexTTS 2.5",
+        "workflow": "workflows/audio_indextts_speech.json",
+        "ui": {
+          "promptLabel": "Text to speak",
+          "negativePrompt": false
+        },
+        "acceptsReferenceAudios": {
+          "min": 1,
+          "max": 1,
+          "slotLabels": [
+            "Voice sample"
+          ]
+        },
+        "controls": {
+          "emotion": {
+            "kind": "text",
+            "multiline": false,
+            "maxLength": 200,
+            "label": "Emotion",
+            "placeholder": "Empty: follow the voice sample",
+            "note": "Plain words, for example: angry and clipped, sad and tired, bright and happy.",
+            "default": ""
+          },
+          "language": {
+            "kind": "choice",
+            "label": "Language of the text",
+            "default": "EN",
+            "options": [
+              {
+                "value": "EN",
+                "label": "English"
+              },
+              {
+                "value": "ZH",
+                "label": "Chinese"
+              },
+              {
+                "value": "JA",
+                "label": "Japanese"
+              },
+              {
+                "value": "ES",
+                "label": "Spanish"
+              },
+              {
+                "value": "AR",
+                "label": "Arabic"
+              }
+            ]
+          },
+          "speed": {
+            "min": 0.7,
+            "max": 1.5,
+            "step": 0.05,
+            "default": 1.0,
+            "label": "Length factor",
+            "note": "1 is natural. Above 1 the same words take longer (slower speech), below 1 shorter."
+          }
+        },
+        "extensions": [
+          {
+            "name": "comfyui-indextts25-T8",
+            "url": "https://github.com/T8mars/comfyui-indextts25-T8.git",
+            "pinnedCommit": "c0e6a7a915f213ab1891c46d349e9998042b6b07",
+            "description": "IndexTTS 2.5 text-to-speech nodes (T8mars). Its requirements.txt pins transformers<5 and WILL downgrade the engine's transformers on install; the SimpliGen maintainer confirmed such pins are allowed and persist."
+          }
+        ],
+        "extraModels": [
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "bpe.model",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/bpe.model"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "codec.pth",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/codec.pth"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "config.yaml",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/config.yaml"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "feat1.pt",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/feat1.pt"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "feat2.pt",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/feat2.pt"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "gpt.pth",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/gpt.pth"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache/bigvgan",
+            "filename": "bigvgan_generator.pt",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/bigvgan/bigvgan_generator.pt"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache/bigvgan",
+            "filename": "config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/bigvgan/config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache",
+            "filename": "campplus_cn_common.bin",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/campplus_cn_common.bin"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache/w2v-bert-2.0",
+            "filename": "config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache/w2v-bert-2.0",
+            "filename": "model.safetensors",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/model.safetensors"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/hf_cache/w2v-bert-2.0",
+            "filename": "preprocessor_config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/preprocessor_config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "multilingual_zh_ja_yue_char_del.tiktoken",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/multilingual_zh_ja_yue_char_del.tiktoken"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "Modelfile",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/Modelfile"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "added_tokens.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/added_tokens.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "chat_template.jinja",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/chat_template.jinja"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "generation_config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/generation_config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "merges.txt",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/merges.txt"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "model.safetensors",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/model.safetensors"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "special_tokens_map.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/special_tokens_map.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "tokenizer.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/tokenizer.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "tokenizer_config.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/tokenizer_config.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5/qwen0.6bemo4-merge",
+            "filename": "vocab.json",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/vocab.json"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "s2mel.pth",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/s2mel.pth"
+          },
+          {
+            "dir": "TTS/IndexTTS-2.5",
+            "filename": "wav2vec2bert_stats.pt",
+            "url": "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/wav2vec2bert_stats.pt"
+          }
+        ],
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 7.7,
+          "notes": "The IndexTTS 2.5 weights (7.7 GB, 26 files into models/TTS/IndexTTS-2.5, from t8star's Comfy mirror at a pinned revision) and the comfyui-indextts25-T8 node, the same files and commit as the H3 Emotion TTS Lip-Sync pack. The node pins the engine's transformers below 5. Verified 2026-12-16 in SimpliGen 1.101.0 on a 12 GB RTX 4070 Ti: a 31-word line came back word for word in about 26 s (8.7 s of speech), with and without an emotion, and the voice-sample pitch was matched when Emotion was empty. An emotion word shifts the voice: \"Cheerful\" and \"calm and warm\" both came out about 90 Hz higher than the sample. SimpliGen 1.101.0's install check cannot find the 16 small config and tokenizer files (it only lists weight extensions), so Install preset locally reports them missing after downloading them; reported to the SimpliGen maintainer."
+        },
+        "sizes": {
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/bpe.model": 475997,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/codec.pth": 607290935,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/config.yaml": 2860,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/feat1.pt": 57170,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/feat2.pt": 374866,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/gpt.pth": 3259599833,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/bigvgan/bigvgan_generator.pt": 449228171,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/bigvgan/config.json": 1405,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/campplus_cn_common.bin": 28036335,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/config.json": 1874,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/model.safetensors": 2322063736,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/hf_cache/w2v-bert-2.0/preprocessor_config.json": 275,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/multilingual_zh_ja_yue_char_del.tiktoken": 907395,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/Modelfile": 360,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/added_tokens.json": 707,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/chat_template.jinja": 550,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/config.json": 727,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/generation_config.json": 117,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/merges.txt": 1671853,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/model.safetensors": 1192135096,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/special_tokens_map.json": 616,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/tokenizer.json": 11422654,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/tokenizer_config.json": 5433,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/qwen0.6bemo4-merge/vocab.json": 2776833,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/s2mel.pth": 414908601,
+          "https://huggingface.co/t8star/IndexTTS-2.5-Comfy/resolve/14166a7401f9f87f53770a1784390e8c0e9da15a/wav2vec2bert_stats.pt": 9343
+        }
+      }
+    }
+  ]
+}
