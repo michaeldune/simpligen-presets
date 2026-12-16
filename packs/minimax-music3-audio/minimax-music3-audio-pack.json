@@ -1,0 +1,104 @@
+{
+  "id": "minimax-music3-audio-pack",
+  "name": "MiniMax Music 3",
+  "version": "1.0.0",
+  "addedAt": "2026-12-16",
+  "nsfw": false,
+  "minAppVersion": "1.101.0",
+  "author": "MiniMax (Music 3) (pack: michaeldune)",
+  "minComfyuiVersion": "v0.37.0",
+  "checksums": {
+    "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/diffusion_models/minimax_music3_dit_int8_convrot.safetensors": "d6b959633e69899f99f3a92d6741c0fe79f26958a30811e50e372ef978b24d5f",
+    "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors": "010b7416d2336a08c711bc22ee65849c9623069ddb7d89bec011a75699e52014",
+    "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/vae/minimax_music3_dav.safetensors": "2a32155b769be01445fcc2a8663b910fc9e1751e18dc1c3ec528064512d9ef0c"
+  },
+  "description": "Whole songs as MP3 files with MiniMax Music 3: a Style box for MiniMax's structured description, a Lyrics box with section tag buttons, and a length limit up to 5 minutes. Empty lyrics make a short instrumental. The same song as the MiniMax Music 3 Song + Album Art card, without the album art, so it finishes sooner and plays in the Library's song player. Runs only on your own GPU. Needs SimpliGen 1.101.0. MiniMax Music 3 is Apache-2.0.\n\nModel format: int8 ConvRot, 11.9 GB in three files.",
+  "tags": [
+    "Local",
+    "Audio",
+    "Music",
+    "MiniMax"
+  ],
+  "presets": [
+    {
+      "id": "minimax-music3-song",
+      "name": "MiniMax Music 3 Song",
+      "icon": "🎶",
+      "enabled": true,
+      "tagline": "A full song from MiniMax Music 3 as an MP3, from a style and lyrics",
+      "description": "Describe the music in English. MiniMax's own format works best: \"Global Metadata: lo-fi hip-hop, 78 BPM, D flat major, laid-back and dreamy. Vocal Details: soft female vocal, half-sung. Arrangement: dusty boom-bap drums, Rhodes, vinyl crackle.\" A longer description of how the song builds section by section helps too. Put the lyrics in the Lyrics box with section tags.\n\nFor an instrumental, leave the lyrics empty and say so in the style: \"instrumental, no vocals, lead carried by saxophone\". Music 3 then picks a short length itself (about 30 seconds); a few bare section tags in the Lyrics box make it longer.\n\nThe length is a ceiling (Music 3's limit is 300 seconds), but with short lyrics and a high limit Music 3 can keep singing made-up words after the last line: six lines at 300 seconds gave 45 seconds of lyrics and 40 more of invented words. Set it near the song you want, about 7 seconds per lyric line plus 10. On a 4070 Ti a 57-second song took 2 minutes and an 87-second one 5 minutes. For album art and an MP4, use the MiniMax Music 3 Song + Album Art card in the Song + Album Art pack.\n\nLicence: MiniMax Music 3 is Apache-2.0.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Music",
+        "Song",
+        "Audio",
+        "Local"
+      ],
+      "previewImage": "previews/minimax-music3-song.jpg",
+      "audio": {
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "MiniMax Music 3 (int8 ConvRot)",
+        "workflow": "workflows/audio_minimax_music3_song.json",
+        "unet": "minimax_music3_dit_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+        "clip": "minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "vae": "minimax_music3_dav.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/vae/minimax_music3_dav.safetensors",
+        "ui": {
+          "promptLabel": "Style",
+          "negativePrompt": false
+        },
+        "controls": {
+          "seconds": {
+            "min": 30,
+            "max": 300,
+            "step": 10,
+            "default": 300,
+            "label": "Maximum length (seconds)",
+            "note": "A ceiling. Far past the lyrics it can sing made-up words; about 7 seconds per lyric line plus 10 is a good start."
+          },
+          "lyrics": {
+            "kind": "text",
+            "multiline": true,
+            "maxLength": 4000,
+            "label": "Lyrics",
+            "placeholder": "Lyrics with section tags. Empty makes a short instrumental",
+            "note": "Tap a tag to add it on its own line, or type any [tag] yourself.",
+            "default": "",
+            "inserts": [
+              "[Intro]",
+              "[Verse]",
+              "[Pre-Chorus]",
+              "[Chorus]",
+              "[Post-Chorus]",
+              "[Bridge]",
+              "[Instrumental]",
+              "[Solo]",
+              "[Outro]"
+            ]
+          }
+        },
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 32,
+          "sizeGB": 11.9,
+          "notes": "MiniMax Music 3 int8 DiT (2.5 GB) + pruned int8 text encoder (9.2 GB) + DAV (0.2 GB), Comfy-Org repacks, Apache-2.0; official template settings (euler/simple, cfg 1.7, top_k 50, 30 steps). Same song graph as the Music 3 Song + Album Art card, without the album art. Output: MP3 V0."
+        },
+        "checksums": {
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/diffusion_models/minimax_music3_dit_int8_convrot.safetensors": "d6b959633e69899f99f3a92d6741c0fe79f26958a30811e50e372ef978b24d5f",
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors": "010b7416d2336a08c711bc22ee65849c9623069ddb7d89bec011a75699e52014",
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/vae/minimax_music3_dav.safetensors": "2a32155b769be01445fcc2a8663b910fc9e1751e18dc1c3ec528064512d9ef0c"
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/diffusion_models/minimax_music3_dit_int8_convrot.safetensors": 2502161682,
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors": 9196611886,
+          "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/9e364ccd290a401561091fb441ed19cd7de92550/vae/minimax_music3_dav.safetensors": 216696128
+        }
+      }
+    }
+  ]
+}

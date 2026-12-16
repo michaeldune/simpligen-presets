@@ -1,0 +1,138 @@
+{
+  "music_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "MiniMax Music 3 DiT"
+    }
+  },
+  "music_clip": {
+    "inputs": {
+      "clip_name": "{{clip}}",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "MiniMax Music 3 text encoder"
+    }
+  },
+  "music_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "MiniMax Music 3 DAV"
+    }
+  },
+  "music_encode": {
+    "inputs": {
+      "clip": [
+        "music_clip",
+        0
+      ],
+      "caption": "{{prompt}}",
+      "lyrics": "{{lyrics}}",
+      "seed": "{{seed}}",
+      "max_duration": "{{seconds}}",
+      "cfg_scale": 1.7,
+      "top_k": 50
+    },
+    "class_type": "MiniMaxMusic3TextEncode",
+    "_meta": {
+      "title": "Caption + lyrics -> song tokens"
+    }
+  },
+  "music_negative": {
+    "inputs": {
+      "conditioning": [
+        "music_encode",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative (zeroed)"
+    }
+  },
+  "music_latent": {
+    "inputs": {
+      "seconds": [
+        "music_encode",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyMiniMaxMusic3LatentAudio",
+    "_meta": {
+      "title": "Latent sized to the song the encoder made"
+    }
+  },
+  "music_sampler": {
+    "inputs": {
+      "model": [
+        "music_unet",
+        0
+      ],
+      "positive": [
+        "music_encode",
+        0
+      ],
+      "negative": [
+        "music_negative",
+        0
+      ],
+      "latent_image": [
+        "music_latent",
+        0
+      ],
+      "seed": "{{seed}}",
+      "steps": 30,
+      "cfg": 1.7,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Music 3 sampler"
+    }
+  },
+  "music_decode": {
+    "inputs": {
+      "samples": [
+        "music_sampler",
+        0
+      ],
+      "vae": [
+        "music_vae",
+        0
+      ],
+      "tile_size": 1536,
+      "overlap": 64
+    },
+    "class_type": "VAEDecodeAudioTiled",
+    "_meta": {
+      "title": "Decode song"
+    }
+  },
+  "save": {
+    "inputs": {
+      "audio": [
+        "music_decode",
+        0
+      ],
+      "filename_prefix": "audio/minimax_music3_song",
+      "format": "mp3",
+      "format.quality": "V0"
+    },
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "Save MP3"
+    }
+  }
+}

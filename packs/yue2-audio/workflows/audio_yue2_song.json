@@ -1,0 +1,259 @@
+{
+  "lyrics_tag_intro": {
+    "inputs": {
+      "string": "{{lyrics}}",
+      "regex_pattern": "(?i)\\[intro\\]",
+      "replace": "[intro]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[intro] lowercase"
+    }
+  },
+  "lyrics_tag_verse": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_intro",
+        0
+      ],
+      "regex_pattern": "(?i)\\[verse\\]",
+      "replace": "[verse]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[verse] lowercase"
+    }
+  },
+  "lyrics_tag_pre_chorus": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_verse",
+        0
+      ],
+      "regex_pattern": "(?i)\\[pre[- ]?chorus\\]",
+      "replace": "[pre-chorus]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[pre-chorus] lowercase"
+    }
+  },
+  "lyrics_tag_chorus": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_pre_chorus",
+        0
+      ],
+      "regex_pattern": "(?i)\\[chorus\\]",
+      "replace": "[chorus]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[chorus] lowercase"
+    }
+  },
+  "lyrics_tag_bridge": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_chorus",
+        0
+      ],
+      "regex_pattern": "(?i)\\[bridge\\]",
+      "replace": "[bridge]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[bridge] lowercase"
+    }
+  },
+  "lyrics_tag_outro": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_bridge",
+        0
+      ],
+      "regex_pattern": "(?i)\\[outro\\]",
+      "replace": "[outro]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[outro] lowercase"
+    }
+  },
+  "lyrics_tag_instrumental": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_outro",
+        0
+      ],
+      "regex_pattern": "(?i)\\[instrumental\\]",
+      "replace": "[instrumental]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[instrumental] lowercase"
+    }
+  },
+  "lyrics_tag_hook": {
+    "inputs": {
+      "string": [
+        "lyrics_tag_instrumental",
+        0
+      ],
+      "regex_pattern": "(?i)\\[hook\\]",
+      "replace": "[hook]"
+    },
+    "class_type": "RegexReplace",
+    "_meta": {
+      "title": "[hook] lowercase"
+    }
+  },
+  "yue2_ckpt": {
+    "inputs": {
+      "ckpt_name": "{{checkpoint}}"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "YuE2 3B int8"
+    }
+  },
+  "yue2_abc": {
+    "inputs": {
+      "clip": [
+        "yue2_ckpt",
+        1
+      ],
+      "style": "{{prompt}}",
+      "lyrics": [
+        "lyrics_tag_hook",
+        0
+      ],
+      "seed": "{{seed}}",
+      "mode": "full",
+      "max_abc_tokens": 8192,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 30,
+      "repetition_penalty": 1.005,
+      "penalty_window": 100
+    },
+    "class_type": "YuE2GenerateABC",
+    "_meta": {
+      "title": "Melody + chords score"
+    }
+  },
+  "yue2_music": {
+    "inputs": {
+      "clip": [
+        "yue2_ckpt",
+        1
+      ],
+      "style": "{{prompt}}",
+      "lyrics": [
+        "lyrics_tag_hook",
+        0
+      ],
+      "seed": "{{seed}}",
+      "mode": "full",
+      "abc": [
+        "yue2_abc",
+        0
+      ],
+      "max_duration": "{{seconds}}",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 100,
+      "repetition_penalty": 1.2
+    },
+    "class_type": "YuE2GenerateMusic",
+    "_meta": {
+      "title": "Song tokens"
+    }
+  },
+  "yue2_negative": {
+    "inputs": {
+      "conditioning": [
+        "yue2_music",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative (zeroed)"
+    }
+  },
+  "yue2_latent": {
+    "inputs": {
+      "seconds": [
+        "yue2_music",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyYuE2LatentAudio",
+    "_meta": {
+      "title": "Latent sized to the song YuE2 made"
+    }
+  },
+  "yue2_sampler": {
+    "inputs": {
+      "model": [
+        "yue2_ckpt",
+        0
+      ],
+      "positive": [
+        "yue2_music",
+        0
+      ],
+      "negative": [
+        "yue2_negative",
+        0
+      ],
+      "latent_image": [
+        "yue2_latent",
+        0
+      ],
+      "seed": "{{seed}}",
+      "steps": 32,
+      "cfg": 1,
+      "sampler_name": "dpm_2",
+      "scheduler": "sgm_uniform",
+      "denoise": 1
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "YuE2 sampler"
+    }
+  },
+  "yue2_decode": {
+    "inputs": {
+      "samples": [
+        "yue2_sampler",
+        0
+      ],
+      "vae": [
+        "yue2_ckpt",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode song"
+    }
+  },
+  "save": {
+    "inputs": {
+      "audio": [
+        "yue2_decode",
+        0
+      ],
+      "filename_prefix": "audio/yue2_song",
+      "format": "mp3",
+      "format.quality": "V0"
+    },
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "Save MP3"
+    }
+  }
+}

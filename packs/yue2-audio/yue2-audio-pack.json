@@ -1,0 +1,92 @@
+{
+  "id": "yue2-audio-pack",
+  "name": "YuE2",
+  "version": "1.0.0",
+  "addedAt": "2026-12-16",
+  "nsfw": false,
+  "minAppVersion": "1.101.0",
+  "author": "m-a-p (YuE2) (pack: michaeldune)",
+  "minComfyuiVersion": "v0.36.0",
+  "checksums": {
+    "https://huggingface.co/Comfy-Org/YuE2/resolve/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/yue2_3b_int8_convrot.safetensors": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6"
+  },
+  "description": "Whole songs with vocals as MP3 files with YuE2: a Style box, a Lyrics box with section tag buttons, and a length limit up to 6 minutes. It writes a melody and chord score first, then sings it. The same song as the YuE2 Song + Album Art card, without the album art, so it finishes sooner and plays in the Library's song player. Runs only on your own GPU. Needs SimpliGen 1.101.0. YuE2 is CC-BY-NC-4.0, non-commercial use only.\n\nModel format: int8 ConvRot, one 4.0 GB checkpoint.",
+  "tags": [
+    "Local",
+    "Audio",
+    "Music",
+    "YuE2"
+  ],
+  "presets": [
+    {
+      "id": "yue2-song",
+      "name": "YuE2 Song",
+      "icon": "🎵",
+      "enabled": true,
+      "tagline": "A full song with lyrics as an MP3, from a style and a lyric sheet",
+      "description": "Type the style as short tags, starting with the language: language, voice, genre, instruments, mood, tempo. For example: \"English, female vocal, indie pop, warm acoustic guitar, soft drums, 100 bpm, intimate, bright chorus\". Put the lyrics in the Lyrics box, one sung line per line, with a section tag on its own line before each section and a blank line between sections. With the Lyrics box empty YuE2 still sings, with words it makes up; for an instrumental, use the MiniMax Music 3 Song card.\n\nThe length is a ceiling: YuE2 often ends the song earlier on its own. An 87-second song took 33 seconds on a 4070 Ti. For album art and an MP4, use the YuE2 Song + Album Art card in the Song + Album Art pack.\n\nLicence: YuE2 is CC-BY-NC-4.0, non-commercial use only.\n\nModel format: int8 ConvRot.",
+      "tags": [
+        "Music",
+        "Song",
+        "Audio",
+        "Local"
+      ],
+      "previewImage": "previews/yue2-song.jpg",
+      "audio": {
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "YuE2 3B (int8 ConvRot)",
+        "workflow": "workflows/audio_yue2_song.json",
+        "checkpoint": "yue2_3b_int8_convrot.safetensors",
+        "checkpointUrl": "https://huggingface.co/Comfy-Org/YuE2/resolve/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/yue2_3b_int8_convrot.safetensors",
+        "ui": {
+          "promptLabel": "Style",
+          "negativePrompt": false
+        },
+        "controls": {
+          "seconds": {
+            "min": 30,
+            "max": 360,
+            "step": 10,
+            "default": 120,
+            "label": "Maximum length (seconds)",
+            "note": "YuE2 often finishes the song earlier."
+          },
+          "lyrics": {
+            "kind": "text",
+            "multiline": true,
+            "maxLength": 4000,
+            "label": "Lyrics",
+            "placeholder": "One sung line per line, a section tag before each section",
+            "note": "Tap a tag to add it on its own line. Leave a blank line between sections. Empty, YuE2 makes up words.",
+            "default": "",
+            "inserts": [
+              "[Intro]",
+              "[Verse]",
+              "[Pre-Chorus]",
+              "[Chorus]",
+              "[Bridge]",
+              "[Instrumental]",
+              "[Outro]"
+            ]
+          }
+        },
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 4.0,
+          "notes": "YuE2 3B int8 ConvRot (Comfy-Org repack, 4.0 GB, checkpoints), CC-BY-NC-4.0, non-commercial. Settings from the ComfyUI Text to Music (YuE2) blueprint: ABC score in full mode, KSampler dpm_2/sgm_uniform 32 steps cfg 1. Same song graph as the YuE2 Song + Album Art card, without the album art. Output: MP3 V0."
+        },
+        "checksums": {
+          "https://huggingface.co/Comfy-Org/YuE2/resolve/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/yue2_3b_int8_convrot.safetensors": "96fe199377309001ed8cd26a944baeee8cc31a20ba7c36d1d3c0a7e1f4149db6"
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/YuE2/resolve/2f76ca75e6ee094169de899cc7fc99d6887e2196/checkpoints/yue2_3b_int8_convrot.safetensors": 3960938800
+        }
+      }
+    }
+  ]
+}

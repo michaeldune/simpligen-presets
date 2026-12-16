@@ -1,7 +1,7 @@
 {
   "id": "ace-music-pack",
   "name": "ACE Music",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "addedAt": "2026-12-16",
   "author": "ACE Music (pack: michaeldune)",
   "nsfw": false,
@@ -29,7 +29,7 @@
       "icon": "🎵",
       "enabled": true,
       "tagline": "Whole songs with vocals or instrumental, from a style and lyrics",
-      "description": "Describe the style (language first, then genre, voice, instruments, mood and tempo) and add lyrics with section tags. Leave the lyrics empty for an instrumental. Set the length close to the song you want: the song can end early, but a limit far past the lyrics can make it sing the song again from the top.\n\nModel format: int8 ConvRot.",
+      "description": "Describe the style (language first, then genre, voice, instruments, mood and tempo) and add lyrics with section tags. Leave the lyrics empty for an instrumental. The song is written to the length you set, so match it to the lyrics: about 5 seconds per sung line plus 20 for the intro and ending. Six lines at 120 seconds gave half a minute of singing, then a minute of instrumental.\n\nModel format: int8 ConvRot.",
       "tags": [
         "Music",
         "Audio",
@@ -55,8 +55,8 @@
             "max": 600,
             "step": 5,
             "default": 120,
-            "label": "Maximum length (seconds)",
-            "note": "The song can finish earlier. Far past the lyrics, it may start the song again."
+            "label": "Song length (seconds)",
+            "note": "The song fills this length. Rough guide: 5 seconds per lyric line plus 20. Far past the lyrics it plays on as an instrumental or sings the song again."
           },
           "lyrics": {
             "kind": "text",
