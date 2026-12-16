@@ -1,0 +1,137 @@
+{
+  "id": "voxcpm2-voice-design-pack",
+  "name": "VoxCPM2 Voice Design",
+  "version": "1.0.0",
+  "addedAt": "2026-12-16",
+  "author": "OpenBMB + wildminder (pack: michaeldune)",
+  "nsfw": false,
+  "minAppVersion": "1.101.0",
+  "minComfyuiVersion": "v0.49.0",
+  "credits": [
+    {
+      "label": "VoxCPM (OpenBMB)",
+      "url": "https://github.com/OpenBMB/VoxCPM"
+    },
+    {
+      "label": "ComfyUI-VoxCPM nodes (wildminder)",
+      "url": "https://github.com/wildminder/ComfyUI-VoxCPM"
+    }
+  ],
+  "description": "Speech in a voice you describe: type the words and a few words about the voice (age, gender, tone, accent, pace), and VoxCPM2 invents that voice and speaks the line. No voice sample needed. 48 kHz, about 30 languages. Runs only on your own GPU. VoxCPM2 is Apache-2.0, so the voices it makes are yours to use, including as the voice sample for the IndexTTS Speech card.\n\nModel format: VoxCPM2 2B (safetensors, 5.0 GB in 7 files).",
+  "tags": [
+    "Local",
+    "Audio",
+    "TTS",
+    "Speech",
+    "Voice design"
+  ],
+  "presets": [
+    {
+      "id": "voxcpm2-voice-design",
+      "name": "VoxCPM2 Voice Design",
+      "icon": "🎙️",
+      "enabled": true,
+      "tagline": "Describe a voice in plain words and hear your line in it, no sample needed",
+      "description": "Type what should be said and describe the voice. VoxCPM2 makes up a voice that fits the description and speaks the text in it.\n\nVoice description: plain words, for example: a warm middle-aged woman, calm and slow; a young man with a light British accent, upbeat; an old storyteller, deep and gravelly. Empty, VoxCPM2 picks a neutral voice.\n\nText: the words to speak. Write numbers and symbols as words (twenty-five, not 25), since the text is read as written.\n\nThe same description gives a different voice on each seed. To keep a voice you like, keep its seed, or use the result as the voice sample of the IndexTTS Speech card.\n\nModel format: VoxCPM2 2B (safetensors, 7 files).",
+      "tags": [
+        "Speech",
+        "TTS",
+        "Audio",
+        "Local"
+      ],
+      "previewImage": "previews/voxcpm2-voice-design.jpg",
+      "audio": {
+        "supports": [
+          "local"
+        ],
+        "provider": "comfyui",
+        "displayModel": "VoxCPM2",
+        "workflow": "workflows/audio_voxcpm2_voice_design.json",
+        "ui": {
+          "promptLabel": "Text to speak",
+          "negativePrompt": false
+        },
+        "controls": {
+          "voice": {
+            "kind": "text",
+            "multiline": false,
+            "maxLength": 300,
+            "label": "Voice description",
+            "placeholder": "e.g. a warm middle-aged woman, calm and slow",
+            "note": "Age, gender, tone, accent and pace in plain words.",
+            "default": ""
+          },
+          "voice_guidance": {
+            "min": 1.0,
+            "max": 4.0,
+            "step": 0.1,
+            "default": 2.0,
+            "label": "Follow the description",
+            "note": "2 is the model's default. Higher sticks closer to the description but can sound less natural."
+          }
+        },
+        "extensions": [
+          {
+            "name": "ComfyUI-VoxCPM",
+            "url": "https://github.com/wildminder/ComfyUI-VoxCPM.git",
+            "pinnedCommit": "dc7584e6d712e150b8f6fe8a2f8ea72694ad8242",
+            "description": "VoxCPM / VoxCPM2 text-to-speech nodes (wildminder), with the VoxCPM code vendored, so no voxcpm package is installed. It looks for the model in a lower-case 'tts' model folder."
+          }
+        ],
+        "extraModels": [
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "model.safetensors",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/model.safetensors"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "audiovae.pth",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/audiovae.pth"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "config.json",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/config.json"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "tokenizer.json",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenizer.json"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "tokenizer_config.json",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenizer_config.json"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "special_tokens_map.json",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/special_tokens_map.json"
+          },
+          {
+            "dir": "TTS/VoxCPM/VoxCPM2",
+            "filename": "tokenization_voxcpm2.py",
+            "url": "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenization_voxcpm2.py"
+          }
+        ],
+        "requirements": {
+          "minVramGB": 8,
+          "recommendedVramGB": 12,
+          "minRamGB": 16,
+          "sizeGB": 5.0,
+          "notes": "The VoxCPM2 weights (5.0 GB, 7 files into models/TTS/VoxCPM/VoxCPM2, from openbmb/VoxCPM2 at a pinned revision) and wildminder's ComfyUI-VoxCPM node. The node looks for the model in a folder registered as lower-case 'tts', while SimpliGen 1.101.0 registers its folder as 'TTS', so on 1.101.0 the node does not see the downloaded weights; reported to the SimpliGen maintainer. Verified 2026-12-16 in SimpliGen 1.101.0 on a 12 GB RTX 4070 Ti (with the weights linked into the engine's own TTS folder): a 31-word line came back word for word in 29 s including the model load (10 s of speech, 48 kHz); \"An excited teenage girl\" gave a 284 Hz voice at guidance 2. At guidance 7 the take clipped, so the slider stops at 4. Output is quiet (about -30 dBFS RMS at guidance 2). The model is unloaded after each run."
+        },
+        "sizes": {
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/model.safetensors": 4580080592,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/audiovae.pth": 376951122,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/config.json": 4336,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenizer.json": 3676772,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenizer_config.json": 5059,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/special_tokens_map.json": 1632,
+          "https://huggingface.co/openbmb/VoxCPM2/resolve/32279effe8c19989596f05d353d1447f51d9e915/tokenization_voxcpm2.py": 2895
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "tts_text": {
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text to speak"
+    },
+    "inputs": {
+      "value": "{{prompt}}"
+    }
+  },
+  "voice_text": {
+    "class_type": "PrimitiveString",
+    "_meta": {
+      "title": "Voice description"
+    },
+    "inputs": {
+      "value": "{{voice}}"
+    }
+  },
+  "tts": {
+    "class_type": "VoxCPM_TTS",
+    "_meta": {
+      "title": "VoxCPM2"
+    },
+    "inputs": {
+      "model_name": "VoxCPM2",
+      "lora_name": "None",
+      "text": [
+        "tts_text",
+        0
+      ],
+      "voice_design": [
+        "voice_text",
+        0
+      ],
+      "cfg": "{{voice_guidance}}",
+      "steps": 10,
+      "normalize_text": false,
+      "seed": "{{seed}}",
+      "force_offload": true,
+      "device": "cuda",
+      "dtype": "auto"
+    }
+  },
+  "save": {
+    "class_type": "SaveAudioAdvanced",
+    "_meta": {
+      "title": "Save MP3"
+    },
+    "inputs": {
+      "audio": [
+        "tts",
+        0
+      ],
+      "filename_prefix": "audio/voxcpm2_voice",
+      "format": "mp3",
+      "format.quality": "V0"
+    }
+  }
+}
