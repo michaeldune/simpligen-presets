@@ -1,0 +1,231 @@
+{
+  "id": "frame-interpolation-pack",
+  "name": "Community — Frame Interpolation (RIFE)",
+  "version": "1.0.0",
+  "author": "michaeldune",
+  "nsfw": false,
+  "addedAt": "2026-12-16",
+  "minAppVersion": "1.77.0",
+  "tags": [
+    "Local",
+    "Video",
+    "V2V",
+    "Frame Interpolation",
+    "Slow Motion",
+    "RIFE"
+  ],
+  "description": "Model format: FP32.\n\nMore frames for a finished clip. RIFE 4.26 draws the in-between frames, so a 24 fps H3 or LTX clip plays at 48 or 96 fps, or as smooth 2x or 4x slow motion. No prompt; put the clip in Reference Video 1. Runs on ComfyUI's own frame-interpolation nodes, no custom node, and the only download is a 23 MB model (RIFE MIT licence, via Comfy-Org).",
+  "checksums": {
+    "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/aa7009be4d1471ea0bac91d6fe4d7e4b637cbbfc/frame_interpolation/rife_v4.26.safetensors": "151874592c877740e5db11522f4514df569eeafb0a0fcb2696f16e9e8d317c94"
+  },
+  "presets": [
+    {
+      "id": "frame-interpolation-2x",
+      "name": "Frame Interpolation 2x (RIFE 4.26)",
+      "icon": "🎞️",
+      "previewImage": "previews/frame-interpolation-2x.jpg",
+      "tagline": "Smoother motion: 24 fps becomes 48 fps, sound kept",
+      "tags": [
+        "Video",
+        "V2V",
+        "Frame Interpolation",
+        "Slow Motion",
+        "RIFE"
+      ],
+      "enabled": true,
+      "template": "wan-video",
+      "description": "Doubles the frame rate of a finished clip. RIFE 4.26 draws one new frame between every pair, so a 24 fps H3 or LTX clip becomes 48 fps: same length, smoother motion. Put the clip in Reference Video 1; no prompt is needed. The clip's sound goes back on unchanged.\n\nSlow motion (under More Advanced Options) keeps the source frame rate instead, so the clip plays at half speed and runs twice as long. Slow motion has no sound, since the original would no longer line up.\n\nThe output keeps the clip's own size and shape; the resolution and aspect settings are ignored. Duration sets how much of the clip to use, from the start.\n\nLong or large clips are cut short to keep the result in memory: about 5 seconds at 1080p. A 480p clip of 15 seconds or less is used whole.\n\nIt cannot add motion that is not there, and very fast movement (a whip pan, a spinning object) can smear or warp in the new frames.\n\nAn 8-second 480p H3 clip took about 15 seconds on a 12 GB card.\n\nFirst run: after Install preset locally finishes, quit and reopen SimpliGen once. The model goes into a new frame_interpolation folder that the engine only picks up when it starts; before that the run stops with \"Value not in list\".\n\nModel format: FP32.",
+      "video": {
+        "promptFamily": "no-prompt",
+        "promptOptional": true,
+        "supports": [
+          "local"
+        ],
+        "displayModel": "RIFE 4.26 frame interpolation (ComfyUI core nodes)",
+        "baseModels": [
+          "rife"
+        ],
+        "workflow": "workflows/video_frame_interpolation_2x.json",
+        "duration": {
+          "type": "slider",
+          "min": 1,
+          "max": 20,
+          "default": 15,
+          "step": 1,
+          "unit": "seconds",
+          "vramScalesWithDuration": false
+        },
+        "acceptsReferenceVideos": {
+          "min": 1,
+          "max": 1,
+          "soundtrack": true
+        },
+        "extraModels": [
+          {
+            "dir": "frame_interpolation",
+            "filename": "rife_v4.26.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/aa7009be4d1471ea0bac91d6fe4d7e4b637cbbfc/frame_interpolation/rife_v4.26.safetensors"
+          }
+        ],
+        "steps": 1,
+        "negativePrompt": "",
+        "supportsSage": false,
+        "slow_motion": false,
+        "controls": {
+          "slow_motion": {
+            "type": "boolean",
+            "default": false,
+            "note": "Off: 48 fps, same length, sound kept. On: plays at 1/2 speed at the source frame rate, 2x longer, no sound."
+          }
+        },
+        "defaultResolutionTier": 0,
+        "resolutionOptions": [
+          {
+            "label": "Source size (tier ignored)",
+            "minVramGB": 4,
+            "aspects": {
+              "16:9": {
+                "width": 864,
+                "height": 480
+              },
+              "9:16": {
+                "width": 480,
+                "height": 864
+              },
+              "1:1": {
+                "width": 640,
+                "height": 640
+              },
+              "4:3": {
+                "width": 768,
+                "height": 576
+              },
+              "3:4": {
+                "width": 576,
+                "height": 768
+              },
+              "21:9": {
+                "width": 1008,
+                "height": 432
+              }
+            }
+          }
+        ],
+        "requirements": {
+          "minVramGB": 4,
+          "recommendedVramGB": 6,
+          "minRamGB": 16,
+          "sizeGB": 0.03,
+          "notes": "Measured 2026-12-16 on a 12 GB RTX 4070 Ti, engine ComfyUI 0.49.0, engine-direct: 864x480 24 fps H3 clip, 204 frames. RIFE 4.26 2x 16 s (peak VRAM 2.7 GB), 4x 22 s; RIFE 4.26 heavy 2x 14 s; FILM fp16 2x 28 s (4.2 GB), no visible difference from RIFE on the swing test. 1280x720 4x 36 s, but the float32 result filled system RAM, hence the 6 GB frame cap in the workflow. Core nodes FrameInterpolationModelLoader and FrameInterpolate, in ComfyUI since v0.20.0."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/aa7009be4d1471ea0bac91d6fe4d7e4b637cbbfc/frame_interpolation/rife_v4.26.safetensors": 22674688
+        }
+      }
+    },
+    {
+      "id": "frame-interpolation-4x",
+      "name": "Frame Interpolation 4x Slow Motion (RIFE 4.26)",
+      "icon": "🐢",
+      "previewImage": "previews/frame-interpolation-4x.jpg",
+      "tagline": "Quarter-speed slow motion from any clip, or 96 fps",
+      "tags": [
+        "Video",
+        "V2V",
+        "Frame Interpolation",
+        "Slow Motion",
+        "RIFE"
+      ],
+      "enabled": true,
+      "template": "wan-video",
+      "description": "Quadruples the frame rate of a finished clip. RIFE 4.26 draws three new frames between every pair, so a 24 fps clip becomes 96 fps. Put the clip in Reference Video 1; no prompt is needed.\n\nSlow motion (under More Advanced Options, on by default here) keeps the source frame rate, so the clip plays at quarter speed and runs four times as long, with no sound. Switch it off for a 96 fps clip of the same length with the sound kept; most players and sites show only 60 fps, so for plain smoothing the 2x card is usually the better pick.\n\nThe output keeps the clip's own size and shape; the resolution and aspect settings are ignored. Duration sets how much of the clip to use, from the start.\n\nLong or large clips are cut short to keep the result in memory: about 2.5 seconds at 1080p. A 480p clip of 15 seconds or less is used whole.\n\nIt cannot add motion that is not there, and very fast movement (a whip pan, a spinning object) can smear or warp in the new frames.\n\nAn 8-second 480p H3 clip took about 20 seconds on a 12 GB card.\n\nFirst run: after Install preset locally finishes, quit and reopen SimpliGen once. The model goes into a new frame_interpolation folder that the engine only picks up when it starts; before that the run stops with \"Value not in list\".\n\nModel format: FP32.",
+      "video": {
+        "promptFamily": "no-prompt",
+        "promptOptional": true,
+        "supports": [
+          "local"
+        ],
+        "displayModel": "RIFE 4.26 frame interpolation (ComfyUI core nodes)",
+        "baseModels": [
+          "rife"
+        ],
+        "workflow": "workflows/video_frame_interpolation_4x.json",
+        "duration": {
+          "type": "slider",
+          "min": 1,
+          "max": 20,
+          "default": 15,
+          "step": 1,
+          "unit": "seconds",
+          "vramScalesWithDuration": false
+        },
+        "acceptsReferenceVideos": {
+          "min": 1,
+          "max": 1,
+          "soundtrack": true
+        },
+        "extraModels": [
+          {
+            "dir": "frame_interpolation",
+            "filename": "rife_v4.26.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/aa7009be4d1471ea0bac91d6fe4d7e4b637cbbfc/frame_interpolation/rife_v4.26.safetensors"
+          }
+        ],
+        "steps": 1,
+        "negativePrompt": "",
+        "supportsSage": false,
+        "slow_motion": true,
+        "controls": {
+          "slow_motion": {
+            "type": "boolean",
+            "default": true,
+            "note": "Off: 96 fps, same length, sound kept. On: plays at 1/4 speed at the source frame rate, 4x longer, no sound."
+          }
+        },
+        "defaultResolutionTier": 0,
+        "resolutionOptions": [
+          {
+            "label": "Source size (tier ignored)",
+            "minVramGB": 4,
+            "aspects": {
+              "16:9": {
+                "width": 864,
+                "height": 480
+              },
+              "9:16": {
+                "width": 480,
+                "height": 864
+              },
+              "1:1": {
+                "width": 640,
+                "height": 640
+              },
+              "4:3": {
+                "width": 768,
+                "height": 576
+              },
+              "3:4": {
+                "width": 576,
+                "height": 768
+              },
+              "21:9": {
+                "width": 1008,
+                "height": 432
+              }
+            }
+          }
+        ],
+        "requirements": {
+          "minVramGB": 4,
+          "recommendedVramGB": 6,
+          "minRamGB": 16,
+          "sizeGB": 0.03,
+          "notes": "Measured 2026-12-16 on a 12 GB RTX 4070 Ti, engine ComfyUI 0.49.0, engine-direct: 864x480 24 fps H3 clip, 204 frames. RIFE 4.26 2x 16 s (peak VRAM 2.7 GB), 4x 22 s; RIFE 4.26 heavy 2x 14 s; FILM fp16 2x 28 s (4.2 GB), no visible difference from RIFE on the swing test. 1280x720 4x 36 s, but the float32 result filled system RAM, hence the 6 GB frame cap in the workflow. Core nodes FrameInterpolationModelLoader and FrameInterpolate, in ComfyUI since v0.20.0."
+        },
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/aa7009be4d1471ea0bac91d6fe4d7e4b637cbbfc/frame_interpolation/rife_v4.26.safetensors": 22674688
+        }
+      }
+    }
+  ]
+}

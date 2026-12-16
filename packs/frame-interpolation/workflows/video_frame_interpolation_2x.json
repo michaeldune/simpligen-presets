@@ -1,0 +1,208 @@
+{
+  "sgopt_ref_video_1__load": {
+    "inputs": {
+      "file": "{{ref_video_1}}"
+    },
+    "class_type": "LoadVideo",
+    "_meta": {
+      "title": "Source clip"
+    }
+  },
+  "sgopt_ref_video_1__trim": {
+    "inputs": {
+      "video": [
+        "sgopt_ref_video_1__load",
+        0
+      ],
+      "start_time": 0,
+      "duration": {{duration}},
+      "strict_duration": false
+    },
+    "class_type": "Video Slice",
+    "_meta": {
+      "title": "Trim source to Duration"
+    }
+  },
+  "sgopt_ref_video_1__components": {
+    "inputs": {
+      "video": [
+        "sgopt_ref_video_1__trim",
+        0
+      ]
+    },
+    "class_type": "GetVideoComponents",
+    "_meta": {
+      "title": "Source frames, sound, fps"
+    }
+  },
+  "fi_size": {
+    "inputs": {
+      "image": [
+        "sgopt_ref_video_1__components",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Source size and frame count"
+    }
+  },
+  "fi_len": {
+    "inputs": {
+      "expression": "max(2, min(c, (6000000000 // (a * b * 12) - 1) // 2 + 1))",
+      "values.a": [
+        "fi_size",
+        0
+      ],
+      "values.b": [
+        "fi_size",
+        1
+      ],
+      "values.c": [
+        "fi_size",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Source frames to use, so the result stays under about 6 GB of RAM"
+    }
+  },
+  "fi_frames": {
+    "inputs": {
+      "image": [
+        "sgopt_ref_video_1__components",
+        0
+      ],
+      "batch_index": 0,
+      "length": [
+        "fi_len",
+        1
+      ]
+    },
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "Source frames within the cap"
+    }
+  },
+  "fi_model": {
+    "inputs": {
+      "model_name": "rife_v4.26.safetensors"
+    },
+    "class_type": "FrameInterpolationModelLoader",
+    "_meta": {
+      "title": "Load RIFE 4.26"
+    }
+  },
+  "fi_interp": {
+    "inputs": {
+      "interp_model": [
+        "fi_model",
+        0
+      ],
+      "images": [
+        "fi_frames",
+        0
+      ],
+      "multiplier": 2
+    },
+    "class_type": "FrameInterpolate",
+    "_meta": {
+      "title": "Make 1 in-between frame(s) per pair"
+    }
+  },
+  "fi_fps_fast": {
+    "inputs": {
+      "expression": "a * 2",
+      "values.a": [
+        "sgopt_ref_video_1__components",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Smooth: source fps x 2"
+    }
+  },
+  "fi_fps_slow": {
+    "inputs": {
+      "expression": "a * 1",
+      "values.a": [
+        "sgopt_ref_video_1__components",
+        2
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Slow motion: source fps"
+    }
+  },
+  "fi_video_sound": {
+    "inputs": {
+      "images": [
+        "fi_interp",
+        0
+      ],
+      "fps": [
+        "fi_fps_fast",
+        0
+      ],
+      "audio": [
+        "sgopt_ref_video_1__components",
+        1
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Smooth: same length, source sound"
+    }
+  },
+  "fi_video_slow": {
+    "inputs": {
+      "images": [
+        "fi_interp",
+        0
+      ],
+      "fps": [
+        "fi_fps_slow",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Slow motion: 2x longer, no sound"
+    }
+  },
+  "fi_pick": {
+    "inputs": {
+      "switch": {{slow_motion}},
+      "on_true": [
+        "fi_video_slow",
+        0
+      ],
+      "on_false": [
+        "fi_video_sound",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Slow motion switch"
+    }
+  },
+  "fi_save": {
+    "inputs": {
+      "filename_prefix": "video/FrameInterpolation",
+      "format": "auto",
+      "codec": "auto",
+      "video": [
+        "fi_pick",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}
