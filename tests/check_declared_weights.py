@@ -21,7 +21,7 @@ for mf in sorted(glob.glob("packs/*/*.json")):
         continue
     mtxt = io.open(mf, encoding="utf8").read()
     for p in d["presets"]:
-        for media in ("image", "video"):
+        for media in ("image", "video", "audio"):
             c = p.get(media) or {}
             wf = c.get("workflow")
             if not wf:

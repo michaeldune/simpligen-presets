@@ -8,7 +8,7 @@ The reference for everything below is `CUSTOM-PRESET-AUTHORING-GUIDE.md` (**the 
 
 The usual request is "make me a SimpliGen preset for this model or workflow". SimpliGen has no import button: a preset exists only as a pack file the app loads at startup. Work through these steps in order. Each step ends at its **Done when** line.
 
-1. **Find out what they want.** Ask for the model (a Civitai or Hugging Face link, or a file they already have) or a ComfyUI workflow they exported in API format (ComfyUI: Workflow > Export (API)), whether it makes pictures or video, and what it should be good at.
+1. **Find out what they want.** Ask for the model (a Civitai or Hugging Face link, or a file they already have) or a ComfyUI workflow they exported in API format (ComfyUI: Workflow > Export (API)), whether it makes pictures, video or sound, and what it should be good at.
    Done when you have the exact model file name, a direct download URL for every file the workflow loads, and the media type.
 2. **Research the model** (the guide §3). Read the base architecture from the file's safetensors header, not its name, and take sampler, steps, CFG, resolution and prompt style from the creator's published settings.
    Done when you can name the architecture and every generation setting, each with its source.
@@ -16,7 +16,7 @@ The usual request is "make me a SimpliGen preset for this model or workflow". Si
    Done when you have named the pack you are copying and why it matches.
 4. **Write the pack** in a new folder `packs/<slug>/`, with a slug no existing pack uses:
    - the workflow in ComfyUI API format with `{{placeholders}}` (the guide §4, §8.2), the `simpligen_lora_1` LoRA node (§5), and every custom node declared with a `pinnedCommit` (§7.6);
-   - the manifest (§6 for images, §7 for video) with a `promptFamily` (§6.4), a description written for a person choosing a preset, ending in a `Model format:` line (§6.5), and a `sizes` map in each preset's `image`/`video` block, filled with `python tests/check_declared_sizes.py --write <manifest>` (§6.1; new packs only, existing packs are not backfilled);
+   - the manifest (§6 for images, §7 for video, §8b for songs and speech) with a `promptFamily` (§6.4), a description written for a person choosing a preset, ending in a `Model format:` line (§6.5), and a `sizes` map in each preset's `image`/`video`/`audio` block, filled with `python tests/check_declared_sizes.py --write <manifest>` (§6.1; new packs only, existing packs are not backfilled);
    - one 640x640 JPEG preview per preset (§11), ideally rendered by the preset itself after step 7, so a placeholder is fine at first.
    Done when every file the manifest names exists and both JSON files parse.
 5. **Validate** (the guide §13). Run, from the repo root:

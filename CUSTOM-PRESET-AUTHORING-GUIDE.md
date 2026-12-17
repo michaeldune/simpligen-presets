@@ -1,4 +1,13 @@
-# SimpliGen Custom Local Preset Authoring Guide (v10)
+# SimpliGen Custom Local Preset Authoring Guide (v11)
+
+> **What changed in v11 (2026-12-17, app 1.102.0, Video Studio 1.8.1)** — read these first if you knew v10:
+> - **Audio presets (app 1.100.0).** A card can now make a song or speech with an `audio` block, its own text and pick-list controls, and an MP3 output (§8b).
+> - **The Loop switch (app 1.98.0).** An H3 text-to-video or reference-to-video card offers Loop when its `video` block says `"supportsLoop": true`, and the app adds the loop nodes itself. Only some graph shapes can take it (§7.10).
+> - **"Continue the movement" on H3 R2V cards (Video Studio 1.7.0)** needs three optional `sgopt_guide_tail__` nodes in the workflow, or the clip fails at once (§7.9).
+> - **"Built with" credits (app 1.99.0)**: a `credits` list of up to three linked labels shown with the card (§6).
+> - **Sizes:** a card whose workflow has no size placeholder hides the size picker by itself (1.96.1); a custom width x height runs locally only (1.96.0); new ratios 21:9, 2:1 and 1:2 (§6).
+> - **Tool flags (app 1.97.0):** `chunk: false` and `outputMultiple` on video tools (§8.1). A file-in card that is not an upscaler is a generate card with `promptFamily: "no-prompt"` (§8).
+> - New: a model folder the engine has not seen before needs an engine restart after the first download (§7.1); what counts as a content change for cloud now (§6.1); a gated Hugging Face repo must be accepted by the store's own account too (§6.1); plugins are not a route for packs (§1); new failure rows (§15).
 
 > **What changed in v10 (2026-11-22, app 1.90.0)** — read these first if you knew v9:
 > - **The Improve button (app 1.89.0) uses your card's `promptFamily` guide and then its description**, so every card a person can type into needs a family, and a short "What to type:" paragraph when the guide alone would mislead (§6.4). The family list now comes from the live index (§6.4).
@@ -48,6 +57,7 @@ Engine model-path map: %APPDATA%\simpligen\engine\ComfyUI\extra_model_paths.yaml
 - Keep editable **source copies + installers** in one folder per pack, **outside** the app's program directory (`%LOCALAPPDATA%\Programs\simpligen\...`) — that directory can be reset on app updates. Anywhere stable works (a docs folder, another drive, etc.).
 - `extra_model_paths.yaml` maps **both** `text_encoders:` and `clip:` to the **`clip\`** folder, so text encoders (e.g. `qwen_3_06b_base.safetensors`) live in `engine\models\clip\`, not `text_encoders\`. Check there when validating encoders.
 - **There is no import button.** As of app 1.90.0 the app has no way to load a pack or a ComfyUI workflow from a file; the Preset Store is the only install route inside the app. A hand-built pack is installed by copying its JSON, workflows and previews into `<data_dir>\presets` and restarting SimpliGen (§12). Since app 1.81.0 uploads, references and Video Studio files also live under `data_dir`.
+- **Plugins (app 1.99.0, beta) are not a way to ship packs.** A plugin is a sandboxed web page added from a GitHub repo in Settings > Plugins (guide: simpligen.io/docs/plugins). It can carry presets, but they show only inside that plugin, never in Generate, the Store or the agent tools, and its workflows may use only a short list of node classes (ComfyUI core, a few rgthree and KJNodes nodes), with a sha256 for every model. Build a plugin only for a page of your own; a preset for the Generate screen is still a pack.
 - Do not modify `resources\app.asar` or official packs (those carry `i18nId`/`characterContract` fields). Custom packs are just JSON in `<data_dir>\presets`.
 - If the system drive is tight, add a second models folder in **Settings > Storage > "+ Add another folder"** instead of junctions. The app maps each added root in `extra_model_paths.yaml` on the next engine restart, with ComfyUI's folder names (`checkpoints\`, `loras\`, `diffusion_models\`, `vae\`, `clip\` ...), so files must sit in folders with those names. Directory junctions (`mklink /J`) also still work and are transparent to the app.
 
@@ -204,10 +214,16 @@ This is a **generate** preset. For an upscale / restoration tool (Enhance page) 
 }
 ```
 - **Resolutions:** SD 1.5 = 512-based (512/512, 512/768, 768/512); SDXL/Illustrious/Pony = 1024-based. All dimensions divisible by 8. Use the creator's buckets when published.
+- **What the size picker does (apps 1.96.0 and 1.96.1).** Since 1.96.1 the app hides the size picker on any card whose workflow has none of `{{width}}`, `{{height}}`, `{{latent_width}}`, `{{latent_height}}`, and shows "This model keeps the size of your input picture" instead; edit and swap cards that take their size from the input need nothing more. A card can force it either way with `"sizeFromInput": true` or `false`. Since 1.96.0 the picker also has a custom width x height (each divisible by 16), which runs locally only and reaches the workflow as `{{width}}`/`{{height}}`, so a graph must not assume the sizes in its own table. The app's default table gained 21:9 (1344x576), 2:1 (1408x704) and 1:2 (704x1408); list a ratio in `resolutionOverrides` if your model needs another size for it.
 - **`template`:** `booru` for tag-trained anime, `sdxl` for natural language.
 - Filenames, pack id, preset id, workflow reference, and installer destinations must agree exactly (lowercase hyphenated ids).
 - **`minComfyuiVersion` is read per pack, not per preset.** Put it at the pack's top level; one on a preset is ignored. `minAppVersion` (e.g. `"1.77.0"`) sits in the same place and gates on the app version instead of the engine.
 - **Say "Mature", not "NSFW", in your own wording**: pack and card names, taglines, descriptions, tags (`"Mature"`) and `displayModel`. The app's own filter is called "Hide mature", and the store maintainer asked for this in October 2026 because payment reviewers object to the other word. Third-party model names stay exactly as their creators wrote them, and so do prompt tokens a model reads (a card that tells the user to put `nsfw` in the negative keeps saying so). Never rename a shipped pack or preset id or a model filename to fix wording: a new id makes a duplicate store listing and orphans existing installs. The `nsfw` field keeps its name. A single adult card in an otherwise general pack can carry `"nsfw": true` on the preset; since 2026-10-29 the store hides that card alone instead of the whole pack.
+- **"Built with" credits (app 1.99.0).** A `credits` list puts linked names in the preset window, the Generate header and the Gallery sidebar:
+  ```json
+  "credits": [ { "label": "Dark Beast Krea 2 by <creator>", "url": "https://civitai.com/models/<id>" } ]
+  ```
+  `url` must be https, `label` at most 60 characters, and at most three are shown. Put it at the preset's top level, or at the pack's top level, from where the app copies it to every card (the audio packs do this). Use it where a model's creator or licence asks for credit: on Civitai, a model whose `allowNoCredit` is false (`/api/v1/models/<id>`). This repo credits the Civitai creator on every such card since 2026-12-15.
 
 **6.1 Downloads the store will serve: `checksums` and pinned URLs.** The store checksums every model entry a pack declares and refuses to publish the pack if even one cannot be pinned. You can supply the hashes yourself with a pack-level map, which is also how a Civitai file gets pinned:
 ```json
@@ -224,6 +240,9 @@ This is a **generate** preset. For an upscale / restoration tool (Enhance page) 
 - **A version like `1.7.0+gedaf31a` in the store is the store re-serving your pack, not something you pushed.** It appears when content changed without a version bump from you: a linked model file got new bytes upstream (the store re-pins to the new sha256), content changed with no bump, or the store added a required extension itself. The suffix stays until something changes again. A version bump from you is always served exactly as written, never gets a suffix, and replaces one that was there. App 1.71.0 is the first build that offers these re-served versions to people who already have the pack; before it they were silently skipped (since late September 2026), and a pack could flip between `1.9.1+g13b3bc7` and `1.9.1` on consecutive syncs. If a version in the sync report looks wrong, give the pack id to the store maintainer.
 - **The sync runs on a timer, not on your push.** It runs every six hours, about 1 AM, 7 AM, 1 PM and 7 PM Eastern (2 AM, 8 AM, 2 PM and 8 PM in daylight time), and posts a report to the store's Discord channel when something changed: `N new / N updated, N warnings`, the repo commit it read, and `N packs seen · N live · N held`. Compare that commit with your `git log` to see whether a push made it. A push is in the store within hours; nobody needs to be asked.
 - **What switches a card's cloud off.** A community card that also runs in the cloud needs the store maintainer's approval again after a change to its content: the workflow, or text inside the `image` / `video` block such as control and slot labels. The report then says `content changed; cloud switched off for <cards> until re-approved`. Local use is never affected. Name, description, tagline, tags, `requirements` (notes included) and `promptFamily` do not count, so a wording pass keeps the cloud on.
+  - Since December 2026 an automatic review re-approves a changed card by itself when the change brings no new code or model files: adding `supportsLoop` switched cloud off on 21 cards at the 2026-12-11 sync, and the review put them back on minutes later. The report line still appears and does not say it was undone.
+  - `credits` counted as content at the 2026-12-16 sync (24 cards switched off and straight back on); the store maintainer has taken them out of the check from the following backend update.
+- **A gated Hugging Face repo must also be accepted by the store's own account.** The store pins every file with its own Hugging Face login, so a pack whose files sit behind a licence gate is held with `unresolved-pins` until the store maintainer accepts that gate (Ideogram 4.6, 2026-12-11). Give the pack-level `checksums` for those files and tell the maintainer about the repo before the first push.
 - **`anomaly: N packs changed content in one sync (tripwire 12)`** is a warning line only. It switches nothing off, so a catalogue-wide sweep can go out as one push.
 - **`<pack>: pin resolution failed on re-sync; keeping the previous live version`** means the store could not re-pin one of the pack's model URLs, and users keep getting the older version until it can. Check every `*Url` in the pack (with a Civitai token): a link answering 404 or 410 is yours to fix. If every link answers and the hashes match, it is usually transient on the store's side; wait one more report before changing anything.
 - **Retiring a pack: `"deprecated": true`** at the pack's top level, with a version bump. The store stops offering it to new users, and people who have it keep it and can still run it. Say in the description what replaces it. Deleting the pack from the repo instead gives existing users no warning, and putting it back later needs another bump (§7.6).
@@ -307,6 +326,7 @@ Video presets follow the same overall pack shape as image ones (§6), but the pe
   "supportsSage": true,
   "supportsSolAttn": true,
   "supportsSpectrum": true,
+  "supportsLoop": true,                                   // H3 T2V/R2V only, app 1.98.0+; see 7.10
 
   "resolutionOptions": [                                  // NOT resolutionOverrides - a list of tiers, each labelled with the VRAM it needs
     { "label": "480p", "minVramGB": 12, "aspects": { "16:9": {"width":864,"height":480}, "1:1": {"width":640,"height":640} } },
@@ -328,6 +348,7 @@ Key differences from image presets, spelled out:
 - `reclaimVramBeforeSampling` / `reclaimVramBeforeDecode` (booleans in the media block, image or video) make the app insert an unload-all-models step before the sampler's latent input or before the decode. Use `reclaimVramBeforeSampling` when the text encoder would otherwise stay on the card next to a model that fills it; it is required with the GGUF DynamicVRAM loader (§7.6c). `reclaimVramBeforeDecode` assumes the decode is the last heavy step.
 - `duration` (slider config) has no image equivalent.
 - A single checkpoint model uses the same `unet`/`clip`/`vae` core fields as an image UNet-family pack, **plus** `extraModels[]` for anything beyond those three (most commonly an audio VAE and/or a baked accelerator LoRA).
+- **An `extraModels` `dir` the engine has never seen needs an engine restart after the first download.** The app writes `extra_model_paths.yaml` only when the engine starts, so a folder created by the download (`frame_interpolation`, `pdd_acc`) is not mapped yet and the first run fails with `Value not in list`. Say in the card description to quit and reopen SimpliGen once after "Install preset locally" finishes, and when testing through the agent tools call `restart_engine` after `prepare_preset`.
 - A dual-expert model (two diffusion models sharing one CLIP/VAE, e.g. Wan's high-noise/low-noise split) uses `unets[]`/`loras[]` arrays instead of singular `unet`/`lora` fields.
 - `extensions[]` (not `requirements.notes` alone) is where you list required custom nodes for the reader's benefit; **also** register the node's real `class_type` name(s) in `build-zips.py`'s `CUSTOM_NODES` dict (§12) so the generated installer readme actually warns about it — `extensions[]` in the pack JSON is documentation, `CUSTOM_NODES` in the generator is what makes that documentation actually appear in the shipped zip.
 
@@ -435,6 +456,24 @@ Three more things about the agent route (verified 2026-10-06, MCP `generate`):
 - **Continued shots with cast need `"guides": "minimax-h3"` on the R2V card's `video` block.** A clip with cast always renders through R2V, and the previous clip's last frame is sent (as the first reference plus a frame-0 pin) only when the card declares this flag; without it the frame is dropped silently and the clip starts fresh. Declare it on single-pass R2V cards only: a two-pass graph that upscales the latent and samples again on the same conditioning crashes with a token-count mismatch (the 8+2 card did, and was reverted). 10 packs carried it on 2026-11-22.
 - **Video Studio 1.3.0 (with app 1.82.0) changed the cast limit and the picker.** The build decides how many people fit: MiniMax H3 holds 8 plus a location, the LTX 2.5 cast presets 4. A cast too big for a clip's build moves the clip to one that holds it. "Change" on a clip opens a build picker listing every build that can do the shot, installed or not, so a declared card can be installed from inside the Studio. An R2V card that takes 0-9 reference pictures fits a full cast.
 - The official Studio cards also carry a `studio` block (`{"good": "...", "cannot": "..."}`, one line each on what the card is good at and what it cannot do). Community packs have not been asked for one; leave it out unless the store maintainer says otherwise.
+- **"Continue the movement" needs a guide-tail chain in every H3 R2V card (Video Studio 1.7.0).** A clip set to continue the movement renders in R2V mode with the previous clip's last 22 frames (about 0.9 s, with sound) uploaded as the `guide_tail` slot. The app feeds it into three optional nodes the workflow must already have, as in the official `video_minimax_h3_r2v.json`:
+  ```text
+  sgopt_guide_tail__load        LoadVideo (file: "{{guide_tail}}")
+  sgopt_guide_tail__components  GetVideoComponents
+  sgopt_guide_tail__addguide    MiniMaxH3AddGuide (frame_idx 0): positive and latent from the card's MiniMaxH3ReferenceToVideo
+                                (outputs 0 and 1), its video and audio VAEs, image and audio from the components node
+  ```
+  Copy the three nodes from the official workflow and rewire them to your card's nodes. Without them the app sends the graph down the LTX path, and the clip fails in about a second with `this graph cannot carry motion across a cut: it needs one start picture reaching LTXVImgToVideoInplace`. Every Studio R2V card in this repo got the chain on 2026-12-05 (`db4ea4e`); a builder script must add it too.
+- **The exact join (Video Studio 1.8.0) needs one plain sampler.** A Studio take now saves its latent, and the next clip that continues it holds the old frames as latents instead of pictures. The app finds the nodes by class and wiring, so it works on community graphs that have one sampler whose `latent_image` is the conditioning node's latent output and whose result goes only to the decoders. Two-pass graphs (8+2) and graphs with a custom decoder (pi-H3's `DWD Decode`) fall back to pictures, which still works, with a less exact seam.
+- **Each R2V card is reached in its own right from Video Studio 1.8.1.** Before 1.8.1 a continued clip always ran on the first R2V card in the pack's manifest, whatever the clip editor showed, so a pack's second R2V card could not continue a movement. Card order no longer matters.
+
+**7.10 The Loop switch: `supportsLoop` (app 1.98.0).** A card with `"supportsLoop": true` in its `video` block shows a Loop switch under Timing & Duration. With it on, the app turns Spectrum off, adds `SimpliGenH3Loop` on the guider's model and `SimpliGenH3LoopDecode` in place of the two decoders, sets the length to one of its loop lengths (158 to 362 frames, about 6.4 to 14.9 s) and saves at a high quality. You add nothing to the workflow. The app renders a plain clip instead, and says why in the session log, when the graph has:
+- any `MiniMaxH3AddGuide` or `ContinueFrom` node, or a linked first or last frame (so image-to-video cards never loop: declare it only on T2V and R2V);
+- anything but exactly one `BasicGuider`/`CFGGuider` and one `SamplerCustomAdvanced` (two-pass cards cannot loop);
+- a sampler result read by anything other than `VAEDecode`, `VAEDecodeAudio` and the Studio's save-take node (custom decoders such as pi-H3's cannot loop);
+- Spectrum or EasyCache built into the workflow (§7.7): the loop switches the app's own Spectrum off, but a baked node keeps running and spoils the seam. Leave those cards without the flag.
+
+A card shorter than the shortest loop (a fixed 5 s card) should not declare it either. The loop runs locally only for now: on the cloud a community card renders a normal clip even with Loop on. Through the agent tools, pass `options.h3Loop: true` (`@simpligen/mcp` 0.13.1 or newer; a card without the flag refuses with a reason) and read `get_job`'s `loop` field, which says how many frames looped or why it did not. Check a loop by comparing the step from the last frame to the first with the largest step inside the clip: on our cards the wrap measured 0.7x to 1.35x of it. 70 T2V and R2V cards in 36 packs of this repo carry the flag (2026-12-17); grep for `"supportsLoop"` for the current set.
 
 ---
 
@@ -449,6 +488,8 @@ Everything above describes **generate** presets: the user types a prompt, the ap
 
 Leave those out and the preset lands in the generation pickers, where the Enhance page will never see it; put them in and the generation pickers hide it. A preset is one or the other. Reference, installed on every machine: the official `upscale-pack.json` (RTX Super Resolution, image + video) in your presets folder — copy its shape rather than a generate preset's.
 
+**A file-in card that is not an upscaler is a generate card.** `upscale` is the only tool the Enhance page lists, so anything else that takes a finished clip or picture (frame interpolation, a colour or matte pass) goes on the Generate screen: a `video` block with `acceptsReferenceVideos` (`{{ref_video_1}}`), `"promptFamily": "no-prompt"`, `"promptOptional": true` and no `{{prompt}}`. Say in the description that the size and aspect settings are ignored. Reference: `packs/frame-interpolation/` (RIFE 2x and 4x, 2026-12-16).
+
 **Preset types at a glance**
 
 | You want | `kind` / `tool` | media block | user gives | workflow placeholders for the input |
@@ -456,6 +497,7 @@ Leave those out and the preset lands in the generation pickers, where the Enhanc
 | Text to image | (none) | `image` | prompt, aspect ratio | `{{prompt}}`, `{{width}}`, `{{height}}`, `{{seed}}` … (§6) |
 | Image edit (reference in, image out) | (none) + `acceptsReferenceImages` + `editCapable: true` | `image` | prompt + 1..N pictures | `{{ref_image_1}}` … (§7.5 rules apply to image packs too) |
 | Text / image / reference to video | (none) | `video` | prompt, duration, refs | §7 |
+| Song or speech | (none) | `audio` | prompt + the card's own controls | `{{prompt}}`, `{{<control>}}`, `{{ref_audio_1}}` (§8b) |
 | **Upscale / restore an image** | `"tool"` / `"upscale"` | `image` | one picture + scale | `{{ref_image_1}}` (or `{{image}}`), `{{scale}}` |
 | **Upscale / restore a video** | `"tool"` / `"upscale"` | `video` | one clip + scale | `{{video_file}}`, `{{scale}}`, `{{VIDEO_FRAME_RATE}}` |
 
@@ -488,6 +530,8 @@ Leave those out and the preset lands in the generation pickers, where the Enhanc
     // Video tools need NO acceptsReference* field: the clip arrives as {{video_file}},
     // plus {{VIDEO_FRAME_RATE}}, {{VIDEO_DURATION_SECONDS}}, {{VIDEO_START_SECONDS}}, {{VIDEO_START_FRAMES}}.
     // "videoFrameRate": 24,                        // video only, optional: overrides the fps the app assumes
+    // "chunk": false,                              // video only, app 1.97.0+: send the whole clip in one pass
+    // "outputMultiple": 16,                        // app 1.97.0+: the node rounds its output to multiples of N; the app's expected size follows
 
     // ---- Models. Same download keys as generate presets; the app downloads ONLY what is declared here (§13):
     "upscaler": "<file>.pth", "upscalerUrl": "...",           // goes to models\upscale_models\ ; exposed as {{upscaler}}
@@ -515,7 +559,7 @@ Rules that differ from generate presets:
   So `resolution` is the output **short side** in both modes, and a workflow that uses the other mode's key fails preflight with `missing render settings`.
 - **The app overwrites `SaveImage`/`SaveVideo` `filename_prefix`** with its own `<project>/<pack><preset>/<source>_upscaled` path (generate presets get their own scheme too). Do not encode anything you need in the prefix; it never survives.
 - **`{{resolution}}` is set in both modes:** the Enhance page sends it as the output short side; the local renderer also has a fallback (1080 below 4x, 2160 at 4x and up) that only fires when no `resolution` arrived, which the Enhance page never leaves empty. It exists for SeedVR2-style nodes that take an absolute short side. In *target* mode the page sends `resolution` itself alongside `targetResolution`. Summary: scale mode gives `{{scale}}` + `{{resolution}}`; target mode gives `{{targetResolution}}` + `{{resolution}}`; `{{outputWidth}}`/`{{outputHeight}}` are the safest choice when a node wants exact pixels.
-- **Video tools are capped at 60 s of input** by the app, and a video tool may be chunked by VRAM; keep the workflow a straight single pass.
+- **Video tools are capped at 60 s of input** by the app, and a video tool may be chunked by VRAM; keep the workflow a straight single pass. A model that must see the whole clip at once (a temporal upscaler) sets `"chunk": false` in its `video` block (app 1.97.0) to skip the chunker, and `"outputMultiple": N` when its node rounds the output size to multiples of N, so the size the app expects matches the file it gets. Reference: the Kandinsky VSR card in `packs/kandinsky-sr-upscale/` (1.0.1, both flags). The agent's enhance tool also respects `maxOutputPixels` since 1.97.0.
 - **A tool preset still needs `localReady`**: every model file it uses must be declared with a URL (`upscaler`/`checkpoint`/`unet`/`clip`/`vae`, the `unets[]`/`clips[]`/`loras[]` arrays, or `extraModels[]`). A filename that is only *in the workflow* is never downloaded, and on any PC that lacks it the engine rejects the job with `Value not in list` before it starts. `tests/check_declared_weights.py` catches this (§13).
 
 **8.2 Placeholders: where every `{{key}}` actually comes from.** This is the part the guide never spelled out, and it is why an AI "guessing the parameters" keeps failing. At render time the app builds one flat context and substitutes it into the workflow text:
@@ -548,6 +592,51 @@ LoadImage(image: "{{ref_image_1}}")  →  <model loader>(model_name: "{{upscaler
 Export from ComfyUI with **Save (API format)**, then replace the literal filenames with the placeholders above. No `simpligen_lora_1` marker is needed unless the tool takes user LoRAs (it usually should not). If the model needs a prompt internally (some diffusion-based restorers do), hard-code the prompt in the workflow — a tool preset has no prompt box.
 
 **8.4 Verify like a fresh install.** Move (do not delete) the model files the preset uses out of your models folder, install the pack, open Enhance, pick the preset: the app must download every file itself and the run must finish. If a file has to be put back by hand, the pack is incomplete for everyone else — that is exactly how Krea Flux 1.1.0 shipped broken (the author's PC already had the encoders).
+
+---
+
+## 8b. Audio presets: songs and speech (app 1.100.0+)
+
+From app 1.100.0 a card can make sound instead of a picture: an **`audio`** block takes the place of `image`/`video`, the Generate screen shows the card's own text boxes and pick lists, and the result plays in the Library's song player (fixed for long songs in 1.101.0). References, all shipped 2026-12-16: `packs/ace-music/` (song from style + lyrics), `packs/yue2-audio/` and `packs/minimax-music3-audio/` (the same with other models), `packs/indextts-speech/` (speech in a voice from a sample), `packs/voxcpm2-voice-design/` (speech in a described voice).
+
+```json
+{
+  "id": "<slug>-pack", "name": "<name>", "version": "1.0.0", "nsfw": false,
+  "minAppVersion": "1.101.0",                 // 1.100.0 added audio; 1.101.0 added ui.negativePrompt and the player fix
+  "minComfyuiVersion": "v0.49.0",             // whatever engine first has the model's nodes
+  "credits": [ { "label": "ACE Music", "url": "https://acemusic.ai" } ],   // pack-level; copied to every card (§6)
+  "presets": [{
+    "id": "<preset-id>", "name": "...", "tagline": "...", "icon": "🎵", "description": "...",
+    "previewImage": "previews/<preset-id>.jpg", "tags": ["Music", "Audio", "Local"], "enabled": true,
+    "audio": {
+      "supports": ["local"], "provider": "comfyui",
+      "displayModel": "<model and format>",
+      "workflow": "workflows/audio_<preset-id>.json",
+      "checkpoint": "<file>", "checkpointUrl": "...",          // or unet/clip/vae + Url, extraModels[], extensions[] as in §7.1
+      "ui": { "promptLabel": "Style", "negativePrompt": false },
+      "acceptsReferenceAudios": { "min": 1, "max": 1, "slotLabels": ["Voice sample"] },   // only if the card takes a sound file
+      "controls": {
+        "seconds": { "min": 10, "max": 600, "step": 5, "default": 120, "label": "Song length (seconds)", "note": "..." },
+        "lyrics":  { "kind": "text", "multiline": true, "maxLength": 4000, "label": "Lyrics", "default": "",
+                     "placeholder": "...", "note": "...", "inserts": ["[Verse]", "[Chorus]", "[Bridge]"] },
+        "language": { "kind": "choice", "label": "Language", "default": "EN",
+                      "options": [ { "value": "EN", "label": "English" }, { "value": "ZH", "label": "Chinese" } ] }
+      },
+      "requirements": { "minVramGB": 8, "recommendedVramGB": 12, "minRamGB": 16, "sizeGB": 6.9, "notes": "..." },
+      "sizes": { "<download url>": <bytes> }
+    }
+  }]
+}
+```
+- **The main box is `{{prompt}}`**, labelled by `ui.promptLabel` (Style, Text to speak). `"negativePrompt": false` hides both negative boxes. `{{seed}}` comes as usual.
+- **A control named `x` fills `{{x}}`.** Three shapes: a number slider (`min`/`max`/`step`/`default`, no `kind`), `"kind": "text"` (one line, or `multiline`; `inserts` adds buttons that put a tag such as `[Chorus]` on its own line) and `"kind": "choice"` (a pick list of `options`). Give every control a `default`, as every shipped audio card does (the same rule that a switch needs a card-level value, §7.1). Text and choice values must never feed a file input such as a model name.
+- **A voice sample** goes in through `acceptsReferenceAudios` and reaches the workflow as `{{ref_audio_1}}` on a `LoadAudio` (`"audio": "{{ref_audio_1}}"`).
+- **Quoting follows §2.6:** text quoted (`"lyrics": "{{lyrics}}"`), and a number bare where the node checks its type (`"duration_factor": {{speed}}`). The official ACE example quotes its `{{seconds}}` and `{{seed}}`, which works because those nodes convert; copy the form from a pack that already runs the same nodes.
+- **Save as MP3** with core `SaveAudioAdvanced` (`"format": "mp3"`, `"format.quality": "V0"`), as all five reference packs do.
+- **Local only for now**, and no `simpligen_lora_1` marker unless the model really takes LoRAs.
+- **Say how the length behaves.** Each model treats its length setting differently, and users judge the card by it: ACE fills the whole length (past the lyrics it plays on or sings again), MiniMax Music 3 stops at the limit and can sing invented words after the last line, YuE2 often ends early. Give a rule of thumb in the control's `note` (ours: about 5 s per lyric line plus 20 for ACE, 7 s plus 20 for Music 3).
+- **Testing through the agent tools** works from app 1.102.0 with `@simpligen/mcp` 0.14.0: `generate` with `mediaType: "audio"` and every control inside `options` by its key (`lyrics`, `seconds`, `seed`). Before that, test from the Generate screen. Check a sung or spoken result by transcribing it (§13), on a vocal stem split off first for songs: a plain-mix transcript of a dense song can miss almost every word.
+- **A core node newer than the store's list holds the pack.** ACE Music's nodes are core ComfyUI 0.49, and the first sync held the pack with `undeclared-node-class` until the store maintainer updated the list (2026-12-16). If a new model's nodes are core, tell the maintainer before the push.
 
 ---
 
@@ -694,6 +783,11 @@ Auto-download gotchas (these will bite the recipient, not you):
 - **`missing render settings {{<switch name>}}` from the agent route only:** the card declares a boolean in `controls` but has no card-level value for it (§7.1).
 - **A video card that runs in about 3 minutes at one size takes 4 to 20 minutes at the next tier or at double the length on the same GPU, with the second pass's last step stalling:** the job is at the edge of the card's memory. Not a fault in the graph; label the tier with a higher `minVramGB` and give the expected time in the description (§7.1).
 - **A pack update never reaches users and the sync report says `pin resolution failed on re-sync; keeping the previous live version`:** one model URL stopped downloading (§6.1).
+- **`Value not in list` on the first run after "Install preset locally" finished, for a model in a new folder (`frame_interpolation`, `pdd_acc`):** the engine maps model folders only when it starts. Restart SimpliGen (or call `restart_engine`) once; say so in the card description (§7.1).
+- **A Studio clip set to continue the movement fails in about a second with `this graph cannot carry motion across a cut: it needs one start picture reaching LTXVImgToVideoInplace`:** the H3 R2V card has no `sgopt_guide_tail__` chain (§7.9).
+- **Loop is on but the clip does not loop (no `Loops:` line in the session log):** the graph is one the loop cannot take, or the run was on the cloud (§7.10). The log line says which.
+- **A pack held with `undeclared-node-class` for nodes that are core ComfyUI:** the store's list of core classes is older than the engine. Ask the store maintainer to update it (§8b).
+- **A pack held with `unresolved-pins` whose links all work for you:** a gated Hugging Face repo the store's own account has not accepted (§6.1).
 - **Uninstalling a pack never deletes model weights.** `deletePresetPack` removes the pack JSON, its DB rows, previews and workflows, then returns — it does not touch `engine\models\`. It guards shared previews and shared workflows, but has no equivalent guard for models because it never deletes them. So reinstalling a pack costs nothing in re-downloads; and reclaiming model space is always manual, and always needs a check that no *other* installed pack references the file first.
 
 ---
