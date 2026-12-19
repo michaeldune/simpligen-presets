@@ -64,7 +64,7 @@ until about 12-13, so anything that needs an app or engine change waits until th
     TriPrism TurboFusion Tiny W4A8 (71): only if low-RAM users ask.
 24. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
     port. H3 Planner (23): only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes
-    design, app side).
+    design, app side). FLUX 3 Dev (75): wait for BFL to release the weights.
 25. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
 
 **Settled since the 2026-11-30 list (entries not moved yet):**
@@ -587,6 +587,21 @@ https://github.com/black-forest-labs/flux-3-image-klein. Read only on 2026-10-15
     the woman stiff, mannequin-like legs and blob shoes. Minor: a pinker bottom on the rock photo seed 1015, and the
     scan's rounded white corners are kept as part of the picture. Legs, feet and clothes below the frame are
     invented and change per seed (trousers on one seed, a skirt on another), so the card should say so.
+
+### FLUX 3 Dev (watch: no open weights yet, 2026-12-18)
+Sources: https://civitai.com/models/2839203 (Civitai's official FLUX 3 page, which names Dev as the one to watch),
+https://huggingface.co/black-forest-labs (where the weights should appear). Read only.
+
+75. **FLUX 3 Dev: BFL's planned open-weight version of the full FLUX 3 model (image, video and audio in one).**
+    Why: the hosted FLUX 3 Video makes up to 20 s clips with sound in one pass; a local version could be a new video
+    family beside H3 and LTX. How close Dev will be to the hosted model is unknown.
+    State on 2026-12-18: not among the 30 newest repos on BFL's Hugging Face page; press only says "later in 2026".
+    The Civitai page itself (FLUX 3 / 3.1 Image and Video) is API-only, with no files, so there is nothing to pack.
+    Not the same as Klein (39), the 5.6B image-only model that SimpliGen already carries.
+    Trigger to pick it up: weights on BFL's Hugging Face page. Check then, in order: model size and whether an int8
+    or smaller file fits 12 GB VRAM / 31 GB RAM, the licence and gating, ComfyUI support and the engine version that
+    has it, and whether Sharmystic plans an official pack (as with Klein), which would leave us the fine-tunes.
+    Cost now: none.
 
 ### From the Karakeep sweep (2026-11-30, bookmarks 2026-10-09 to 11-30)
 
