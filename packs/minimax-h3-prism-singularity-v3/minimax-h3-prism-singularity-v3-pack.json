@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "OliviaRossi (PRISM merge of Singularity v3 and 10Eros Max)",
   "nsfw": false,
-  "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nOliviaRossi's merge of Singularity v3 and 10Eros Max, with no speed-up built in. One 21 GB checkpoint runs text, image and reference to video at eight steps, with the same settings as our PRISM pack. Brighter than Singularity v3 and less than half its render time, with calmer action. The PRISM pack, made from Singularity v2, is unchanged. With another H3 pack installed, the checkpoint is the only new download.\n\nLicence: MiniMax H3 Community License.",
+  "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nOliviaRossi's merge of Singularity v3 and 10Eros Max, with no speed-up built in. One 21 GB checkpoint runs text, image and reference to video at eight steps, with the same settings as our PRISM pack. Brighter than Singularity v3 and about a third quicker, with calmer action. The PRISM pack, made from Singularity v2, is unchanged. With another H3 pack installed, the checkpoint is the only new download.\n\nLicence: MiniMax H3 Community License.",
   "tags": [
     "8-Step",
     "I2V",
@@ -303,7 +303,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 40,
-          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 86-101 s on the bare graph. MiniMax H3 Community License."
+          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 84-91 s in the app, 86-101 s on the bare graph. MiniMax H3 Community License."
         },
         "extensions": [
           {
@@ -613,7 +613,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 40,
-          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 86-101 s on the bare graph. MiniMax H3 Community License."
+          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 84-91 s in the app, 86-101 s on the bare graph. MiniMax H3 Community License."
         },
         "acceptsReferenceImages": {
           "min": 1,
@@ -958,7 +958,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 40,
-          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 86-101 s on the bare graph. MiniMax H3 Community License."
+          "notes": "One checkpoint (21.05 GB, int8 ConvRot) serves all three presets. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 8 steps, er_sde/beta, shift 6/3, no CFG: the PRISM pack's settings, because the author gives no sampler settings. Tested 2026-12-20 on a 12 GB RTX 4070 Ti at 864x480, 5 s: 84-91 s in the app, 86-101 s on the bare graph. MiniMax H3 Community License."
         },
         "extensions": [
           {

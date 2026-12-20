@@ -333,7 +333,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 41,
-          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
+          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: 133-140 s in the app, about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
         },
         "sizes": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": 2811065184,
@@ -664,7 +664,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 41,
-          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
+          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: 133-140 s in the app, about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
         },
         "sizes": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": 2811065184,
@@ -1020,7 +1020,7 @@
           "recommendedVramGB": 16,
           "minRamGB": 32,
           "sizeGB": 41,
-          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
+          "notes": "One checkpoint (20.97 GB, pruned int8) serves all three presets; same tensor layout as Singularity v2. Encoder and VAEs are the official Comfy-Org files shared with the other H3 packs. 20 steps, res_multistep/simple, no Turbo LoRA. Tested 2026-12-20 on a 12 GB RTX 4070 Ti with 31 GB RAM at 864x480, 5 s: 133-140 s in the app, about 200 s on the bare graph. Mean brightness against v2 on the same seeds: 49 vs 38 over six text-to-video clips, 57 vs 47 over three cafe clips. MiniMax H3 Community License."
         },
         "sizes": {
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": 2811065184,
