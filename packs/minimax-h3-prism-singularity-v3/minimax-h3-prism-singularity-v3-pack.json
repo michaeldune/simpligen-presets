@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-prism-singularity-v3-pack",
   "name": "Community — MiniMax H3 (PRISM Singularity v3)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "OliviaRossi (PRISM merge of Singularity v3 and 10Eros Max)",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nOliviaRossi's merge of Singularity v3 and 10Eros Max, with no speed-up built in. One 21 GB checkpoint runs text, image and reference to video at eight steps, with the same settings as our PRISM pack. Brighter than Singularity v3 and about a third quicker, with calmer action. The PRISM pack, made from Singularity v2, is unchanged. With another H3 pack installed, the checkpoint is the only new download.\n\nLicence: MiniMax H3 Community License.",
@@ -40,7 +40,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -351,7 +350,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -671,7 +669,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
