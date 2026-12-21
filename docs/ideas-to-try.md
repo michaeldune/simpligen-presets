@@ -3,20 +3,18 @@
 Running backlog. Each entry: what to try, why, rough cost, source. Move an entry to "Done / dropped" with the
 result when it is settled.
 
-## Priority order (2026-12-10)
+## Priority order (2026-12-21)
 
 Ranked first to last. Numbers are the item numbers below; unnumbered sections are named. Ranking weighs what it does
-for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine. Sharmystic is away
-until about 12-13, so anything that needs an app or engine change waits until then.
+for users of the packs we ship, how close it is to done, and cost on the 12 GB / 31 GB machine. The engine is now
+ComfyUI v0.49.0. Upstream pages were not re-checked for this update, so read each item's source before starting it.
 
 **Do next**
-1. **CodecOPSD on our R2V cards (67).** Tested 12-10 in vanilla: 3.6x faster when a reference video is attached
-   (our R2V cards accept up to 3), no gain with pictures only; same on PRISM and Midnight. Michael emailed the
-   authors and messaged Shar on 12-10 (licence, engine install, card shape); waiting on both before a card.
-   See item 67.
-2. **H3-Image Pose Transfer LoRA (51)**: built and tested on 12-10 as `minimax-h3-image-open` 1.4.0. Pose taken in
-   18 of 18 runs, with identity and outfit held. Verdict: ship, with the LoRA from the Z4z3 mirror (Michael, 12-10).
-   Pushed (56d72bd) and in the store from the 12-10 7:01 PM sync. See item 51.
+1. **Long-clip card with Kijai's sequential context windows (69).** The engine now has them, so this can be tested:
+   one 30 s single take at 480p. No custom nodes needed. Weigh it against the TimelineDirector design (24, step d),
+   the Context-Loop check (35) and the MV Chain and Continue Clip cards.
+2. **Audio box on our other H3 cards (76).** Singularity v3 has it; 159 of our 162 H3 presets do not, and users read
+   the missing box as a model limit. Needs Michael's go on which packs, then two or three manifest keys per card.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
    Micro, PH3-Manga, H3-Remix.
 4. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
@@ -31,43 +29,52 @@ until about 12-13, so anything that needs an app or engine change waits until th
 10. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
 11. **Side-by-side character swap (70)**: one 8 s piece on 12 GB, no chaining, against our Character Swap pack.
 
-**Long clips and music video (one session, they overlap)**
-12. **Long-clip card.** Kijai's sequential context windows (69) are core ComfyUI, so a card would need no custom
-    nodes; test them as soon as the engine has them, against the TimelineDirector design (24, step d) and the
-    Context-Loop check (35). TimelineDirector was tested working 2026-09-26; weigh both against the MV Chain and
-    Continue Clip cards shipped since.
-13. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
-14. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
+**Long clips and music video (after 1, they overlap)**
+12. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
+13. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
     about a third.
-15. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder. Derivative Work's sources (74) go
+14. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder. Derivative Work's sources (74) go
     in the same reading.
 
 **Small tests and reading (fit between bigger jobs)**
-16. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
-17. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
+15. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
+16. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
     and H3 add-on lists (31, 32), unread saves (34), direction and style references (74).
-18. Audio tools: Splitsies (54), LibriVox character voices (64).
-19. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
-20. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
-21. Anime framing by cropping wide renders (73): a tutorial idea, not a card.
+17. Audio tools: Splitsies (54), LibriVox character voices (64).
+18. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57.
+19. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
+20. Anime framing by cropping wide renders (73): a tutorial idea, not a card.
 
 **Standing habits (not one-off tasks)**
 - Film our Studio packs when a Studio release changes how clips render (65); log every studioPreview push here until
-  it is filmed and public (66).
+  it is filmed and public (66). Nothing is in preview on 2026-12-21.
 
-**Waits on an engine update (Shar is back about 12-13)**
-22. The engine is ComfyUI v0.46.2. Kijai's sequential context windows (69) and Ideogram 4.6 need a newer one;
-    StudioYebisu's speed-up (62) is RTX 50 parts plus engine work, a note for Shar.
+**Waiting on someone or a date**
+21. **CodecOPSD on our R2V cards (67).** Tested 12-10: 3.6x faster with a reference video attached, no gain with
+    pictures only. Shar said on 12-11: nothing until the authors agree on the licence, then a separate "R2V with
+    reference video" card. No answer from the authors recorded yet. If they refuse, the fallback is the Fantastic
+    reference cache (1.3x at 6 steps, tested 12-18).
+22. **Ray Krea2 x Mid v2 (77):** paid access until 2026-12-26, then a new card beside v1.
+23. StudioYebisu's H3 speed-up (62): RTX 50 parts plus engine work, a note for Shar.
 
 **Parked until something changes**
-23. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
+24. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
     TriPrism TurboFusion Tiny W4A8 (71): only if low-RAM users ask.
-24. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
+25. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
     port. H3 Planner (23): only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes
     design, app side). FLUX 3 Dev (75): wait for BFL to release the weights.
-25. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+26. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
 
-**Settled since the 2026-11-30 list (entries not moved yet):**
+**Settled since the 2026-12-10 list (entries not moved yet):**
+- Shipped: H3-Image Pose Transfer (51, `minimax-h3-image-open` 1.4.0).
+- Tested, no pack: H3 reference caches (12-18, 1.2-1.4x with a reference video); Combat V3 (12-18, works as a user
+  LoRA on TriPrism).
+- Shipped, not backlog items: Loop switch on 69 H3 cards; AnyFlow 2.0 (`minimax-h3-anyflow2`); Ideogram 4.6
+  (`ideogram-46`); ten December wishlist cards; songs as MP3 (ACE Music, YuE2, MiniMax Music 3); IndexTTS and VoxCPM2
+  speech; frame interpolation (RIFE 2x and 4x); Singularity v3 and its PRISM merge. AnyFlow, Singularity v3 and the
+  PRISM merge are public in the Video Studio.
+
+**Settled between 2026-11-30 and 2026-12-10 (entries not moved yet):**
 - Shipped: FLUX 3 Klein Outpaint (39, `flux3-klein-outpaint` 1.0.0), H3-Image clean-up (42, `minimax-h3-image-open`
   1.3.0), LTX2.5 Realism Remix (49, 1.0.1, public in the Video Studio), Ming-Image 0.2 (41, `ming-image` 1.1.0),
   Chatr Omni and Krea2 Noct (55, `qwen-image-21-chatr-omni` 1.0.0 and `krea2-finetunes` 1.6.0), Turbo Fusion R2V
@@ -932,6 +939,11 @@ and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed an
       - Same day on PRISM DMAD PDMD and Midnight (each card's own chain plus the CodecOPSD LoRA): karate 742 to
         178 s (4.2x) and 790 to 205 s (3.8x); pictures only 3-14% slower. Same picture and both lines word for
         word, so it is not tied to the Pika Flex base.
+    - **Shar, 2026-12-11:** nothing until the authors say yes on the licence; then a separate "R2V with reference
+      video" card. No answer from the authors recorded as of 2026-12-21.
+    - **Fallback if they refuse (tested 2026-12-18):** two reference caches on the same karate clip, 1.2x to 1.4x at
+      6 steps (`F:/Claude-Work/h3-accelerator-20261218/FINDINGS.md`). The Fantastic cache works at normal ComfyUI
+      settings but takes 9.5 GB of RAM.
 68. **H3 prompt extender** (HF `Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend`, Apache-2.0; hiwise_aigc tweet,
     12-05). Gemma 4 12B fine-tuned (plus an abliterated twin) to turn a short idea into a full H3 prompt with camera,
     sound, first/last frames and reference numbering. One set of weights for FL2VA (t2v, i2v, first-last) and
@@ -947,8 +959,9 @@ and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed an
     jointly. Kijai's tests: 60 s and 3 min single-prompt shots with no cuts at the joins, and one prompt per window
     (`split_conds_to_windows`) with each action in its window. No extra models and no custom nodes. Related merged
     PRs: #17989 (slice the reference video per window), #18298 (lower H3 peak VRAM), #18317 (sparse attention on
-    references only). Checked 2026-12-10: the engine's `comfy/context_windows.py` (v0.46.2) has none of it, so this
-    waits on an engine update. Then test a 30 s single-take clip at 480p and weigh it against TimelineDirector (24).
+    references only). Checked 2026-12-21: the engine (v0.49.0) has it, with `sequential_steps` (default 0, off) and
+    `carry_frames` (default 5) on the MiniMax H3 Context Windows node. Next: a 30 s single-take clip at 480p, weighed
+    against TimelineDirector (24).
 70. **Side-by-side character swap** (GitHub `LucianoCirino/h3-side-by-side-chain`, 12-05). No character LoRA, no
     masking: the original video sits pinned in a strip at the top of a 1472x1280 canvas (noise mask 0), H3 draws
     the swapped character below while copying its motion and camera, and only the bottom is kept. The prompt
@@ -990,6 +1003,21 @@ Not added from this sweep:
 - Not packs: the three.js cinematic skill and tornado post, a prompting guide, glass-design and blueprint skills,
   a Qwen4 35B language model, Open Sourcebook, Conduit for Hermes, InvokeAI 7, a Bitcoin Seinfeld video, and the
   12-08 hermesagent watchdog alert.
+
+### Added 2026-12-21 (from our own work, not Karakeep)
+
+76. **Audio box on our other H3 cards.** Mr.Anderson asked on Discord (2026-12-20) why LTX Realism Remix and Midnight
+    have an audio box and most community H3 cards do not. The cause is the manifest, not the model: a card needs
+    `acceptsAudio: "optional"` and `guides: "minimax-h3"` in its `video` block, plus `lipSync: false` on T2V and I2V
+    or `lipSync: true` on R2V, as official Midnight has. The app then pins the uploaded track itself, so the workflow
+    does not change. Done on Singularity v3 (1.1.0, 5548f5b): the track was kept on all three cards.
+    - On 2026-12-21, 159 of the 162 video presets in our H3 packs are without it.
+    - Known flaw, official Midnight included: H3 adds a word or two where the track goes quiet, so tell users to give
+      it whole sentences and a clip length close to the track's.
+    - Before a rollout: pick the packs with Michael, leave out cards the box makes no sense on (character swap, face
+      refine, motion transfer), and run one card per workflow shape (two-pass and pi-H3 graphs are untested).
+77. **Ray Krea2 x Mid Aesthetic v2.** Paid access on Civitai until 2026-12-26. After that: a new card next to v1 in
+    `krea2-art-styles`; v1 stays as it is.
 
 ## Done / dropped
 
