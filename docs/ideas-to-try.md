@@ -1024,6 +1024,17 @@ Not added from this sweep:
       refine, motion transfer), and run one card per workflow shape (two-pass and pi-H3 graphs are untested).
 77. **Ray Krea2 x Mid Aesthetic v2.** Paid access on Civitai until 2026-12-26. After that: a new card next to v1 in
     `krea2-art-styles`; v1 stays as it is.
+78. **ComfyUI-H3-FunControl** (GitHub `wyzborrero/ComfyUI-H3-FunControl`, Apache-2.0; desk check 2026-12-21, nothing
+    rendered). No card: core ComfyUI does the same job, Motion Transfer already uses it, and this pack cannot use our
+    union 2.0 int8 weights.
+    - Its idea (control on the video rows only) led to a test on 2026-12-21, 18 takes in vanilla: the stalled "Motion
+      Transfer + Character" card needs NO node and NO engine change. Core keeps the picture's outfit on 3 of 3 seeds
+      once the prompt says "Her face, her hair, and all of her clothes and shoes are exactly as in <Picture 1>."
+      Without that sentence core still gave a lace dress.
+    - Card rebuilt on Ref2VA, tested in the app and RELEASED 2026-12-22 (minimax-h3-motion-transfer 1.2.0): works with
+      three characters, two clips and an optional location picture. Not in the Video Studio. Results: `F:\Claude-Work\motion-transfer-card-20261221\RESULTS.md`.
+    - Results: `F:\Claude-Work\h3-funcontrol-20261221\TEST-RESULTS.md`.
+    - Findings: `F:\Claude-Work\h3-funcontrol-20261221\FINDINGS.md`.
 
 ## Done / dropped
 
