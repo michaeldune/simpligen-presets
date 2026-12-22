@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-singularity-v2-pack",
   "name": "Community — MiniMax H3 (Singularity v2)",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "author": "WarmBloodAban (AIGC-Singularity)",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -331,7 +331,10 @@
           "minRamGB": 32,
           "sizeGB": 41,
           "notes": "ONE checkpoint serves all three presets (20.97 GB, pruned int8, same tensor layout as the v1.3 pruned file). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, res_multistep/simple; no Turbo LoRA. Rendered on a 31 GB RAM machine. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Measured against v1.3 at 864x480, 5 s, 20 steps, three prompts and three seeds, text to video: motion per frame rose 38% on a tracking cyclist shot (7.7 vs 5.6, level with H3 Midnight) and 22% in a sword duel (3.0 vs 2.5, more than Midnight), and v2 was the only model whose duellists crossed blades. Mean brightness was 17 vs 35 on a dim-studio portrait and 56 vs 82 on a sunlit courtyard. About 200 s per five-second 480p shot on the bare graph."
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -652,7 +655,10 @@
           "minRamGB": 32,
           "sizeGB": 41,
           "notes": "ONE checkpoint serves all three presets (20.97 GB, pruned int8, same tensor layout as the v1.3 pruned file). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, res_multistep/simple; no Turbo LoRA. Rendered on a 31 GB RAM machine. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Measured against v1.3 at 864x480, 5 s, 20 steps, three prompts and three seeds, text to video: motion per frame rose 38% on a tracking cyclist shot (7.7 vs 5.6, level with H3 Midnight) and 22% in a sword duel (3.0 vs 2.5, more than Midnight), and v2 was the only model whose duellists crossed blades. Mean brightness was 17 vs 35 on a dim-studio portrait and 56 vs 82 on a sunlit courtyard. About 200 s per five-second 480p shot on the bare graph."
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -998,7 +1004,9 @@
           "minRamGB": 32,
           "sizeGB": 41,
           "notes": "ONE checkpoint serves all three presets (20.97 GB, pruned int8, same tensor layout as the v1.3 pruned file). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, res_multistep/simple; no Turbo LoRA. Rendered on a 31 GB RAM machine. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Measured against v1.3 at 864x480, 5 s, 20 steps, three prompts and three seeds, text to video: motion per frame rose 38% on a tracking cyclist shot (7.7 vs 5.6, level with H3 Midnight) and 22% in a sword duel (3.0 vs 2.5, more than Midnight), and v2 was the only model whose duellists crossed blades. Mean brightness was 17 vs 35 on a dim-studio portrait and 56 vs 82 on a sunlit courtyard. About 200 s per five-second 480p shot on the bare graph."
-        }
+        },
+        "acceptsAudio": "optional",
+        "lipSync": true
       }
     },
     {
@@ -1357,7 +1365,9 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
           "https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp/resolve/c89656bd0cb71873133dd2c7a925f306a21c633c/minimax-h3-facial-realism-closeup-cp2000.safetensors": "df2e588dee147f58d6344910ec758c50d2696761afe2294a0887235336a3d83a"
-        }
+        },
+        "acceptsAudio": "optional",
+        "lipSync": true
       }
     }
   ]

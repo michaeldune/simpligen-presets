@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-pi-pack",
   "name": "Community — MiniMax H3 (pi-H3 2-Step)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "minComfyuiVersion": "v0.45.0",
   "author": "Lakonik (pi-H3 adapters and ComfyUI-piFlow)",
   "nsfw": false,
@@ -337,7 +337,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_bf16.safetensors": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026",
           "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -668,7 +671,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_ref2va_bf16.safetensors": "e32c54c1a7b4f5f397f195cea267ccb18806303bb665678c4bee60953bdf3026",
           "https://huggingface.co/Lakonik/pi-H3/resolve/dc5e89e06d898f014f705e6b1108fa5b25f3b396/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -1014,7 +1020,9 @@
         "acceptsReferenceAudios": {
           "min": 0,
           "max": 3
-        }
+        },
+        "acceptsAudio": "optional",
+        "lipSync": true
       }
     }
   ]

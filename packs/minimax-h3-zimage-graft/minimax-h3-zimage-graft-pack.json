@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-zimage-graft-pack",
   "name": "Community — MiniMax H3 (Z-Image Graft)",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "author": "joeygambino",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -327,7 +327,10 @@
           "sizeGB": 62,
           "notes": "Two 21 GB pruned int8 checkpoints (FL2VA for text/image to video, ref2va for reference to video) from joeygambino's Hugging Face repo MiniMax-H3-x-Z-Image-native; each card downloads only the one it uses. Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, nothing to install beyond what SimpliGen ships. The FL2VA file is the comfy-native int8 format (ComfyUI 0.32+). LICENCE: derivative of MiniMax H3 weights, MiniMax H3 Community License applies. Against the official pruned int8 checkpoint on the same graph, seed, prompt and settings (864x480, 5 s, 20 steps, no Spectrum or Sage): same-region native-pixel Laplacian variance 596 vs 411 (+45%) on a rust and peeling-paint wall, 353 vs 243 (+45%) on a face; about 200 s per 5 s clip at 480p, identical wall time."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -647,7 +650,10 @@
           "sizeGB": 62,
           "notes": "Two 21 GB pruned int8 checkpoints (FL2VA for text/image to video, ref2va for reference to video) from joeygambino's Hugging Face repo MiniMax-H3-x-Z-Image-native; each card downloads only the one it uses. Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, nothing to install beyond what SimpliGen ships. The FL2VA file is the comfy-native int8 format (ComfyUI 0.32+). LICENCE: derivative of MiniMax H3 weights, MiniMax H3 Community License applies. Against the official pruned int8 checkpoint on the same graph, seed, prompt and settings (864x480, 5 s, 20 steps, no Spectrum or Sage): same-region native-pixel Laplacian variance 596 vs 411 (+45%) on a rust and peeling-paint wall, 353 vs 243 (+45%) on a face; about 200 s per 5 s clip at 480p, identical wall time."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -991,7 +997,10 @@
           "sizeGB": 62,
           "notes": "Two 21 GB pruned int8 checkpoints (FL2VA for text/image to video, ref2va for reference to video) from joeygambino's Hugging Face repo MiniMax-H3-x-Z-Image-native; each card downloads only the one it uses. Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, nothing to install beyond what SimpliGen ships. The FL2VA file is the comfy-native int8 format (ComfyUI 0.32+). LICENCE: derivative of MiniMax H3 weights, MiniMax H3 Community License applies. Against the official pruned int8 checkpoint on the same graph, seed, prompt and settings (864x480, 5 s, 20 steps, no Spectrum or Sage): same-region native-pixel Laplacian variance 596 vs 411 (+45%) on a rust and peeling-paint wall, 353 vs 243 (+45%) on a face; about 200 s per 5 s clip at 480p, identical wall time. These texture numbers were measured on the FL2VA file. The ref2va graft is the author's int8 ConvRot bake of the same transplant, verified in the app with a reference image before shipping."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_r2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_r2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     }
   ]

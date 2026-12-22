@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-fasth3-omni-pack",
   "name": "Community — MiniMax H3 (FastH3 Omni)",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "author": "FastVideo + Nuva Lab",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nFastVideo's FastH3 Omni (released 2026-10-20, co-developed with Nuva Lab): an eight-step MiniMax H3 distill built for references, taking up to nine pictures, three clips and three audio files per shot. One card, reference to video. WHY. Measured 2026-10-21 on a 12 GB RTX 4070 Ti against the DaSiWa v4 and Midnight reference cards on the same seeds, prompts and references: every identity held, every spoken line came out word for word, and the picture was the crispest of the three with more of the background in focus. Speed sits between them (about 75 s per five-second 480p shot, against 44 s for DaSiWa v4 and 97 s for Midnight). Audio references work: a voice clip carries its voice into new words, and a song's vocal stem, with its lyrics and their times in the prompt, comes back as the soundtrack with the singer lip-synced to it. Needs the v0.42.0 engine.",
@@ -284,7 +284,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     },
     {
@@ -556,7 +559,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     }
   ]

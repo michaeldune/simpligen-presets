@@ -13,8 +13,8 @@ ComfyUI v0.49.0. Upstream pages were not re-checked for this update, so read eac
 1. **Long-clip card with Kijai's sequential context windows (69).** BUILT 2026-12-21 as `packs/minimax-h3-long-take`
    (T2V, 12 / 19 / 30 s at 480p), tested in the app and released. Not in the Video
    Studio (Michael, 2026-12-21): it caps H3 clips at 15 s, so only the 12 s take could run there.
-2. **Audio box on our other H3 cards (76).** Singularity v3 has it; 159 of our 162 H3 presets do not, and users read
-   the missing box as a model limit. Needs Michael's go on which packs, then two or three manifest keys per card.
+2. **Audio box on our other H3 cards (76).** DONE 2026-12-22: 127 more cards in 41 packs, so 130 of 164 H3 video
+   cards have it. 34 stay out; the reasons are in item 76.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
    Micro, PH3-Manga, H3-Remix.
 4. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
@@ -1020,8 +1020,12 @@ Not added from this sweep:
     - On 2026-12-21, 159 of the 162 video presets in our H3 packs are without it.
     - Known flaw, official Midnight included: H3 adds a word or two where the track goes quiet, so tell users to give
       it whole sentences and a clip length close to the track's.
-    - Before a rollout: pick the packs with Michael, leave out cards the box makes no sense on (character swap, face
-      refine, motion transfer), and run one card per workflow shape (two-pass and pi-H3 graphs are untested).
+    - DONE 2026-12-22 (Michael: "Add to all 127"): 127 cards in 41 packs, patch bump each. 22 cards rendered in the
+      app with the same voice track, 20 kept it. Results: `F:/Claude-Work/h3-audio-box-rollout-20261222/FINDINGS.md`.
+    - Left out because it fails: Two-Stage I2V (the second pass has its own conditioning without the pin, so it
+      re-makes the sound) and Long Take (the track holds about 4.5 s, then nonsense words). Both need a workflow change.
+    - Left out by choice: 8+2 R2V (the track works, but `guides` lets the Studio pin pictures, which crashed two-pass
+      R2V), Perfect Looper (its seam pass has no pin), Character PV (untested), and the cards built on a source clip.
 77. **Ray Krea2 x Mid Aesthetic v2.** Paid access on Civitai until 2026-12-26. After that: a new card next to v1 in
     `krea2-art-styles`; v1 stays as it is.
 78. **ComfyUI-H3-FunControl** (GitHub `wyzborrero/ComfyUI-H3-FunControl`, Apache-2.0; desk check 2026-12-21, nothing

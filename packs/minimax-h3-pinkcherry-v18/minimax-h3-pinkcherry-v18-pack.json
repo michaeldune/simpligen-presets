@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-pinkcherry-v18-pack",
   "name": "Community — MiniMax H3 (PinkCherry v1.8 Hybrid)",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "author": "SexGod1979",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 30 by default.\n\nMiniMax H3 on SexGod1979's PinkCherry v1.8 Hybrid: an adult fine-tune (the author publishes its explicit training captions), INT8, 21.1 GB, Apache-2.0. This card runs the author's full-step setting with no turbo LoRA: euler / simple, 30 steps. It is slow: about 19 minutes for a 15-second clip at 480p on a 12 GB card. In a one-seed check on a fully clothed stop-motion scene it behaved much like stock H3, so the fine-tune has not cost it general ability. The author trains at high resolution and recommends 0.7 megapixels or more; our test ran at 864x480 and held up. Text to video only in this first release. The author's faster route, the lightx2v 8-step turbo LoRA at 12 steps, is not offered here because we have not tested it.",
@@ -312,7 +312,10 @@
             "description": "Provides PathchSageAttentionKJ for the faster-attention opt-in",
             "pinnedCommit": "3f20054214fec9f9234fd3841ae6f1e4287948f6"
           }
-        ]
+        ],
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -621,7 +624,10 @@
             "Last frame (optional)"
           ]
         },
-        "description": "Animate a source image with PinkCherry v1.8 Hybrid. The image becomes the first frame and the prompt describes the motion. Runs on the same checkpoint as this pack's text-to-video card, so there is no extra download. Your first and last frame images are CENTRE-CROPPED to the output shape, not letterboxed: match the aspect ratio to your picture, or a tall portrait at 16:9 loses the head."
+        "description": "Animate a source image with PinkCherry v1.8 Hybrid. The image becomes the first frame and the prompt describes the motion. Runs on the same checkpoint as this pack's text-to-video card, so there is no extra download. Your first and last frame images are CENTRE-CROPPED to the output shape, not letterboxed: match the aspect ratio to your picture, or a tall portrait at 16:9 loses the head.",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -947,7 +953,10 @@
           "max": 3,
           "soundtrack": true
         },
-        "description": "Keep a person's appearance in a brand new shot with PinkCherry v1.8 Hybrid. Supply one to three reference pictures of the SAME person; the reference never appears in the video, so the prompt must describe the whole shot (setting, action and camera), not just the movement. Runs on the same checkpoint as this pack's text-to-video card, so there is no extra download."
+        "description": "Keep a person's appearance in a brand new shot with PinkCherry v1.8 Hybrid. Supply one to three reference pictures of the SAME person; the reference never appears in the video, so the prompt must describe the whole shot (setting, action and camera), not just the movement. Runs on the same checkpoint as this pack's text-to-video card, so there is no extra download.",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     }
   ]

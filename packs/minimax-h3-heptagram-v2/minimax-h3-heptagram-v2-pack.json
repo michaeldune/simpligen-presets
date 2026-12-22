@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-heptagram-v2-pack",
   "name": "Community — MiniMax H3 (Heptagram v2 Entropy)",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "author": "eatyet",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nMiniMax H3 on eatyet's Heptagram v2 Entropy preview: a merged checkpoint with the TaoMate and HyperFlow speed LoRAs built in, one 19.5 GB file with no LoRA to load. Text, image and reference cards at eight steps. It is a preview, and the author says v2's final form depends on community feedback. High contrast, dense detail, big expressions and very loud sound. It does not hold a locked-off camera. A separate download from Heptagram Turbo. MiniMax H3 Community License; read its territorial and commercial-use terms before commercial use.",
@@ -323,7 +323,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
           "https://huggingface.co/eatyet/Heptagram_MNH3_series/resolve/61f614378202ca77aec8d2458025cb79817a0888/Heptagram_v2_Entropy.safetensors": "c28a2f216f76657f4ad3838d704eaa29c8459db26e1088a61eb2a13dbb99108d"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -641,7 +644,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
           "https://huggingface.co/eatyet/Heptagram_MNH3_series/resolve/61f614378202ca77aec8d2458025cb79817a0888/Heptagram_v2_Entropy.safetensors": "c28a2f216f76657f4ad3838d704eaa29c8459db26e1088a61eb2a13dbb99108d"
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -977,7 +983,9 @@
         },
         "shotModes": [
           "r2v"
-        ]
+        ],
+        "acceptsAudio": "optional",
+        "lipSync": true
       }
     }
   ]

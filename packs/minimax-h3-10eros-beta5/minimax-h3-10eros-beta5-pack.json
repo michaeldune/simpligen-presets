@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-10eros-beta5-pack",
   "name": "Community — MiniMax H3 (10Eros Max beta5)",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "author": "TenStrip",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 20 by default.\n\nMiniMax H3 on TenStrip's 10Eros Max beta5, the current release of the finetune (the author calls beta5 the only functional build; betas 3 and 4 are withdrawn). This is the HYBRID file: one 21 GB INT8 checkpoint carries both the first-frame and the reference-to-video character, so text-, image- and reference-to-video all run on it and reference shots no longer borrow the first-frame base. Built from seven concept-grouped grafts and consensus merges of 20+ LoRAs on the delta1024 H3 merge, with transferred character from LTX 2.3, Wan 2.2 and Krea 2 (their community licences apply to those portions alongside the MiniMax H3 licence). Same-seed bake-off against the original 10Eros Max pack on a 12 GB RTX 4070 Ti, 5 s at 480p: cleaner faces (no mouth smear), real motion on action prompts, and about 20% faster at the same 20 steps. The original 10Eros Max packs stay available unchanged; this is a separate download.",
@@ -319,7 +319,10 @@
           "minRamGB": 32,
           "sizeGB": 22,
           "notes": "Non-pruned int8 base, 20.94 GiB - about 2 GB more than the stock pruned H3 weights and roughly 24 GB staged in total with the shared text encoder. RAM headroom matters more than VRAM here. Same-seed bake-off against the original 10Eros Max pack (12 GB card, 864x480, 5 s, 20 steps, vanilla ComfyUI, no attention accelerators): 202 s against 250 s. In the app (SimpliGen 1.59.1, engine v0.34.2): 127 s warm with Faster Attention on."
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -635,7 +638,10 @@
             "First frame",
             "Last frame (optional)"
           ]
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -968,7 +974,10 @@
           "min": 0,
           "max": 3,
           "soundtrack": true
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     }
   ]

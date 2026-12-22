@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-sparseref15-pack",
   "name": "Community — MiniMax H3 (SparseRef15)",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "author": "Aki7777777",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -327,7 +327,10 @@
           "sizeGB": 41,
           "notes": "One 21 GB checkpoint (Civitai model 2900456, version 'Pruned Partial-INT8 V1.0') serves both cards; a Civitai API key may be needed for the download. Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, nothing to install beyond what SimpliGen ships. FL2VA-based: use FL2VA LoRAs. LICENCE: derivative of MiniMax H3 weights, MiniMax H3 Community License applies. Measured against the official pruned int8 checkpoint at 864x480, 5 s, 20 steps, no Spectrum or Sage: face crop Laplacian variance 396 vs 243 (+63%), about 200 s per 5 s clip at 480p."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -647,7 +650,10 @@
           "sizeGB": 41,
           "notes": "One 21 GB checkpoint (Civitai model 2900456, version 'Pruned Partial-INT8 V1.0') serves both cards; a Civitai API key may be needed for the download. Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe, nothing to install beyond what SimpliGen ships. FL2VA-based: use FL2VA LoRAs. LICENCE: derivative of MiniMax H3 weights, MiniMax H3 Community License applies. Measured against the official pruned int8 checkpoint at 864x480, 5 s, 20 steps, no Spectrum or Sage: face crop Laplacian variance 396 vs 243 (+63%), about 200 s per 5 s clip at 480p."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     }
   ]

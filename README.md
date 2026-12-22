@@ -80,7 +80,7 @@ The agent asks what it needs, writes the pack, installs it on your PC, and has y
 
 **Video packs**
 
-All the MiniMax H3 packs generate video *with synchronized stereo audio*. The first four ship text-to-video, image-to-video, and reference-to-video presets off the same base weights — so adding one costs only its LoRA, not another 40 GB. **10Eros Max is the exception**: it is a different base checkpoint (a separate 20.94 GiB download), and it ships as two packs - plain and Turbo - each with text-, image- and reference-to-video. **10Eros Max beta5** is TenStrip's current release of that finetune on its own 21 GB hybrid file, a third separate download, and **beta5 Turbo** is a fourth: the same beta5 with the turbo delta fused into the weights, so it needs no Turbo LoRA.
+All the MiniMax H3 packs generate video *with synchronized stereo audio*. Most of their text-, image- and reference-to-video cards also have an optional audio box: add a voice recording and the clip keeps it, with the mouth following. The first four ship text-to-video, image-to-video, and reference-to-video presets off the same base weights — so adding one costs only its LoRA, not another 40 GB. **10Eros Max is the exception**: it is a different base checkpoint (a separate 20.94 GiB download), and it ships as two packs - plain and Turbo - each with text-, image- and reference-to-video. **10Eros Max beta5** is TenStrip's current release of that finetune on its own 21 GB hybrid file, a third separate download, and **beta5 Turbo** is a fourth: the same beta5 with the turbo delta fused into the weights, so it needs no Turbo LoRA.
 
 | Pack | Presets | Architecture | Notes |
 |---|---|---|---|

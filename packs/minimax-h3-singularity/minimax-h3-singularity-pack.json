@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-singularity-pack",
   "name": "Community — MiniMax H3 (Singularity)",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "author": "WarmBloodAban (AIGC-Singularity)",
   "nsfw": false,
   "minComfyuiVersion": "v0.34.0",
@@ -327,7 +327,10 @@
           "sizeGB": 41,
           "notes": "One 21 GB checkpoint serves all three presets (the official pack needs a second 19.5 GB FL2VA file for text/image to video). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe; no Turbo LoRA and nothing to install beyond what SimpliGen ships. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Base encoder and VAEs are the official Comfy-Org files shared with the other H3 packs, so the only new download is the 21 GB checkpoint. Measured against the official ref2va checkpoint at 672x384, 5 s, 20 steps, three seeds each: close-ups Laplacian 8.1 vs 6.2, and about 20 points darker."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_t2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -646,7 +649,10 @@
           "sizeGB": 41,
           "notes": "One 21 GB checkpoint serves all three presets (the official pack needs a second 19.5 GB FL2VA file for text/image to video). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe; no Turbo LoRA and nothing to install beyond what SimpliGen ships. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Base encoder and VAEs are the official Comfy-Org files shared with the other H3 packs, so the only new download is the 21 GB checkpoint. Measured against the official ref2va checkpoint at 672x384, 5 s, 20 steps, three seeds each: close-ups Laplacian 8.1 vs 6.2, and about 20 points darker."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_i2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -989,7 +995,10 @@
           "sizeGB": 41,
           "notes": "One 21 GB checkpoint serves all three presets (the official pack needs a second 19.5 GB FL2VA file for text/image to video). Encoder, video VAE and audio VAE are the official Comfy-Org files shared with every other H3 pack. Official 20-step recipe; no Turbo LoRA and nothing to install beyond what SimpliGen ships. LICENCE: the model card says Apache-2.0, but this is a derivative of MiniMax H3 weights, which places it under the MiniMax H3 Community License like every other H3 checkpoint - check that licence before shipping anything made with it. Base encoder and VAEs are the official Comfy-Org files shared with the other H3 packs, so the only new download is the 21 GB checkpoint. Measured against the official ref2va checkpoint at 672x384, 5 s, 20 steps, three seeds each: close-ups Laplacian 8.1 vs 6.2, and about 20 points darker."
         },
-        "cloudWorkflow": "presets/workflows/video_minimax_h3_r2v_cloud.json"
+        "cloudWorkflow": "presets/workflows/video_minimax_h3_r2v_cloud.json",
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     }
   ]

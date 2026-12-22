@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-turbo-larryvrh-pack",
   "name": "Community — MiniMax H3 (Turbo LoRA, larryvrh)",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "author": "larryvrh",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 4 to 6 by default, depending on the card.\n\nMiniMax H3 text-to-video with the v4-600 EMA Turbo LoRA + matching dual-schedule sampler from larryvrh/MiniMax-H3-Turbo-Lora — the default choice for 6-8 steps and for any motion that is not heavy/fast, while keeping audio in sync. The current best line improves static/small-motion detail and resolves the v1 over-sharpened plastic look. Training continues, and audio plus fast-motion behaviour remain open areas, so treat this as a preview. Same base MiniMax H3 checkpoint/text-encoder/VAE as SimpliGen's official MiniMax H3 pack, so no extra large downloads beyond the ~744MB LoRA. v1.4.0 adds two image-to-video cards and changes nothing about the original three: MiniMax H3 Image to Video (Turbo, Comfy Kitchen attention) is the existing Turbo I2V recipe with ComfyUI's built-in Comfy Kitchen attention backend (about 25% faster on a 12 GB 4070 Ti, same look), and MiniMax H3 Image to Video (lightx2v 4-step) swaps in lightx2v's FL2V Turbo v1.1 LoRA at 4 steps for about 40% faster sampling at a small cost in fine detail.",
@@ -320,7 +320,10 @@
           "minRamGB": 32,
           "sizeGB": 41,
           "notes": "Same base weights as SimpliGen's official MiniMax H3 pack (pruned int8 diffusion model + NVFP4 text encoder) plus a ~744MB v4-600 EMA Turbo LoRA. Requires the ComfyUI-MiniMax-H3-Turbo custom node (LoRA loader + dual-schedule sampler) - install before use. The current best line is intended for 6-8 steps and improves static/small-motion detail; training continues, with audio and fast-motion behaviour still open areas. Treat this as a preview. RAM requirement verified downward: every preset in this pack has been run repeatedly on a 32GB machine (31.2GB usable) with a 12GB RTX 4070 Ti, so the earlier 48GB figure was too conservative. The engine streams model weights rather than holding them resident, which is what makes a ~20GB checkpoint workable well under its own size. 16GB has not been tested."
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -651,7 +654,10 @@
           "minRamGB": 32,
           "sizeGB": 41,
           "notes": "Same base weights as SimpliGen's official MiniMax H3 R2V preset (pruned int8 diffusion model + NVFP4 text encoder) plus the ~744MB v4-600 EMA Turbo LoRA. Requires the ComfyUI-MiniMax-H3-Turbo custom node - install before use. Reference-video conditioning is much heavier than plain text conditioning; the v4 line is the default at 6-8 steps and improves static/small-motion detail. Training continues, with audio and heavy/fast-motion behaviour still open areas, so treat this as a preview. RAM requirement verified downward: every preset in this pack has been run repeatedly on a 32GB machine (31.2GB usable) with a 12GB RTX 4070 Ti, so the earlier 48GB figure was too conservative. The engine streams model weights rather than holding them resident, which is what makes a ~20GB checkpoint workable well under its own size. 16GB has not been tested."
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": true
       }
     },
     {
@@ -964,7 +970,10 @@
             "First frame",
             "Last frame (optional)"
           ]
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -1281,7 +1290,10 @@
         },
         "supportsSage": false,
         "supportsSolAttn": false,
-        "supportsSpectrum": false
+        "supportsSpectrum": false,
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -1592,7 +1604,10 @@
         },
         "supportsSage": false,
         "supportsSolAttn": false,
-        "supportsSpectrum": false
+        "supportsSpectrum": false,
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     }
   ]

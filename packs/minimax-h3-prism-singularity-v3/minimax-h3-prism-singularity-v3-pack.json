@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-prism-singularity-v3-pack",
   "name": "Community — MiniMax H3 (PRISM Singularity v3)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "OliviaRossi (PRISM merge of Singularity v3 and 10Eros Max)",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nOliviaRossi's merge of Singularity v3 and 10Eros Max, with no speed-up built in. One 21 GB checkpoint runs text, image and reference to video at eight steps, with the same settings as our PRISM pack. Brighter than Singularity v3 and about a third quicker, with calmer action. The PRISM pack, made from Singularity v2, is unchanged. With another H3 pack installed, the checkpoint is the only new download.\n\nLicence: MiniMax H3 Community License.",
@@ -323,7 +323,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": 15687142551,
           "https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/08801c7116df96078fab7524629a01574991aaf8/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_int8_convrot.safetensors": 21054892664,
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": 605254808
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -640,7 +643,10 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": 15687142551,
           "https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/08801c7116df96078fab7524629a01574991aaf8/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_int8_convrot.safetensors": 21054892664,
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": 605254808
-        }
+        },
+        "acceptsAudio": "optional",
+        "guides": "minimax-h3",
+        "lipSync": false
       }
     },
     {
@@ -976,7 +982,9 @@
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": 15687142551,
           "https://huggingface.co/OliviaRossi/Minimax-H3-SingularityV3-x-10ErosMax-Ref2VA/resolve/08801c7116df96078fab7524629a01574991aaf8/Minimax-h3_SingularityV3_x_10ErosMaxRaw_ref2va_pruned_int8_convrot.safetensors": 21054892664,
           "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_audio_vae_fp32.safetensors": 605254808
-        }
+        },
+        "acceptsAudio": "optional",
+        "lipSync": true
       }
     }
   ]
