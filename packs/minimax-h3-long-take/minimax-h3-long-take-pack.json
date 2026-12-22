@@ -1,0 +1,151 @@
+{
+  "id": "minimax-h3-long-take-pack",
+  "name": "Community — MiniMax H3 (Long Take)",
+  "version": "1.0.0",
+  "author": "Pika Labs (adapter); Comfy-Org (ComfyUI repack); Kijai (context windows)",
+  "nsfw": false,
+  "minComfyuiVersion": "v0.48.0",
+  "description": "Model format: int8 ConvRot. Steps: 6 by default.\n\nOne continuous shot of about 12, 19 or 30 seconds from a prompt, with sound and no cuts. You write the action in numbered parts and the card plays them one after another in the same take. It uses the same files as the Pika H3 Flex pack, so with that installed there is nothing new to download. 480p only.",
+  "tags": [
+    "Local",
+    "Video",
+    "T2V",
+    "MiniMax H3",
+    "Long Take",
+    "6-Step"
+  ],
+  "presets": [
+    {
+      "id": "minimax-h3-long-take-t2v",
+      "name": "MiniMax H3 Long Take (Text to Video)",
+      "icon": "🎞️",
+      "previewImage": "previews/minimax-h3-long-take-t2v.jpg",
+      "description": "Makes one unbroken take of about 12, 19 or 30 seconds, with sound and no cuts, from a prompt alone. Pick it when the action should carry on without an edit. For a clip under 15 seconds, the ordinary H3 cards are quicker.\n\nWhat to type: first describe the style, the person, the place and the camera. Then give each step of the action its own part: [Part 1] ... [Part 2] ... and so on. Use 3 parts for 12 seconds, 5 for 19 seconds and 8 for 30 seconds. After the last part, add the overall_soundscape: and non_diegetic_music: lines once.\n\nThe card adds your opening text and the sound lines to every part, and each part reads only its own text. So keep to one simple action per part (about 3.5 seconds), and say again what the person is holding or wearing if it has changed. With fewer parts, the last one repeats. With no parts, the whole prompt runs through the take. Do not use [Shot 2] or timecodes.\n\nNot made for dialogue: a spoken line can lose words where two parts meet. End the opening text with \"Nobody speaks or sings; every mouth stays closed.\" to keep people quiet. It helps, but H3 may still add a few words.\n\nOn a 12 GB card, 12 seconds takes about 3.5 minutes, 19 seconds about 5.5 and 30 seconds about 9. Long takes need a lot of memory, so close other apps first.\n\nModel format: int8 ConvRot.",
+      "tagline": "Up to 30 seconds in one unbroken shot",
+      "tags": [
+        "Video",
+        "T2V",
+        "Audio",
+        "Long Take",
+        "6-Step"
+      ],
+      "template": "wan-video",
+      "enabled": true,
+      "video": {
+        "promptFamily": "minimax-h3-video",
+        "supports": [
+          "local"
+        ],
+        "displayModel": "MiniMax H3 FL2VA (int8 + ConvRot) + Pika H3 Flex, context windows",
+        "baseModels": [
+          "minimax-h3"
+        ],
+        "reclaimVramBeforeSampling": true,
+        "reclaimVramBeforeDecode": true,
+        "workflow": "workflows/video_minimax_h3_long_take_t2v.json",
+        "supportsSage": true,
+        "duration": {
+          "type": "enum",
+          "values": [
+            12,
+            19,
+            30
+          ],
+          "default": 12,
+          "unit": "seconds"
+        },
+        "unet": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "unetUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "clip": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "clipUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+        "vaeUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+        "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+        "extraModels": [
+          {
+            "dir": "vae",
+            "filename": "minimax_h3_audio_vae_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/vae/minimax_h3_audio_vae_fp32.safetensors"
+          }
+        ],
+        "extensions": [
+          {
+            "name": "rgthree-comfy",
+            "url": "https://github.com/rgthree/rgthree-comfy.git",
+            "pinnedCommit": "d92cad68a6e92a1c5d4032d3ac53f79ea44b08e4"
+          },
+          {
+            "name": "ComfyUI-KJNodes",
+            "url": "https://github.com/kijai/ComfyUI-KJNodes.git",
+            "description": "Provides PathchSageAttentionKJ for the faster-attention opt-in",
+            "pinnedCommit": "3f20054214fec9f9234fd3841ae6f1e4287948f6"
+          }
+        ],
+        "steps": 6,
+        "negativePrompt": "",
+        "defaultResolutionTier": 0,
+        "resolutionOptions": [
+          {
+            "label": "480p",
+            "minVramGB": 12,
+            "aspects": {
+              "1:1": {
+                "width": 640,
+                "height": 640
+              },
+              "16:9": {
+                "width": 864,
+                "height": 480
+              },
+              "9:16": {
+                "width": 480,
+                "height": 864
+              },
+              "4:3": {
+                "width": 736,
+                "height": 576
+              },
+              "3:4": {
+                "width": 576,
+                "height": 736
+              },
+              "21:9": {
+                "width": 992,
+                "height": 416
+              }
+            }
+          }
+        ],
+        "requirements": {
+          "minVramGB": 12,
+          "recommendedVramGB": 16,
+          "minRamGB": 32,
+          "sizeGB": 39.3,
+          "notes": "Six steps, lcm, fixed sigmas, CFG 1, as in Pika's templates, with ComfyUI's MiniMax H3 Context Windows node: 124-frame windows, 39 overlapping, 2 steps window by window carrying 39 frames. 294, 464 or 719 frames. Measured in SimpliGen on a 12 GB RTX 4070 Ti with 32 GB RAM, faster attention on, 480p, one run each: 12.25 s in 208 s, 19.3 s in 336 s, 30 s in 554 s."
+        },
+        "checksums": {
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/vae/minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/912b6e38b2092ec4d2e86d24183e0d59ea059d48/loras/pika_h3_flex_fl2va_v1_bf16.safetensors": "cc5453aeecd6189468409003fe4cf1b57e52ff3a830a0a154b87decbe07358b7"
+        },
+        "loras": [
+          {
+            "filename": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+            "strength": 1.0,
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/912b6e38b2092ec4d2e86d24183e0d59ea059d48/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
+            "description": "Pika H3 Flex FL2VA adapter v1, Comfy-Org repack, bf16. Keep at 1.0."
+          }
+        ],
+        "sizes": {
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/e5eb578a89295337b8ff433a035929ce0279e0b6/vae/minimax_h3_video_vae_int8_convrot.safetensors": 2811065184,
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors": 15687142551,
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors": 20970379616,
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/912b6e38b2092ec4d2e86d24183e0d59ea059d48/loras/pika_h3_flex_fl2va_v1_bf16.safetensors": 1956172304,
+          "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/4cc1d817b6184899b41293954329f576cb5ae86b/vae/minimax_h3_audio_vae_fp32.safetensors": 605254808
+        }
+      }
+    }
+  ]
+}

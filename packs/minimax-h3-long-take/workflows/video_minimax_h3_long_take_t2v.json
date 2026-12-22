@@ -1,0 +1,1099 @@
+{
+  "h3_unet": {
+    "inputs": {
+      "unet_name": "{{unet}}",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "MiniMax H3 Diffusion Model"
+    }
+  },
+  "h3_clip": {
+    "inputs": {
+      "clip_name": "{{clip}}",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Qwen3-VL Text Encoder (MiniMax)"
+    }
+  },
+  "h3_video_vae": {
+    "inputs": {
+      "vae_name": "{{vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Video VAE"
+    }
+  },
+  "h3_audio_vae": {
+    "inputs": {
+      "vae_name": "{{audio_vae}}"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Audio VAE"
+    }
+  },
+  "simpligen_lora_1": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "h3_pika_lora",
+        0
+      ],
+      "clip": [
+        "h3_clip",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "SimpliGen User LoRAs"
+    }
+  },
+  "h3_noise": {
+    "inputs": {
+      "noise_seed": "{{seed}}"
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Random Noise"
+    }
+  },
+  "h3_guider": {
+    "inputs": {
+      "model": [
+        "lt_windows",
+        0
+      ],
+      "conditioning": [
+        "lt_pick",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Basic Guider"
+    }
+  },
+  "h3_sampler": {
+    "inputs": {
+      "sampler_name": "lcm"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSampler Select (lcm, Pika schedule)"
+    }
+  },
+  "h3_sigmas": {
+    "inputs": {
+      "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Pika H3 Flex six-step sigmas (do not edit)"
+    }
+  },
+  "h3_sampling": {
+    "inputs": {
+      "noise": [
+        "h3_noise",
+        0
+      ],
+      "guider": [
+        "h3_guider",
+        0
+      ],
+      "sampler": [
+        "h3_sampler",
+        0
+      ],
+      "sigmas": [
+        "h3_sigmas",
+        0
+      ],
+      "latent_image": [
+        "h3_conditioning",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "h3_decode_video": {
+    "inputs": {
+      "samples": [
+        "h3_sampling",
+        0
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "h3_decode_audio": {
+    "inputs": {
+      "samples": [
+        "h3_sampling",
+        0
+      ],
+      "vae": [
+        "h3_audio_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAE Decode Audio"
+    }
+  },
+  "h3_create_video": {
+    "inputs": {
+      "images": [
+        "h3_decode_video",
+        0
+      ],
+      "fps": 24,
+      "audio": [
+        "h3_decode_audio",
+        0
+      ],
+      "bit_depth": 8
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video"
+    }
+  },
+  "h3_save": {
+    "inputs": {
+      "video": [
+        "h3_create_video",
+        0
+      ],
+      "filename_prefix": "video/MiniMax_H3_long_take_t2v",
+      "format": "auto",
+      "codec": "auto"
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  },
+  "h3_duration": {
+    "inputs": {
+      "value": "{{duration}}"
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Duration (seconds)"
+    }
+  },
+  "h3_length": {
+    "inputs": {
+      "expression": "294 if a < 16 else (464 if a < 25 else 719)",
+      "values.a": [
+        "h3_duration",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Frames: 3, 5 or 8 whole windows"
+    }
+  },
+  "h3_pika_lora": {
+    "inputs": {
+      "lora_name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "h3_unet",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Pika H3 Flex FL2VA adapter (6-step, keep at 1.0)"
+    }
+  },
+  "lt_prompt": {
+    "inputs": {
+      "value": "{{prompt}}"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Prompt"
+    }
+  },
+  "lt_opening": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(.*?)\\s*(?=\\[Part\\s*\\d+\\])",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Opening text (before [Part 1]), added to every part"
+    }
+  },
+  "lt_sound": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "(overall_soundscape:(?:(?!\\[Part\\s*\\d+\\]).)*)$",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Sound fields after the last part, added to every part"
+    }
+  },
+  "lt_part_1": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-1]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 1 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_1": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_1",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 1"
+    }
+  },
+  "lt_text_1": {
+    "inputs": {
+      "string_a": [
+        "lt_join_1",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 1 + sound"
+    }
+  },
+  "h3_conditioning": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_1",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 1"
+    }
+  },
+  "lt_part_2": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-2]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 2 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_2": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_2",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 2"
+    }
+  },
+  "lt_text_2": {
+    "inputs": {
+      "string_a": [
+        "lt_join_2",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 2 + sound"
+    }
+  },
+  "h3_conditioning_2": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_2",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 2"
+    }
+  },
+  "lt_combine_2": {
+    "inputs": {
+      "conditioning_1": [
+        "h3_conditioning",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_2",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-2"
+    }
+  },
+  "lt_part_3": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-3]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 3 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_3": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_3",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 3"
+    }
+  },
+  "lt_text_3": {
+    "inputs": {
+      "string_a": [
+        "lt_join_3",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 3 + sound"
+    }
+  },
+  "h3_conditioning_3": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_3",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 3"
+    }
+  },
+  "lt_combine_3": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_2",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_3",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-3"
+    }
+  },
+  "lt_part_4": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-4]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 4 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_4": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_4",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 4"
+    }
+  },
+  "lt_text_4": {
+    "inputs": {
+      "string_a": [
+        "lt_join_4",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 4 + sound"
+    }
+  },
+  "h3_conditioning_4": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_4",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 4"
+    }
+  },
+  "lt_combine_4": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_3",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_4",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-4"
+    }
+  },
+  "lt_part_5": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-5]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 5 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_5": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_5",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 5"
+    }
+  },
+  "lt_text_5": {
+    "inputs": {
+      "string_a": [
+        "lt_join_5",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 5 + sound"
+    }
+  },
+  "h3_conditioning_5": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_5",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 5"
+    }
+  },
+  "lt_combine_5": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_4",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_5",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-5"
+    }
+  },
+  "lt_part_6": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-6]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 6 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_6": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_6",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 6"
+    }
+  },
+  "lt_text_6": {
+    "inputs": {
+      "string_a": [
+        "lt_join_6",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 6 + sound"
+    }
+  },
+  "h3_conditioning_6": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_6",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 6"
+    }
+  },
+  "lt_combine_6": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_5",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_6",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-6"
+    }
+  },
+  "lt_part_7": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-7]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 7 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_7": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_7",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 7"
+    }
+  },
+  "lt_text_7": {
+    "inputs": {
+      "string_a": [
+        "lt_join_7",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 7 + sound"
+    }
+  },
+  "h3_conditioning_7": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_7",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 7"
+    }
+  },
+  "lt_combine_7": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_6",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_7",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-7"
+    }
+  },
+  "lt_part_8": {
+    "inputs": {
+      "string": [
+        "lt_prompt",
+        0
+      ],
+      "regex_pattern": "^(?:.*\\[Part\\s*[1-8]\\]\\s*:?)?\\s*(.*?)(?=\\s*\\[Part\\s*\\d+\\]|\\s*overall_soundscape:|\\s*$)",
+      "mode": "First Group",
+      "case_insensitive": true,
+      "multiline": false,
+      "dotall": true,
+      "group_index": 1
+    },
+    "class_type": "RegexExtract",
+    "_meta": {
+      "title": "Part 8 (the last part given, if there are fewer)"
+    }
+  },
+  "lt_join_8": {
+    "inputs": {
+      "string_a": [
+        "lt_opening",
+        0
+      ],
+      "string_b": [
+        "lt_part_8",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Opening + part 8"
+    }
+  },
+  "lt_text_8": {
+    "inputs": {
+      "string_a": [
+        "lt_join_8",
+        0
+      ],
+      "string_b": [
+        "lt_sound",
+        0
+      ],
+      "delimiter": "\n\n"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Part 8 + sound"
+    }
+  },
+  "h3_conditioning_8": {
+    "inputs": {
+      "clip": [
+        "simpligen_lora_1",
+        1
+      ],
+      "vae": [
+        "h3_video_vae",
+        0
+      ],
+      "prompt": [
+        "lt_text_8",
+        0
+      ],
+      "width": "{{width}}",
+      "height": "{{height}}",
+      "length": [
+        "h3_length",
+        1
+      ]
+    },
+    "class_type": "MiniMaxH3ImageToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Text to Video, part 8"
+    }
+  },
+  "lt_combine_8": {
+    "inputs": {
+      "conditioning_1": [
+        "lt_combine_7",
+        0
+      ],
+      "conditioning_2": [
+        "h3_conditioning_8",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Parts 1-8"
+    }
+  },
+  "lt_is_short": {
+    "inputs": {
+      "expression": "a < 16",
+      "values.a": [
+        "h3_duration",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "12 seconds?"
+    }
+  },
+  "lt_is_long": {
+    "inputs": {
+      "expression": "a >= 25",
+      "values.a": [
+        "h3_duration",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "30 seconds?"
+    }
+  },
+  "lt_pick_long": {
+    "inputs": {
+      "switch": [
+        "lt_is_long",
+        2
+      ],
+      "on_false": [
+        "lt_combine_5",
+        0
+      ],
+      "on_true": [
+        "lt_combine_8",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "8 or 5 parts"
+    }
+  },
+  "lt_pick": {
+    "inputs": {
+      "switch": [
+        "lt_is_short",
+        2
+      ],
+      "on_false": [
+        "lt_pick_long",
+        0
+      ],
+      "on_true": [
+        "lt_combine_3",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "3 parts, or more"
+    }
+  },
+  "lt_windows": {
+    "inputs": {
+      "model": [
+        "simpligen_lora_1",
+        0
+      ],
+      "context_length": 124,
+      "context_overlap": 39,
+      "fuse_method": "pyramid",
+      "freenoise": true,
+      "split_conds_to_windows": true,
+      "sequential_steps": 2,
+      "carry_frames": 39
+    },
+    "class_type": "MiniMaxH3ContextWindows",
+    "_meta": {
+      "title": "Context windows: 2 steps in turn, 39 frames carried"
+    }
+  }
+}

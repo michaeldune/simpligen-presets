@@ -10,9 +10,9 @@ for users of the packs we ship, how close it is to done, and cost on the 12 GB /
 ComfyUI v0.49.0. Upstream pages were not re-checked for this update, so read each item's source before starting it.
 
 **Do next**
-1. **Long-clip card with Kijai's sequential context windows (69).** The engine now has them, so this can be tested:
-   one 30 s single take at 480p. No custom nodes needed. Weigh it against the TimelineDirector design (24, step d),
-   the Context-Loop check (35) and the MV Chain and Continue Clip cards.
+1. **Long-clip card with Kijai's sequential context windows (69).** BUILT 2026-12-21 as `packs/minimax-h3-long-take`
+   (T2V, 12 / 19 / 30 s at 480p), tested in the app and released. Not in the Video
+   Studio (Michael, 2026-12-21): it caps H3 clips at 15 s, so only the 12 s take could run there.
 2. **Audio box on our other H3 cards (76).** Singularity v3 has it; 159 of our 162 H3 presets do not, and users read
    the missing box as a model limit. Needs Michael's go on which packs, then two or three manifest keys per card.
 3. **Updates for shipped packs (48):** Motion-Context v0.8 first (MV Chain pins that node pack), then 10Eros Orthfix /
@@ -960,8 +960,14 @@ and 10Eros Max had sat in Studio preview, unfilmed, for up to 11 days (filmed an
     (`split_conds_to_windows`) with each action in its window. No extra models and no custom nodes. Related merged
     PRs: #17989 (slice the reference video per window), #18298 (lower H3 peak VRAM), #18317 (sparse attention on
     references only). Checked 2026-12-21: the engine (v0.49.0) has it, with `sequential_steps` (default 0, off) and
-    `carry_frames` (default 5) on the MiniMax H3 Context Windows node. Next: a 30 s single-take clip at 480p, weighed
-    against TimelineDirector (24).
+    `carry_frames` (default 5) on the MiniMax H3 Context Windows node. TESTED 2026-12-21 (vanilla, Pika Flex T2V,
+    864x480, 13 takes of 30 s): worth a card. Best: `sequential_steps` 2, `carry_frames` 39, one prompt per window;
+    a changing 30 s action in one shot on 2 of 2 seeds, about 525 s. Kijai's 4 / 5 drifts bright and harsh; 0 steps
+    ghosts her face when the action changes. Limits: a spoken line survives the joins only at 4 / 5 (one seed), H3
+    sometimes invents speech, free RAM falls below 1 GB (vanilla; 6.8 GB stayed free in SimpliGen). BUILT 2026-12-21
+    on Michael's yes: `packs/minimax-h3-long-take` 1.0.0, one prompt box split into `[Part N]`. In the app: 12 s in
+    208 s, 19 s in 336 s, 30 s in 554 s, no cut or jump at any join. Not tested: I2V, 768p, R2V at 2 / 39.
+    `F:\Claude-Work\h3-long-clip-20261221\FINDINGS.md`.
 70. **Side-by-side character swap** (GitHub `LucianoCirino/h3-side-by-side-chain`, 12-05). No character LoRA, no
     masking: the original video sits pinned in a strip at the top of a 1472x1280 canvas (noise mask 0), H3 draws
     the swapped character below while copying its motion and camera, and only the bottom is kept. The prompt
