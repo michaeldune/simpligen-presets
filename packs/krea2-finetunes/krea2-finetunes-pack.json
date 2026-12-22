@@ -1,7 +1,7 @@
 {
   "id": "krea2-finetunes-pack",
   "name": "Community — Krea 2 Finetunes",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "author": "Stable Yogi / Felldude / Binyuan / Adel_AI / lodestones (quant: silveroxides) / Cyberdelia / Noctaluna / FASCIUM",
   "nsfw": true,
   "description": "Model format and default steps by card: Muse Krea 2 v3.5 Extended: fp8 at 12 steps; FinalCut Krea 2 Massive Update (INT8), Kroma v0.3 Turbo (INT8) and CyberRealistic Krea 2 v4.0 (INT8): int8 ConvRot at 8 steps; Binyuan Krea 2 Portrait v3.2: plain int8 (no ConvRot) at 8 steps; Kreamania Krea 2 V8 (fp8): fp8 at 10 steps; Ray Artshoot Krea 2 v6: plain int8 (no ConvRot) at 10 steps; Krea Noct V4 (INT8): int8 ConvRot at 8 steps; Fascium KREA2 Photographic v8.0: int8 ConvRot at 12 steps.\n\nEight trained Krea 2 checkpoints, as opposed to the merges in the Krea 2 Realism pack, each with a specific, tested purpose. Muse v3.5 Extended: clean SFW editorial portraits with a real 8-20 step / CFG 1-3 range (ships 12 steps / CFG 1.5). FinalCut v2: matte skin instead of Krea 2's glossy 'wet skin', native up to 2432x1920, mature-capable. Binyuan Portrait v3.2: East Asian portrait realism trained on ~1,000 unedited studio photos. Kreamania V8: Adel_AI's refinement of Krea 2 for volumetric light and matte skin, mature content intact. Kroma v0.3 Turbo (since 1.3.0): lodestones' Krea 2 fine-tune on the Chroma dataset, more artistic range, uncensored, fixed at CFG 1. CyberRealistic v4.0 (since 1.4.0): Cyberdelia's full finetune that makes Krea 2 photographic by default, natural skin and believable light from plain sentences. Ray Artshoot v6 (since 1.5.0): wider, detailed photographs with more of the scene around the subject. Krea Noct V4 (since 1.6.0, Mature): Noctaluna's uncensored Krea 2 Turbo, nudes render as written where stock Krea 2 adds clothes. Since 1.7.0, Fascium KREA2 Photographic v8.0: a merge of photographer LoRAs with moody, film-like light. All nine render at native ~2 MP with an Upscale slider (1.1-2x) that adds a gated 4-step detail-refine pass. They share the Qwen3VL 4B encoder and Qwen-Image VAE with the other Krea 2 packs, so each preset costs only its 12.8-14.5 GB checkpoint.",
@@ -185,6 +185,7 @@
         "unetUrl": "https://civitai.com/api/download/models/3317005?fileId=3202557",
         "clip": "qwen3vl_4b_fp8_scaled.safetensors",
         "vae": "qwen_image_vae.safetensors",
+        "volt": "off",
         "steps": 8,
         "cfg": 1,
         "denoise": 1,
