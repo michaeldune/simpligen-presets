@@ -508,7 +508,9 @@ def make_readme(data, pack_dir):
         '<div class="install-box">'
         '<div class="install-step"><div class="step-num">1</div>'
         '<div class="step-text">Download all required model files (links above) and place each file in the correct subfolder inside SimpliGen\'s engine models directory:<br>'
-        '<code>%APPDATA%\\simpligen\\engine\\models\\</code><br>'
+        '<code>&lt;SimpliGen data folder&gt;\\models\\</code><br>'
+        'The data folder is <code>%APPDATA%\\simpligen</code> unless you moved it in Settings. '
+        'The installer finds it for you and prints the models folder it uses.<br>'
         'Subfolders: <code>checkpoints</code> for checkpoint models &bull; '
         '<code>diffusion_models</code> for UNet / GGUF &bull; '
         '<code>clip</code> for CLIP / text encoders &bull; '
@@ -545,6 +547,86 @@ def make_readme(data, pack_dir):
 
 # ── install.ps1 + install.cmd ─────────────────────────────────────────────────
 
+# PowerShell that sets $presetsDir and $modelsDir. SimpliGen's data folder can be moved in Settings; the
+# app stores the new place as `data_dir` in the settings table of %APPDATA%\simpligen\simpligen.db and
+# then reads packs only from there. Windows ships SQLite as winsqlite3.dll, so nothing extra is needed.
+LOCATE_PS1 = r"""
+$appDir = [Environment]::GetFolderPath('ApplicationData') + '\simpligen'
+
+function Read-DataDir($dbPath) {
+    if (-not ('SimpliGenDb' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class SimpliGenDb {
+    const string L = "winsqlite3.dll";
+    [DllImport(L)] static extern int sqlite3_open_v2(byte[] file, out IntPtr db, int flags, IntPtr vfs);
+    [DllImport(L)] static extern int sqlite3_busy_timeout(IntPtr db, int ms);
+    [DllImport(L)] static extern int sqlite3_prepare_v2(IntPtr db, byte[] sql, int n, out IntPtr st, IntPtr tail);
+    [DllImport(L)] static extern int sqlite3_step(IntPtr st);
+    [DllImport(L)] static extern IntPtr sqlite3_column_text(IntPtr st, int col);
+    [DllImport(L)] static extern int sqlite3_column_bytes(IntPtr st, int col);
+    [DllImport(L)] static extern int sqlite3_finalize(IntPtr st);
+    [DllImport(L)] static extern int sqlite3_close(IntPtr db);
+    // The data_dir setting, or null when it is not set. Opens the database read-only.
+    public static string DataDir(string path) {
+        IntPtr db, st = IntPtr.Zero;
+        int rc = sqlite3_open_v2(Encoding.UTF8.GetBytes(path + "\0"), out db, 1, IntPtr.Zero);
+        try {
+            if (rc != 0) throw new Exception("open failed, SQLite code " + rc);
+            sqlite3_busy_timeout(db, 5000);
+            rc = sqlite3_prepare_v2(db, Encoding.UTF8.GetBytes("SELECT value FROM settings WHERE key='data_dir'\0"), -1, out st, IntPtr.Zero);
+            if (rc != 0) throw new Exception("query failed, SQLite code " + rc);
+            rc = sqlite3_step(st);
+            if (rc == 101) return null;
+            if (rc != 100) throw new Exception("read failed, SQLite code " + rc);
+            IntPtr p = sqlite3_column_text(st, 0);
+            if (p == IntPtr.Zero) return null;
+            byte[] b = new byte[sqlite3_column_bytes(st, 0)];
+            Marshal.Copy(p, b, 0, b.Length);
+            return Encoding.UTF8.GetString(b);
+        } finally {
+            if (st != IntPtr.Zero) sqlite3_finalize(st);
+            if (db != IntPtr.Zero) sqlite3_close(db);
+        }
+    }
+}
+'@
+    }
+    $v = [SimpliGenDb]::DataDir($dbPath)
+    if ($v -and $v.StartsWith('"')) { $v = $v | ConvertFrom-Json }
+    return $v
+}
+
+$dataDir = $null
+$dbPath  = "$appDir\simpligen.db"
+if (Test-Path -LiteralPath $dbPath) {
+    try {
+        $dataDir = Read-DataDir $dbPath
+    } catch {
+        Write-Host ""
+        Write-Host ("  Could not read SimpliGen's settings: " + $_.Exception.Message) -ForegroundColor Yellow
+        Write-Host "  If you moved SimpliGen's data folder in Settings, paste its path here."
+        $dataDir = (Read-Host "  Data folder (Enter for the default)").Trim().Trim('"')
+    }
+}
+if (-not $dataDir) { $dataDir = $appDir }
+$dataDir = $dataDir.TrimEnd('\', '/')
+if ($dataDir -ne $appDir -and -not (Test-Path -LiteralPath $dataDir)) {
+    Write-Host ""
+    Write-Host ("  SimpliGen's data folder was not found: " + $dataDir) -ForegroundColor Red
+    Write-Host "  Connect that drive, or check the folder in SimpliGen's Settings, then run this again."
+    exit 1
+}
+$presetsDir = "$dataDir\presets"
+# Older installs keep models under engine\models
+$modelsDir  = "$dataDir\models"
+if (-not (Test-Path -LiteralPath $modelsDir) -and (Test-Path -LiteralPath "$dataDir\engine\models")) {
+    $modelsDir = "$dataDir\engine\models"
+}
+"""
+
 def make_install(data, slug):
     presets = data['presets']
 
@@ -553,36 +635,10 @@ def make_install(data, slug):
         raise ValueError(f'{slug}: presets must all share one media type (image or video), got {media_keys}')
     mkey = media_keys.pop()
 
-    def wf_file(p):
-        return media_block(p)['workflow'].replace('workflows/', '').replace('workflows\\', '')
-
-    def prev_file(p):
-        return os.path.basename(p.get('previewImage', ''))
-
-    # Individual-preset switch cases
-    cases = ''
-    for i, p in enumerate(presets, 1):
-        wf  = wf_file(p)
-        prv = prev_file(p)
-        cases += (
-            f'    {i} {{\n'
-            f'        Copy-Item "$src\\workflows\\{wf}" "$presetsDir\\workflows\\{wf}" -Force\n'
-            f'        if (Test-Path "$src\\previews\\{prv}") {{\n'
-            f'            Copy-Item "$src\\previews\\{prv}" "$presetsDir\\previews\\{prv}" -Force\n'
-            f'        }}\n'
-            f'        $installList = @($allPresets[{i-1}])\n'
-            f'    }}\n'
-        )
-
-    menu_lines = '    Write-Host "  [0]  Install ALL presets"\n'
-    for i, p in enumerate(presets, 1):
-        menu_lines += f'    Write-Host ("  [{i}]  " + $allPresets[{i-1}].name)\n'
-
     ps1 = (
         'param([string]$src)\n'
         '$enc        = New-Object System.Text.UTF8Encoding($false)\n'
-        '$presetsDir = [Environment]::GetFolderPath(\'ApplicationData\') + \'\\simpligen\\presets\'\n'
-        '$modelsDir  = [Environment]::GetFolderPath(\'ApplicationData\') + \'\\simpligen\\engine\\models\'\n'
+        + LOCATE_PS1 +
         '\n'
         '# Model field -> subfolder mapping\n'
         '$destMap = @{ checkpoint=\'checkpoints\'; unet=\'diffusion_models\'; vae=\'vae\'; clip=\'clip\' }\n'
@@ -703,40 +759,45 @@ def make_install(data, slug):
         'Write-Host ""\n'
         'Write-Host ("  " + $pack.name + " Installer") -ForegroundColor Cyan\n'
         'Write-Host ("  " + ("=" * ($pack.name.Length + 11)))\n'
-        + menu_lines +
+        'Write-Host ("  Installing into " + $presetsDir) -ForegroundColor DarkGray\n'
+        'Write-Host ("  Models go into  " + $modelsDir) -ForegroundColor DarkGray\n'
+        'Write-Host ""\n'
+        'Write-Host "  [0]  Install ALL presets"\n'
+        'for ($i = 0; $i -lt $allPresets.Count; $i++) {\n'
+        '    Write-Host ("  [" + ($i + 1) + "]  " + $allPresets[$i].name)\n'
+        '}\n'
         'Write-Host ""\n'
         '$choice = Read-Host "  Choose"\n'
         '\n'
-        '$installList = $null\n'
-        'switch ([int]$choice) {\n'
-        '    0 {\n'
-        '        Copy-Item "$src\\workflows\\*" "$presetsDir\\workflows\\" -Force\n'
-        '        Copy-Item "$src\\previews\\*"  "$presetsDir\\previews\\"  -Force\n'
-        '        $installList = $allPresets\n'
+        '# The number only picks a card out of this pack\'s own JSON; its files are looked up from that card.\n'
+        '$n = 0\n'
+        'if (-not [int]::TryParse($choice, [ref]$n) -or $n -lt 0 -or $n -gt $allPresets.Count) {\n'
+        '    Write-Host "Invalid choice." -ForegroundColor Red; exit 1\n'
+        '}\n'
+        '$installList = if ($n -eq 0) { $allPresets } else { @($allPresets[$n - 1]) }\n'
+        '$installList = @($installList)\n'
+        '\n'
+        'foreach ($p in $installList) {\n'
+        f'    $wf  = [IO.Path]::GetFileName($p.{mkey}.workflow)\n'
+        '    Copy-Item "$src\\workflows\\$wf" "$presetsDir\\workflows\\$wf" -Force -ErrorAction Stop\n'
+        '    $prv = [IO.Path]::GetFileName($p.previewImage)\n'
+        '    if ($prv -and (Test-Path "$src\\previews\\$prv")) {\n'
+        '        Copy-Item "$src\\previews\\$prv" "$presetsDir\\previews\\$prv" -Force\n'
         '    }\n'
-        + cases +
-        '    default { Write-Host "Invalid choice." -ForegroundColor Red; exit 1 }\n'
         '}\n'
         '\n'
         '$failedDownloads = Download-Models $installList\n'
         '\n'
         'foreach ($p in $installList) {\n'
         '    $leaf = [IO.Path]::GetFileName($p.previewImage)\n'
-        '    $p.previewImage = \'local-file:///\' + (Join-Path "$presetsDir\\previews" $leaf).Replace(\'\\\\\',\'/\')\n'
+        '    $p.previewImage = \'local-file:///\' + (Join-Path "$presetsDir\\previews" $leaf).Replace(\'\\\',\'/\')\n'
         '}\n'
         '\n'
-        '$out = [PSCustomObject]@{\n'
-        '    id          = $pack.id\n'
-        '    name        = $pack.name\n'
-        '    version     = $pack.version\n'
-        '    author      = $pack.author\n'
-        '    description = $pack.description\n'
-        '    tags        = $pack.tags\n'
-        '    presets     = $installList\n'
-        '}\n'
+        '# Keep every pack-level field (nsfw, checksums, minComfyuiVersion ...); only the card list changes\n'
+        '$pack.presets = $installList\n'
         '\n'
         '$destJson = "$presetsDir\\$([IO.Path]::GetFileName($packFile))"\n'
-        '[IO.File]::WriteAllText($destJson, ($out | ConvertTo-Json -Depth 30), $enc)\n'
+        '[IO.File]::WriteAllText($destJson, ($pack | ConvertTo-Json -Depth 30), $enc)\n'
         '\n'
         'Write-Host ""\n'
         'if ($failedDownloads -and $failedDownloads.Count -gt 0) {\n'
