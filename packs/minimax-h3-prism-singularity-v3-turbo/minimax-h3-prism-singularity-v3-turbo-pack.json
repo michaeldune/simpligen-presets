@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-prism-singularity-v3-turbo-pack",
   "name": "Community — MiniMax H3 (PRISM Singularity v3 Turbo)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "OliviaRossi (PRISM merge of Singularity v3 and 10Eros Max), LightX2V (Turbo Fusion)",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nOliviaRossi's merge of Singularity v3 and 10Eros Max, with LightX2V's Turbo Fusion 8-step LoRA built in. One 21 GB checkpoint runs text, image and reference to video. Next to the PRISM Singularity v3 pack it moves more, shows more skin detail and is a little brighter in dark scenes. It takes the same time per clip and tends to frame people closer. With another H3 pack installed, the checkpoint is the only new download.",
@@ -42,7 +42,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -357,7 +356,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -680,7 +678,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
