@@ -508,8 +508,8 @@ def make_readme(data, pack_dir):
         '<div class="install-box">'
         '<div class="install-step"><div class="step-num">1</div>'
         '<div class="step-text">Download all required model files (links above) and place each file in the correct subfolder inside SimpliGen\'s engine models directory:<br>'
-        '<code>&lt;SimpliGen data folder&gt;\\models\\</code><br>'
-        'The data folder is <code>%APPDATA%\\simpligen</code> unless you moved it in Settings. '
+        '<code>%APPDATA%\\simpligen\\engine\\models\\</code>, or <code>&lt;data folder&gt;\\models\\</code> '
+        'if you moved SimpliGen\'s data folder in Settings, or the models folder you set there.<br>'
         'The installer finds it for you and prints the models folder it uses.<br>'
         'Subfolders: <code>checkpoints</code> for checkpoint models &bull; '
         '<code>diffusion_models</code> for UNet / GGUF &bull; '
@@ -547,13 +547,17 @@ def make_readme(data, pack_dir):
 
 # ── install.ps1 + install.cmd ─────────────────────────────────────────────────
 
-# PowerShell that sets $presetsDir and $modelsDir. SimpliGen's data folder can be moved in Settings; the
-# app stores the new place as `data_dir` in the settings table of %APPDATA%\simpligen\simpligen.db and
-# then reads packs only from there. Windows ships SQLite as winsqlite3.dll, so nothing extra is needed.
+# PowerShell that sets $presetsDir, $modelsDir (where downloads go) and $modelRoots (everywhere a model may
+# already be), the way the app does (checked in 1.104.1). From the settings table of
+# %APPDATA%\simpligen\simpligen.db:
+#   presets = (data_dir, else %APPDATA%\simpligen)\presets
+#   models  = models_dir (one path or a JSON list, used as written),
+#             else (data_dir, else engine_dir, else %APPDATA%\simpligen\engine)\models
+# Windows ships SQLite as winsqlite3.dll, so nothing extra is needed.
 LOCATE_PS1 = r"""
 $appDir = [Environment]::GetFolderPath('ApplicationData') + '\simpligen'
 
-function Read-DataDir($dbPath) {
+function Read-Setting($dbPath, $key) {
     if (-not ('SimpliGenDb' -as [type])) {
         Add-Type -TypeDefinition @'
 using System;
@@ -569,14 +573,14 @@ public static class SimpliGenDb {
     [DllImport(L)] static extern int sqlite3_column_bytes(IntPtr st, int col);
     [DllImport(L)] static extern int sqlite3_finalize(IntPtr st);
     [DllImport(L)] static extern int sqlite3_close(IntPtr db);
-    // The data_dir setting, or null when it is not set. Opens the database read-only.
-    public static string DataDir(string path) {
+    // One setting, or null when it is not set. Opens the database read-only.
+    public static string Get(string path, string key) {
         IntPtr db, st = IntPtr.Zero;
         int rc = sqlite3_open_v2(Encoding.UTF8.GetBytes(path + "\0"), out db, 1, IntPtr.Zero);
         try {
             if (rc != 0) throw new Exception("open failed, SQLite code " + rc);
             sqlite3_busy_timeout(db, 5000);
-            rc = sqlite3_prepare_v2(db, Encoding.UTF8.GetBytes("SELECT value FROM settings WHERE key='data_dir'\0"), -1, out st, IntPtr.Zero);
+            rc = sqlite3_prepare_v2(db, Encoding.UTF8.GetBytes("SELECT value FROM settings WHERE key='" + key + "'\0"), -1, out st, IntPtr.Zero);
             if (rc != 0) throw new Exception("query failed, SQLite code " + rc);
             rc = sqlite3_step(st);
             if (rc == 101) return null;
@@ -594,37 +598,45 @@ public static class SimpliGenDb {
 }
 '@
     }
-    $v = [SimpliGenDb]::DataDir($dbPath)
-    if ($v -and $v.StartsWith('"')) { $v = $v | ConvertFrom-Json }
-    return $v
+    $v = [SimpliGenDb]::Get($dbPath, $key)
+    # Stored as plain text or as JSON; the app accepts both
+    if ($v -match '^\s*(["\[]|null\s*$)') { try { $v = $v | ConvertFrom-Json } catch { } }
+    return @($v | ForEach-Object { $_ } | Where-Object { $_ } | ForEach-Object { ([string]$_).TrimEnd('\', '/') })
 }
 
-$dataDir = $null
-$dbPath  = "$appDir\simpligen.db"
-if (Test-Path -LiteralPath $dbPath) {
+$dbPath = "$appDir\simpligen.db"
+$dataDir = $null; $engineDir = $null; $modelRoots = @()
+# The app swaps in a new database file when it saves, so it can be missing for a moment: try a few times
+for ($try = 1; $try -le 5; $try++) {
+    $dbError = $null
     try {
-        $dataDir = Read-DataDir $dbPath
+        if (-not (Test-Path -LiteralPath $dbPath)) { throw "$dbPath was not found" }
+        $dataDir    = Read-Setting $dbPath 'data_dir'   | Select-Object -First 1
+        $engineDir  = Read-Setting $dbPath 'engine_dir' | Select-Object -First 1
+        $modelRoots = @(Read-Setting $dbPath 'models_dir')
+        break
     } catch {
-        Write-Host ""
-        Write-Host ("  Could not read SimpliGen's settings: " + $_.Exception.Message) -ForegroundColor Yellow
-        Write-Host "  If you moved SimpliGen's data folder in Settings, paste its path here."
-        $dataDir = (Read-Host "  Data folder (Enter for the default)").Trim().Trim('"')
+        $dbError = $_.Exception.Message
+        Start-Sleep -Milliseconds 600
     }
 }
-if (-not $dataDir) { $dataDir = $appDir }
-$dataDir = $dataDir.TrimEnd('\', '/')
-if ($dataDir -ne $appDir -and -not (Test-Path -LiteralPath $dataDir)) {
+if ($dbError) {
+    Write-Host ""
+    Write-Host ("  Could not read SimpliGen's settings: " + $dbError) -ForegroundColor Yellow
+    Write-Host "  If you moved SimpliGen's data folder in Settings, paste its path here."
+    $dataDir = ([string](Read-Host "  Data folder (Enter for the default)")).Trim().Trim('"').TrimEnd('\', '/')
+    $engineDir = $null; $modelRoots = @()
+}
+if ($dataDir -and -not (Test-Path -LiteralPath $dataDir)) {
     Write-Host ""
     Write-Host ("  SimpliGen's data folder was not found: " + $dataDir) -ForegroundColor Red
     Write-Host "  Connect that drive, or check the folder in SimpliGen's Settings, then run this again."
     exit 1
 }
-$presetsDir = "$dataDir\presets"
-# Older installs keep models under engine\models
-$modelsDir  = "$dataDir\models"
-if (-not (Test-Path -LiteralPath $modelsDir) -and (Test-Path -LiteralPath "$dataDir\engine\models")) {
-    $modelsDir = "$dataDir\engine\models"
-}
+$presetsDir = $(if ($dataDir) { $dataDir } else { $appDir }) + '\presets'
+$modelsBase = if ($dataDir) { $dataDir } elseif ($engineDir) { $engineDir } else { "$appDir\engine" }
+$modelsDir  = @($modelRoots | Where-Object { Test-Path -LiteralPath $_ }) + $modelRoots + "$modelsBase\models" | Select-Object -First 1
+$modelRoots = @($modelRoots) + "$modelsBase\models"
 """
 
 def make_install(data, slug):
@@ -699,7 +711,8 @@ def make_install(data, slug):
         '    foreach ($m in $models) {\n'
         '        $destDir  = "$modelsDir\\$($m.dest)"\n'
         '        $destPath = "$destDir\\$($m.filename)"\n'
-        '        if (Test-Path $destPath) {\n'
+        '        $rel = "$($m.dest)\\$($m.filename)"\n'
+        '        if ($modelRoots | Where-Object { Test-Path -LiteralPath "$_\\$rel" }) {\n'
         '            Write-Host ("  [exists]   " + $m.filename) -ForegroundColor DarkGray\n'
         '            continue\n'
         '        }\n'
