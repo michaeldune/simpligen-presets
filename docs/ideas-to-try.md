@@ -15,6 +15,8 @@ were not re-checked.
 **H3 variants: checkpoints to test first**
 1. **10Eros Max 1.0 Ref2VA Orthfix, int8 (48):** 20.2 GB, against the R2V card in `minimax-h3-10eros-v1`, which runs the
    hybrid file. LokkenJP's HQ version (96) is the same model at 17.9 GB; try both in one run.
+   **DONE 2026-12-27:** shipped as `minimax-h3-10eros-v1-orthfix`; faces a little closer than the hybrid and about 9%
+   faster per clip. The HQ version (96) is still untested.
 2. **FeiHou H3 Remix v0.8 turbo and Animate v2 (48, 81):** 23.3 GB and 21 GB. Read the Civitai page first; the Hugging
    Face card stops at v0.6.
 
