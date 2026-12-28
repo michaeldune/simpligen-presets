@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-10eros-v1-orthfix-pack",
   "name": "MiniMax H3 (10Eros Max 1.0 Orthfix)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "TenStrip",
   "nsfw": true,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nTenStrip's 10Eros Max 1.0 rebuilt on the reference-to-video version of MiniMax H3, with the turbo built in. One 20.2 GB checkpoint runs reference, text and image to video at 8 steps. In our tests it kept faces a little closer to the reference pictures than the 10Eros Max 1.0 pack, with similar movement and speech. The author made 10Eros Max for explicit animation and suggests plain H3 for anything else. With another H3 pack installed, the checkpoint is the only new download.",
@@ -44,7 +44,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
@@ -387,7 +386,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -708,7 +706,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
