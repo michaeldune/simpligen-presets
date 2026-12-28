@@ -3,85 +3,106 @@
 Running backlog. Each entry: what to try, why, rough cost, source. Move an entry to "Done / dropped" with the
 result when it is settled.
 
-## Priority order (2026-12-23)
+## Priority order (2026-12-27)
 
 Ranked first to last, MiniMax H3 variants on top (Michael, 2026-12-23). Numbers are the item numbers below; unnumbered
 sections are named. Within a group the ranking weighs what it does for users of the packs we ship, how close it is to
-done, and cost on the 12 GB / 31 GB machine. The engine is ComfyUI v0.49.0 (checked 12-23). The H3 entries were read on
-Hugging Face and GitHub on 12-23; 95 and 96 came from Discord the same day. DopeRef, Silent Acting and the Micro text
-encoder were tested that evening, and 80 on 12-24. Nothing else in 81-96 has been downloaded or rendered. Other items
-were not re-checked.
+done, and cost on the 12 GB / 31 GB machine. The engine is ComfyUI v0.50.0 (checked 12-27). Items 97-105 are new from the
+12-27 sweep, read on Hugging Face and GitHub only: nothing in them has been downloaded or rendered. 48, 77, 81, 88, 89,
+90 and 96 were re-checked on 12-27. Other items were not.
 
-**H3 variants: checkpoints to test first**
-1. **10Eros Max 1.0 Ref2VA Orthfix, int8 (48):** 20.2 GB, against the R2V card in `minimax-h3-10eros-v1`, which runs the
-   hybrid file. LokkenJP's HQ version (96) is the same model at 17.9 GB; try both in one run.
-   **DONE 2026-12-27:** shipped as `minimax-h3-10eros-v1-orthfix`; faces a little closer than the hybrid and about 9%
-   faster per clip. The HQ version (96) is still untested.
-2. **FeiHou H3 Remix v0.8 turbo and Animate v2 (48, 81):** 23.3 GB and 21 GB. Read the Civitai page first; the Hugging
+**Finish what is already pushed**
+1. **Nothing waits in Studio preview (66).** `minimax-h3-prism-singularity-v3-turbo` and `minimax-h3-10eros-v1-orthfix`
+   were filmed and made public on 12-27 (both 1.0.1).
+
+**H3 variants: test first**
+2. **LMS v1.0 Repair (97):** second pass that repairs streaks and "cellophane" in fast motion, the fault DopeRef did not
+   fix. A 106 MB LoRA on files we already have, core nodes only, no upscaling. Run it on the DopeRef sword and kick clips.
+3. **Motion Transfer v2.0 (98):** 395 MB LoRA, from the maker of the Character Swap LoRAs, against our Motion Transfer
+   cards. The recommended setup needs the TARA-H3 node, so ask Michael before installing it.
+4. **EverWorld-Omni 1.0 Turbo (99):** one 6-step file for text, first/last frame and references, and it takes a first
+   frame and reference pictures together. 34 GB int8, more than the PC's 31 GB of RAM: test loading and speed first.
+5. **FeiHou H3 Remix v0.8 turbo and Animate v2 (48, 81):** 23.3 GB and 21 GB. Read the Civitai page first; the Hugging
    Face card stops at v0.6.
 
 **H3 variants: LoRAs and add-ons**
-3. **Face Motion v1.0 (83):** drives faces in reference photos from a video. 28-44 MB LoRA; fits beside our Motion
+6. **Acting Natural / Crisp slider (102):** 10 MB user LoRA against overacting, Apache-2.0. Two or three shots beside the
+   Master-Class Acting LoRA. Check first that the app's LoRA strength reaches the -15 to +15 it asks for.
+7. **Face Motion v1.0 (83):** drives faces in reference photos from a video. 28-44 MB LoRA; fits beside our Motion
    Transfer cards, but needs the ComfyUI-MFM node.
-4. **Natural Facial Motion LoRA (84):** a short user-LoRA test, but gated: Michael has to request access.
-5. **TaoMate-RefVSR (85):** two-step upscale to 2K guided by reference photos. The makers' own run peaked at 19 GB
+8. **Natural Facial Motion LoRA (84):** a short user-LoRA test, but gated: Michael has to request access.
+9. **TaoMate-RefVSR (85):** two-step upscale to 2K guided by reference photos. The makers' own run peaked at 19 GB
    of VRAM and 50 GB of RAM, so check the int8 route's memory before downloading.
-6. **Temporal Upscaler 4x De-Smear v3 (86):** repairs smeared fast motion in about 1 GB of VRAM. Non-commercial licence.
-7. **CrispVAE (87):** faster video decoder, 5.7-6.9 GB of VRAM. Decide together with the H3 pixel head and 57.
-8. **AnimateDiff and Anim2D motion LoRAs (88):** user LoRAs, MIT; one look each.
+10. **Temporal Upscaler 4x De-Smear v3 (86):** repairs smeared fast motion in about 1 GB of VRAM. Non-commercial licence.
+    Same job as LMS Repair, so compare them on the same clips.
+11. **CrispVAE (87):** faster video decoder, 5.7-6.9 GB of VRAM. Decide together with the H3 pixel head and 57.
+12. **AnimateDiff, Anim2D and StopMot motion LoRAs (88):** user LoRAs, MIT; one look each.
+13. **10Eros Orthfix HQ (96):** LokkenJP's 17.9 GB version of the file our Orthfix pack ships (20.2 GB). Worth it only as a
+    smaller download; the same maker's text encoder came out equal, not better (95).
+14. **10Eros x Singularity v3 merges by QrusherZA (100):** no model card, no licence. Low; we ship two such merges.
 
 **Other H3 work**
-9. **Motion-Context v0.8 (48):** MV Chain pins that node pack.
-10. **PrefixStream (89):** long clips without drift; read against the Long Take card and MV Chain.
-11. **H3 prompt extender (68):** read Wuli-art's comparison page, then one A/B against prompts from our
+15. **Motion-Context v1.1.0 (48):** big release on 12-25, with chaining that hands the latent over unchanged and sound that
+    carries on across the join. Our MV Chain and Clip Chaining packs pin seitanism's MultiRef version, last changed 09-05.
+16. **PrefixStream (89):** long clips without drift, now v2.10.0; read against the Long Take card and MV Chain.
+17. **H3 prompt extender (68):** read Wuli-art's comparison page, then one A/B against prompts from our
     minimax-h3-prompt skill before deciding on a card.
-12. **Multi-shot H3 face refine (53)**: open the RunningHub workflow first; fixes clips with cuts.
-13. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
-14. **Side-by-side character swap (70)**: one 8 s piece on 12 GB, no chaining, against our Character Swap pack.
-15. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
-16. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
+18. **Multi-shot H3 face refine (53)**: open the RunningHub workflow first; fixes clips with cuts.
+19. **H3-AudioRefine (45)**, on a turbo card's dialogue take.
+20. **Side-by-side character swap (70)**: one 8 s piece on 12 GB, no chaining, against our Character Swap pack.
+21. **10Eros + Semantic Bridge + Ultimate Upscale (36)**, with the UltimateUpscale node from 48.
+22. **Two-Stage preview card (37)**: measure stage 1's share of one Two-Stage log first; build only if it is under
     about a third.
-17. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder. Derivative Work's sources (74) go
+23. **knishika62 MV workflow (58)**: read against the MV Chain and VRGDG builder. Derivative Work's sources (74) go
     in the same reading.
-18. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
-19. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57 and 87.
+24. H3 prompt tips into the minimax-h3-prompt skill: user tips (59), SatoDive (3, 5, 6, 7, 8), prompting reading (33).
+25. **Smooth-Derope (103):** slow the clip down 2x, redraw it for three steps, speed it up again. About doubles the time,
+    and nobody has packaged it. Only if LMS Repair and De-Smear both fall short.
+26. **H3-Hourglass (101):** one node, 1.7-1.85x faster sampling, but measured only at 2048x1152 on an RTX 5090, and softer.
+    Only if a 2K card is wanted.
+27. MiniMax H3 video pixel head (Michael: "not now", 2026-11-23); decide together with 57 and 87.
 
 **Other models (a day or so each)**
-20. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
-21. **MOSS add-ons (46):** 4-step distill and CharRef; SnapRef Moss v4 (91) does the same job as CharRef, so compare.
-22. **Qwen 2.1 camera and storyboard LoRAs (47).**
-23. **Ideogram 4.6 Restore LoRA (92)** on our Ideogram 4.6 Edit card.
-24. **Pruna DWD heads (57)**: one crop test against the 11-23 pixel-head verdict before anything else.
+28. **Ray Krea2 x Mid v2 (77):** out of paid access (checked 12-27). A new card beside v1 in `krea2-art-styles`; the
+    workflow exists, so this is the quickest card on the list. 14.1 GB. It would be card 10 there (soft cap 9, maximum 12).
+29. **Kandinsky ImageSR Prune 2.7B (52)** against our ImageSR card; needs its own node.
+30. **MOSS add-ons (46):** 4-step distill and CharRef; SnapRef Moss v4 (91) does the same job as CharRef, so compare.
+31. **Qwen 2.1 camera and storyboard LoRAs (47).**
+32. **Ideogram 4.6 Restore LoRA (92)** on our Ideogram 4.6 Edit card.
+33. **Pruna DWD heads (57)**: one crop test against the 11-23 pixel-head verdict before anything else.
 
 **Small tests and reading (fit between bigger jobs)**
-25. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
-    and H3 add-on lists (31, 32), unread saves (34), direction and style references (74), colour grading (93).
-26. Audio tools: Splitsies (54), LibriVox character voices (64).
-27. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
-28. Anime framing by cropping wide renders (73): a tutorial idea, not a card.
+34. Reading: h3-explorations nodes (61), pixelaigc workflows (63), Qwen PE "Pocket" 2B (29), SongLRC (30), the Qwen
+    and H3 add-on lists (31, 32), unread saves (34), direction and style references (74), colour grading (93), 3D
+    blocking for H3 (105).
+35. Audio: Splitsies (54), LibriVox character voices (64), the ACE-Step + YuE2 multi-pass song workflow (104).
+36. **Card comparison chart (50):** a "which card for what" page generated from the manifests, after eXBonez's PDFs.
+37. Anime framing by cropping wide renders (73): a tutorial idea, not a card.
 
 **Standing habits (not one-off tasks)**
 - Film our Studio packs when a Studio release changes how clips render (65); log every studioPreview push here until
   it is filmed and public (66).
 
 **Waiting on someone or a date**
-29. **SenseNova-Realita (90):** real-time talking character of any length, on H3. ComfyUI support is PR #18366, still an
-    unfinished draft on 12-23. Test as soon as it is merged and the engine has it.
-30. **CodecOPSD on our R2V cards (67).** Tested 12-10: 3.6x faster with a reference video attached, no gain with
+38. **SenseNova-Realita (90):** real-time talking character of any length, on H3. ComfyUI support is PR #18366, still an
+    unfinished draft on 12-27, not touched since 12-14. Test as soon as it is merged and the engine has it.
+39. **CodecOPSD on our R2V cards (67).** Tested 12-10: 3.6x faster with a reference video attached, no gain with
     pictures only. Shar said on 12-11: nothing until the authors agree on the licence, then a separate "R2V with
     reference video" card. No answer from the authors recorded yet. If they refuse, the fallback is the Fantastic
     reference cache (1.3x at 6 steps, tested 12-18).
-31. **Ray Krea2 x Mid v2 (77):** paid access until 2026-12-26, then a new card beside v1.
-32. StudioYebisu's H3 speed-up (62): RTX 50 parts plus engine work, a note for Shar.
+40. StudioYebisu's H3 speed-up (62): RTX 50 parts plus engine work, a note for Shar.
 
 **Parked until something changes**
-34. Small H3 files for low-VRAM cards (94): each needs a custom node or its own engine. TriPrism TurboFusion Tiny W4A8 (71):
+41. Small H3 files for low-VRAM cards (94): each needs a custom node or its own engine. TriPrism TurboFusion Tiny W4A8 (71):
     only if low-RAM users ask.
-35. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
-36. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
+42. Person-Remover (43): no card, colour shifts at each 22-frame window; wait for an akatz V2 or longer windows.
+43. Viggle Meridian (18): gated VGGT model, not packable. T3-Video (38) and SANA-Video 2.5 (72): wait for a ComfyUI
     port. H3 Planner (23): only if long multi-cut videos are wanted. Calliope (20). Pixelle conventions (Recipes
     design, app side). FLUX 3 Dev (75): wait for BFL to release the weights.
-37. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+44. agentmemory and OB1 items (10-17): ZCode's lane, not SimpliGen.
+
+**Settled 2026-12-24 to 12-27, moved to "Done / dropped":** Singularity v3 x PRISM with Turbo Fusion (80, shipped as
+`minimax-h3-prism-singularity-v3-turbo`), 10Eros Max 1.0 Orthfix (from 48, shipped as `minimax-h3-10eros-v1-orthfix`).
 
 **Settled 2026-12-23, moved to "Done / dropped":** DopeRef (79, no card), DopeRef + 10Eros raw (82, dropped with it),
 Silent Acting (84, a user LoRA at 1.0, no card), LokkenJP's Micro text encoder (95, equal to NVFP4, no switch).
@@ -717,10 +738,15 @@ the lower-priority finds: `F:\Claude-Work\karakeep-simpligen-20261130\shortlist.
     distance, ComfyUI drag node; LoRA 1.0, 30 steps, CFG 3), the Next-Scene LoRA (R@aiaicreate tweet, 10-09; chain
     outputs into a storyboard) and `lightx2v/Qwen-Image-2.1-Lightning` (10-14). Unlike AnyAngle (27), QMA needs no
     coarse render.
-48. **Updates for packs we ship:** 10Eros-Max "Orthfix" Ref2VA and the 12 GB "Micro" model (sep_is_heim tweets,
-    11-27/11-28); H3-Motion-Context v0.8 Chain Upscale (Reddit, 11-28); GitHub `sepiablue-ai/ComfyUI-PH3-Manga`
+48. **Updates for packs we ship:** 10Eros-Max "Orthfix" Ref2VA (SHIPPED 2026-12-27, see "Done / dropped") and the 12 GB
+    "Micro" model (sep_is_heim tweets, 11-27/11-28); H3-Motion-Context v0.8 Chain Upscale (Reddit, 11-28); GitHub `sepiablue-ai/ComfyUI-PH3-Manga`
     (manga pages on P-H3 Image, 11-14); GitHub `bbaudio-2025/Comfyui-MMH3-UltimateUpscale` (11-29; may be the node
     item 36 uses); HF `FX-FeiHou/MiniMax-H3-Remix` (new dual-model H3 fine-tune, 11-24).
+    - Motion-Context UPDATE 2026-12-27 (two bookmarks): GitHub `NikoDemon80/ComfyUI-H3-Motion-Context`, GPL-3.0, 1,624
+      stars. v1.0.0 (12-25) added "Nexus", one node for models, prompt, chaining and upscaling, and "Story", which writes
+      the prompts with a local LLM; v1.1.0 (12-27) added a live preview. Both are interactive panels, so a card would use
+      the separate chaining nodes. Not the pack we pin: Clip Chaining and MV Chain use
+      `seitanism/ComfyUI-H3-Motion-Context-MultiRef` at a823ca7. To try: the same two-clip join on both.
 49. **LTX2.5 Realism Remix v1.0** (Michael, 2026-11-30; not from Karakeep). Civitai model 3067918, version 3493636,
     an "LTX Video Checkpoint": https://civitai.red/models/3067918/ltx25-realism-remix?modelVersionId=3493636 .
     By KOVA Research Environment, LTX-2.x Community License. Int8 ConvRot file 3403970 (21,504,375,768 bytes;
@@ -1054,6 +1080,9 @@ Not added from this sweep:
       R2V), Perfect Looper (its seam pass has no pin), Character PV (untested), and the cards built on a source clip.
 77. **Ray Krea2 x Mid Aesthetic v2.** Paid access on Civitai until 2026-12-26. After that: a new card next to v1 in
     `krea2-art-styles`; v1 stays as it is.
+    - PUBLIC, checked 2026-12-27 (the download itself was not tried). Version 3511939, one int8 ConvRot file of 14.1 GB
+      (v1 is 12.8 GB), SHA256 46a33d1d7b43588ae44c2077637b16a45af5f4028bd53100593bcb5a319d9c71. The author's settings: er_sde
+      / simple, 8-12 steps, CFG 1. A blend with their Niji checkpoint, for a more semi-realistic look.
 78. **ComfyUI-H3-FunControl** (GitHub `wyzborrero/ComfyUI-H3-FunControl`, Apache-2.0; desk check 2026-12-21, nothing
     rendered). No card: core ComfyUI does the same job, Motion Transfer already uses it, and this pack cannot use our
     union 2.0 int8 weights.
@@ -1109,11 +1138,14 @@ moved to "Done / dropped". Quality and speed figures are the authors' own.
     author runs them only in the first part of the schedule, through their own node; test whether a plain LoRA slot is
     enough. The bookmarked pixel-art LoRA (`inlineresearch/minimax-h3-pixel-art-lora`, trigger `inline-pixel,`, 1.0)
     goes in the same session.
+    - 12-25: `H3_StopMot_Motion_V1` added (stop-motion and clay movement, trigger `StopMot, `, FL2VA), and a Ref2VA version
+      of AnimateDiff V2 (trigger `admv2`).
 89. **PrefixStream** (GitHub `knoic/ComfyUI-MiniMaxH3-PrefixStream`, MIT, 490 stars, v2.8.0, pushed 12-23; three
     bookmarks). Long H3 video in joined pieces, with corrections for the darkening, blotchy skin and jumps at the seams
     that chaining causes, plus a storyboard editor. The author's test is one 50 s talking scene in ten pieces at
     608x832. Read against Long Take and MV Chain. The storyboard needs its own screen, so only the anti-drift nodes could
     go in a card.
+    - 12-27: v2.10.0, with two-pass rendering and more anti-drift work since 12-23. 506 stars.
 90. **SenseNova-Realita V1.0** (HF `sensenova/SenseNova-Realita-V1.0`, 296 likes; ComfyUI file
     `Comfy-Org/SenseNova-Realita`, int8 20.97 GB, 16,010 downloads; Wildminder tweet, 12-11). An H3 fine-tune that
     makes a talking character from one picture, piece by piece with no fixed length, 4 steps per piece, from text, a
@@ -1141,10 +1173,74 @@ moved to "Done / dropped". Quality and speed figures are the authors' own.
 **Seen in this sweep, no item:** MiniMaxH3-Accelerator (tested 12-18, no pack) and LiteCa (GitHub `samynhn/LiteCa`,
 Apache-2.0, a memory-saving feature cache with H3 support; its page shows Diffusers only, so it waits for a ComfyUI
 node). EverWorld-Omni 1.0 (gated, 12-23), DragAV and ContextRenderer are research releases without a ComfyUI workflow on
-their cards. `celery-man/swap-h3` (12-19, whole-subject and face swap LoRAs) covers what our Character Swap pack does.
+their cards. (EverWorld has since opened up: item 99.) `celery-man/swap-h3` (12-19, whole-subject and face swap LoRAs) covers what our Character Swap pack does.
 Face-swap LoRAs for Qwen-Image 2.1 (mapte_fireball tweet, 12-17) were not looked up.
 
+### Karakeep sweep (2026-12-27, bookmarks 12-24 to 12-27)
+
+Sources: Karakeep, plus the H3 repos on Hugging Face changed since 12-23. Read from model cards, guides and file lists
+only. Speed and quality figures are the authors' own.
+
+97. **LMS v1.0 Repair** (HF `Alissonerdx/Minimax-H3-ComfyUI`, guide `docs/lms-repair.md`; NRDX tweet, 12-26). A second
+    pass over a finished clip that repairs the comb-like streaks and "crumpled cellophane" Ref2VA makes in fast hair,
+    fabric and limbs. Works at the clip's own size and keeps its sound and frame rate.
+    - Files: 106 MB LoRA, or a 61 MB "Alternative" that keeps colours better. The workflow is core nodes only, on
+      Comfy-Org's pruned Ref2VA int8 with Pika Flex: LoRA 1.0, lcm, 6 steps, shift 12 / 3, the clip in as a guide at frame 0.
+    - Known limits: very fast hair turns into smooth blur, some streaks stay on fabric, the main version can shift colours.
+    - Test: the broken sword blades and smeared boot in `F:\Claude-Work\h3-doperef-20261223\`, both versions, against
+      De-Smear (86). If it works it is a repair card for any H3 clip; compare it with our Refine cards first.
+    - MiniMax H3 community licence.
+98. **Motion Transfer v2.0** (same repo, guide `docs/motion-transfer-v2.md`, 12-26). Makes the person, creature, object or
+    vehicle in a picture do what a guide video does; up to four pictures. 395 MB LoRA (the 1.24 GB original gives almost the same result).
+    - The guide video goes in as `<Video 1>`, and the timing is loose without the author's node `alisson-anjos/TARA-H3`
+      (GPL-3.0). Settings: Pika Flex 6 steps, euler, shift 12 / 3, TARA "redistribute", strength 2, reference mass 0.8.
+    - The author says the guide's look is not copied: anything to keep needs its own picture.
+    - Our Motion Transfer pack uses pose ControlNet and no LoRA. Test on its clips, with and without TARA. The likely gain is
+      animals and objects, which a human pose skeleton cannot drive.
+    - Own licence: free, commercial use included; credit needed above 1 million USD revenue; no hosted service.
+99. **EverWorld-Omni 1.0** (HF `EverWorld/EverWorld-Omni-1.0-ComfyUI`, 12-24, 61,130 downloads; sep_is_heim tweet, 12-26).
+    An H3 fine-tune where one file does text, first frame, first and last frame, and references. New is Compose2VA: a first
+    or last frame together with reference pictures, clips or a voice. H3 itself needs two models for that.
+    - Turbo runs 6 steps with no extra LoRA. Uses our text encoder and both VAEs and core nodes; four workflows supplied.
+    - The snag is size: 34.0 GB int8, no pruned version, against 20-23 GB for the files we ship. The makers show no result
+      on a consumer card. First step: does it load on 12 GB / 31 GB at 768x448, and how long does a clip take?
+    - If it is too heavy, watch for a pruned version. MiniMax H3 community licence.
+100. **10Eros x Singularity v3 merges by QrusherZA** (HF `QrusherZA/10ErosMaxV1_x_SingV3`, 12-26). Three 20.2 GB files:
+    `Motion_SingV3`, `x_SingularityV3_int8`, `PureMotion`. No model card, settings or licence. Ask the author, or wait.
+101. **H3-Hourglass** (GitHub `alisson-anjos/ComfyUI-H3-Hourglass`, GPL-3.0; sep_is_heim tweet, 12-27). One node that merges
+    tokens in the middle of the model. 2048x1152, 124 frames: 151 s down to 81.5 s of sampling on an RTX 5090. Softer
+    detail, and weaker on tiny faces, fast motion and small text. Width and height must divide by 64; a smaller gain is
+    expected at lower sizes, and our cards default to 480p.
+102. **Acting Natural / Crisp slider** (HF `aheeshaman/H3_Acting_Natural_Crisp_Slider`, 12-25, Apache-2.0, 9.6 MB). A slider
+    LoRA from -15 (restrained, slow) to +15 (sharp, decisive). Made without video training, on one layer of the text part,
+    so the author expects no change to picture or likeness. Loads as a plain LoRA, no trigger. Test at -10, -5 and +10 on a
+    dialogue shot, with Master-Class Acting at 0.6 and without.
+103. **Smooth-Derope** (yu_ichi_suzuki tweet, 12-25; the post has the full recipe). Render normally, slow the clip 2x with
+    RIFE, add noise back to 0.80, redraw 3 steps with a DMAD LoRA and lcm, keep every second frame. At 768p on an RTX 5090
+    the fix took 114.5 s on top of a 110.5 s render. The author says some broken frames remain. No workflow file. Related:
+    `MATLOWAI/MiniMax-H3-Variable-Clock` (MIT), whose author found on 12-24 that its own LoRAs did not help.
+104. **ACE-Step + YuE2 multi-pass songs** (GitHub `ElmoBoz/ComfyUI-2-or-3-Step-AceStep_YuE2`, Reddit, 12-25). ACE-Step 1.5 XL
+    writes the melody, then one or two YuE2 cover passes clean up the sound; meant to avoid samey vocal lines. 1.5-2 min per
+    minute of song on a 16 GB 4060 Ti; the author recommends 16 GB. No licence given, so read it for the idea: an ACE song
+    through our YuE2 cover card would test it without building anything.
+105. **3D blocking for H3** (Reddit r/StableDiffusion, 12-25, with a full prompt; more on crisalida.pictures). Build a room
+    once in Blender from coloured blocks, one colour per person, and give each camera move to H3 as `<Video 1>` beside a
+    character sheet and a room picture. The room and camera then hold across cuts. Tips worth testing: a 144x256 block video
+    is enough, give blocks a nose and arms, one shot of 5-8 s per clip. For the R2V cards, the prompt skill or a tutorial.
+
+**Seen in this sweep, no item:** Pixel Perceiver (Adobe, 12-24: H3 without the VAE; paper and code "coming soon"). AmaFloat
+(lossless compression, 27.9 GB for pruned H3: larger than our int8 files). LiteCa again: its ComfyUI node covers FLUX.1 only,
+H3 still needs Diffusers. `ModelsLab/MiniMax-H3-Looped` (12-25, Diffusers only). Jatraa, SenseNova-Skills, Deft, CinePrompt
+and the Claude Code posts are not SimpliGen work.
+
 ## Done / dropped
+
+### Shipped 2026-12-27
+
+- **10Eros Max 1.0 Ref2VA Orthfix, int8** (from 48; HF `TenStrip/10Eros-Max`, 20.20 GB). SHIPPED as its own pack beside the
+  hybrid, `minimax-h3-10eros-v1-orthfix` 1.0.0 (25523cf); filmed and public in the Studio as 1.0.1 (27bb2af). 28 clips at 480p, 14 per file: the woman's face
+  matched better on 6 of 8, lines were right on 7 of 7 for both, clips took about 9% less time (93 s against 102 s). Results:
+  `F:\Claude-Work\10eros-orthfix-20261227\VERDICT.md`. LokkenJP's HQ version (96) was not tested.
 
 ### H3 variants tested 2026-12-24
 
