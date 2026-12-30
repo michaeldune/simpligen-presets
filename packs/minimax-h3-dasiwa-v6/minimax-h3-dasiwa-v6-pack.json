@@ -1,7 +1,7 @@
 {
   "id": "minimax-h3-dasiwa-v6-pack",
   "name": "Community — MiniMax H3 (DaSiWa GXS3 v6)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Darksidewalker",
   "nsfw": false,
   "description": "Model format: int8 ConvRot. Steps: 8 by default.\n\nDarksidewalker's DaSiWa GXS3 v6 Turbo (2026-12-23), a merge of DaSiWa v5, Singularity v3 and other models with the speed-up built in. One 21 GB checkpoint runs text, image and reference to video. Next to the v5 pack it keeps faces closer to your reference pictures, at the same speed. Text and image to video are about level with v5. It tends to frame people closer, so try v5 too when you need the whole figure. With another H3 pack installed, the checkpoint is the only new download. It needs a Civitai API key: the author requires sign-in to download, though the model is free.",
@@ -42,7 +42,6 @@
         "shotModes": [
           "t2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -357,7 +356,6 @@
         "shotModes": [
           "i2v"
         ],
-        "studioPreview": true,
         "promptFamily": "minimax-h3-video",
         "supports": [
           "local"
@@ -680,7 +678,6 @@
         "shotModes": [
           "r2v"
         ],
-        "studioPreview": true,
         "guides": "minimax-h3",
         "promptFamily": "minimax-h3-video",
         "supports": [
